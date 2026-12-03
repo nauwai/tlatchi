@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TLATCHI Cell — Aurora Control Center</title>
-  <meta name="description" content="TLATCHI, a communication cell of the Aurora Control Center. Follow the AURORA mission live as Odyssey IV enters orbit around Kepler-452c.">
+  <title>BIOSIS Cell — Aurora Control Center</title>
+  <meta name="description" content="BIOSIS, a communication cell of the Aurora Control Center. Follow the AURORA mission live as Odyssey IV enters orbit around Kepler-452c.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Dosis:wght@300;400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -15,10 +15,9 @@
   <!-- ===== HEADER ===== -->
   <header class="site-header on-hero">
     <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="TLATCHI Cell, back to top">
+      <a href="#top" class="brand" aria-label="BIOSIS Cell, back to top">
         <span class="brand-mark" aria-hidden="true"></span>
-        <span class="brand-name">TLATCHI</span>
-        <span class="brand-sub">ACC Cell</span>
+        <span class="brand-name">BIOSIS</span>
       </a>
 
       <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">
@@ -43,7 +42,7 @@
     <!-- ===== HERO ===== -->
     <section class="hero">
       <div class="hero-stage">
-        <canvas id="planet-canvas" tabindex="0" aria-label="Kepler-452c in 3D. Drag or use the arrow keys to rotate the planet."></canvas>
+        <canvas id="planet-canvas" aria-hidden="true"></canvas>
 
         <div class="planet-marker is-hidden" id="planet-marker" aria-hidden="true">
           <span class="planet-marker-dot"></span>
@@ -53,11 +52,9 @@
           </span>
         </div>
 
-        <p class="hero-hint mono" aria-hidden="true">Drag to rotate Kepler-452c</p>
 
         <div class="container hero-content">
           <div class="hero-text">
-            <p class="label"><span class="live-dot" aria-hidden="true"></span> AURORA Mission · In orbit</p>
             <h1>Odyssey IV has arrived.<br>Kepler-452c awaits.</h1>
             <p class="lead">
               After an 18-month journey, six astronauts are in orbit around an exoplanet
@@ -69,200 +66,19 @@
               <a href="#mission" class="btn btn-secondary">Discover the mission</a>
             </div>
           </div>
-
-          <dl class="hero-hud" aria-label="Odyssey IV telemetry">
-            <div><dt class="mono">Odyssey IV · Orbit</dt><dd class="mono" id="hud-orbit">----</dd></div>
-            <div><dt class="mono">Altitude</dt><dd class="mono" id="hud-alt">--- km</dd></div>
-            <div><dt class="mono">Velocity</dt><dd class="mono" id="hud-vel">-- km/s</dd></div>
-            <div><dt class="mono">Ground track</dt><dd class="mono" id="hud-pos">--</dd></div>
-          </dl>
         </div>
-      </div>
 
-      <div class="container">
-        <dl class="mission-clock">
-          <div>
-            <dt>Mission time remaining</dt>
-            <dd class="mono" id="countdown">--:--:--</dd>
-          </div>
-          <div>
-            <dt>Distance from Earth</dt>
-            <dd class="mono">1,400 ly</dd>
-          </div>
-          <div>
-            <dt>Link status</dt>
-            <dd class="mono status-ok">Nominal</dd>
-          </div>
-        </dl>
+        <!-- Position de l'Odyssey IV au-dessus du sol (mise à jour par planet.js) -->
+        <p class="hero-coords mono" id="hud-pos" aria-label="Odyssey IV ground track">--</p>
       </div>
     </section>
-
-    <!-- ===== MISSION ===== -->
-    <section id="mission" class="section">
-      <div class="container">
-        <div class="section-head">
-          <p class="label">01 — The mission</p>
-          <h2>Thirty years to reach another world.</h2>
-        </div>
-
-        <ol class="timeline">
-          <li>
-            <span class="mono year">2047</span>
-            <p>Unusual atmospheric signatures are detected on Kepler-452c, a rocky planet in the habitable zone of its star.</p>
-          </li>
-          <li>
-            <span class="mono year">2058</span>
-            <p>The International Space Agency launches the AURORA Program: 2 trillion credits for the first crewed interstellar spacecraft.</p>
-          </li>
-          <li>
-            <span class="mono year">2071</span>
-            <p>After 13 years of construction in orbit, Odyssey IV is complete. 340 meters long, with 4th-generation ion propulsion.</p>
-          </li>
-          <li>
-            <span class="mono year">2077</span>
-            <p>Launch from Earth orbit, watched by 8 billion people.</p>
-          </li>
-          <li class="is-now">
-            <span class="mono year">2079</span>
-            <p>Orbit insertion around Kepler-452c. The first images of the surface are imminent.</p>
-          </li>
-        </ol>
-
-        <ul class="stats">
-          <li><span class="stat-value">1,400</span><span class="stat-label">light-years</span></li>
-          <li><span class="stat-value">18</span><span class="stat-label">months of travel</span></li>
-          <li><span class="stat-value">340 m</span><span class="stat-label">spacecraft length</span></li>
-          <li><span class="stat-value">6</span><span class="stat-label">astronauts</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ===== CREW ===== -->
-    <section id="crew" class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <p class="label">02 — The crew</p>
-          <h2>Six selected from 12,000 candidates.</h2>
-        </div>
-
-        <ul class="crew">
-          <li class="crew-card">
-            <span class="mono crew-id">CDR-01</span>
-            <h3>Cdr. E. Ripley</h3>
-            <p class="crew-role">Mission Commander</p>
-            <p>20 years of experience, has led three orbital missions.</p>
-          </li>
-          <li class="crew-card">
-            <span class="mono crew-id">SCI-02</span>
-            <h3>Dr. S. Patel</h3>
-            <p class="crew-role">Chief Scientist</p>
-            <p>Astrophysicist, exoplanet specialist.</p>
-          </li>
-          <li class="crew-card">
-            <span class="mono crew-id">EVA-03</span>
-            <h3>Lt. A. Laurent</h3>
-            <p class="crew-role">EVA Pilot</p>
-            <p>Expert in spacewalks and field exploration.</p>
-          </li>
-          <li class="crew-card">
-            <span class="mono crew-id">ENG-04</span>
-            <h3>Spc. T. Wong</h3>
-            <p class="crew-role">Flight Engineer</p>
-            <p>In charge of onboard systems and repairs.</p>
-          </li>
-          <li class="crew-card">
-            <span class="mono crew-id">MED-05</span>
-            <h3>Dr. E. Silva</h3>
-            <p class="crew-role">Flight Surgeon</p>
-            <p>Specialist in long-duration space medicine.</p>
-          </li>
-          <li class="crew-card">
-            <span class="mono crew-id">COM-06</span>
-            <h3>Spc. N. Davis</h3>
-            <p class="crew-role">Communications Officer</p>
-            <p>Manages the link between Odyssey IV and Earth.</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ===== ABOUT THE CELL ===== -->
-    <section id="cell" class="section">
-      <div class="container about">
-        <div class="section-head">
-          <p class="label">03 — About</p>
-          <h2>The TLATCHI cell.</h2>
-        </div>
-
-        <div class="about-body">
-          <p class="lead">
-            <em>Tlatchi</em> means “to observe” in Nahuatl. That is our role: look far,
-            understand what is happening, and tell the whole world clearly.
-          </p>
-          <p>
-            We are a communication cell of the Aurora Control Center. We receive the
-            transmissions from Odyssey IV and produce the mission's official
-            communications: press releases, visuals, videos and web platforms.
-          </p>
-
-          <ul class="pillars">
-            <li>
-              <span class="mono">COMM</span>
-              <h3>Writing</h3>
-              <p>Press releases, official statements, key messages.</p>
-            </li>
-            <li>
-              <span class="mono">CREA</span>
-              <h3>Visual</h3>
-              <p>Visual identity, infographics, social media visuals.</p>
-            </li>
-            <li>
-              <span class="mono">MULTI</span>
-              <h3>Video</h3>
-              <p>Short videos, narrative sequences, transmission relays.</p>
-            </li>
-            <li>
-              <span class="mono">DEV</span>
-              <h3>Web</h3>
-              <p>Websites, galleries, dashboards and crisis centers.</p>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== TRANSMISSIONS (preview) ===== -->
-    <section id="transmissions" class="section section-dark">
-      <div class="container">
-        <div class="section-head">
-          <p class="label">04 — Transmissions</p>
-          <h2>Latest message received.</h2>
-        </div>
-
-        <article class="transmission">
-          <header class="mono transmission-meta">
-            <span>EVT-01</span>
-            <span>Odyssey IV → ACC</span>
-            <span>Lt. A. Laurent · EVA Pilot</span>
-          </header>
-          <h3 class="transmission-title">First visual contact</h3>
-          <p class="transmission-body">
-            “ACC, this is Laurent. We just completed the first low-altitude flyover of Zone Alpha.
-            The images are coming in. It's… it's really something else to see it up close.
-            The Aurelia Valley is immense. We can make out what look like stratified rock
-            formations. Patel is like a kid on Christmas morning.”
-          </p>
-        </article>
-      </div>
-    </section>
-
   </main>
 
   <!-- ===== FOOTER ===== -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <p class="brand-name">TLATCHI</p>
+        <p class="brand-name">BIOSIS</p>
         <p class="footer-note">Communication cell of the Aurora Control Center.<br>AURORA Mission · Odyssey IV · Kepler-452c</p>
       </div>
       <div>
@@ -281,7 +97,7 @@
       </div>
     </div>
     <div class="container footer-bottom mono">
-      <span>© 2079 ACC — TLATCHI Cell</span>
+      <span>© 2079 ACC — BIOSIS Cell</span>
       <a href="#top">Back to top ↑</a>
     </div>
   </footer>

@@ -1,7 +1,8 @@
 // =========================================================================
-// Cellule TLATCHI — Scène 3D du hero
+// Cellule BIOSIS — Scène 3D du hero
 // Kepler-452c (textures cuites dans Blender) + Odyssey IV (modèle Blender .glb)
-// L'orbite est calée sur l'heure réelle. La planète se tourne à la souris / au doigt.
+// L'orbite est calée sur l'heure réelle. La vue suit Odyssey IV : le globe tourne
+// sous la station. Aucune rotation à la souris / au doigt.
 // =========================================================================
 // SOURCE — ne pas lier directement dans la page.
 // Ce fichier est empaqueté (Three.js + textures + modèle) dans assets/js/planet.bundle.js
@@ -63,7 +64,7 @@ function latLonToDir(lat, lon) {
 // Sans WebGL (vieux PC, accélération matérielle coupée) : image fixe de secours
 const fallback = (reason) => {
   stage.classList.add('no-webgl');
-  console.warn('[TLATCHI] Scène 3D désactivée :', reason);
+  console.warn('[BIOSIS] Scène 3D désactivée :', reason);
 };
 
 let renderer;
@@ -115,7 +116,7 @@ scene.add(new THREE.AmbientLight(0x23303d, 0.18));
 // =========================================================================
 const manager = new THREE.LoadingManager();
 manager.onLoad = () => stage.classList.add('is-ready');
-manager.onError = (url) => console.warn('[TLATCHI] Ressource non chargée :', url.slice(0, 60));
+manager.onError = (url) => console.warn('[BIOSIS] Ressource non chargée :', url.slice(0, 60));
 setTimeout(() => stage.classList.add('is-ready'), 6000);   // filet de sécurité
 const texLoader = new THREE.TextureLoader(manager);
 const maxAniso = renderer.capabilities.getMaxAnisotropy();
@@ -132,13 +133,18 @@ const tex = (url, srgb = false) => {
 const system = new THREE.Group();        // planète + orbite, positionnés ensemble
 scene.add(system);
 
-// Repère piloté par l'utilisateur : la planète ET l'orbite tournent ensemble
+// Repère commun : la planète ET l'orbite tournent ensemble
 const userFrame = new THREE.Group();
 system.add(userFrame);
 
+// Caméra de suivi : ce repère tourne pour garder Odyssey IV toujours au même
+// endroit à l'écran. Résultat : la station reste en vue et le globe défile dessous.
+const follow = new THREE.Group();
+userFrame.add(follow);
+
 const axialTilt = new THREE.Group();     // inclinaison de l'axe
 axialTilt.rotation.z = THREE.MathUtils.degToRad(-14);
-userFrame.add(axialTilt);
+follow.add(axialTilt);
 
 const spin = new THREE.Group();          // rotation propre (heure réelle)
 axialTilt.add(spin);
@@ -219,7 +225,16 @@ planet.add(alphaPoint);
 // =========================================================================
 const orbitPlane = new THREE.Group();
 orbitPlane.rotation.set(THREE.MathUtils.degToRad(66), 0, THREE.MathUtils.degToRad(24));
-userFrame.add(orbitPlane);
+follow.add(orbitPlane);
+
+// Où la station est maintenue à l'écran : face visible, en haut à gauche du globe,
+// avançant vers la gauche (le sol défile donc vers la droite sous elle).
+// Pour inverser le sens de rotation du globe : changer le signe de FOLLOW_VEL.
+const FOLLOW_POS = new THREE.Vector3(-0.5, 0.3, 1.2).normalize();
+const FOLLOW_VEL = new THREE.Vector3(-1, -0.25, 0)
+  .projectOnPlane(FOLLOW_POS).normalize();
+const FOLLOW_NRM = new THREE.Vector3().crossVectors(FOLLOW_POS, FOLLOW_VEL);
+const followTarget = new THREE.Matrix4().makeBasis(FOLLOW_POS, FOLLOW_VEL, FOLLOW_NRM);
 
 {
   const pts = [];
@@ -308,7 +323,7 @@ function layout() {
     system.position.set(R * Math.min(0.35 + 0.45 * camera.aspect, 1.6), -R * 0.1, 0);
     camera.position.z = 8.2;
   } else {
-    system.position.set(0, -R * 1.55, 0);
+    system.position.set(0, -R * 1.25, 0);     // mobile : plus la valeur est petite, plus la planète monte
     camera.position.z = 12;
   }
   camera.updateProjectionMatrix();
@@ -319,61 +334,9 @@ new ResizeObserver(layout).observe(stage);
 layout();
 
 // =========================================================================
-// 6. Rotation de la planète à la souris / au doigt
+// 6. Pas d'interaction : la planète ne se tourne ni à la souris, ni au doigt,
+//    ni au clavier. Seul le suivi automatique de la station la fait tourner.
 // =========================================================================
-const raycaster = new THREE.Raycaster();
-const pointer = new THREE.Vector2();
-const user = { yaw: 0, pitch: 0, vYaw: 0, vPitch: 0, dragging: false, x: 0, y: 0, id: null };
-
-function hitsPlanet(e) {
-  const r = canvas.getBoundingClientRect();
-  pointer.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
-  raycaster.setFromCamera(pointer, camera);
-  return raycaster.intersectObject(planet, false).length > 0;
-}
-
-canvas.addEventListener('pointerdown', (e) => {
-  if (!hitsPlanet(e)) return;
-  user.dragging = true;
-  user.id = e.pointerId;
-  user.x = e.clientX; user.y = e.clientY;
-  user.vYaw = user.vPitch = 0;
-  canvas.setPointerCapture(e.pointerId);
-  stage.classList.add('is-dragging');
-});
-
-canvas.addEventListener('pointermove', (e) => {
-  if (!user.dragging) {
-    stage.classList.toggle('is-over-planet', e.pointerType === 'mouse' && hitsPlanet(e));
-    return;
-  }
-  const dx = e.clientX - user.x, dy = e.clientY - user.y;
-  user.x = e.clientX; user.y = e.clientY;
-  const k = 0.006;
-  user.vYaw = dx * k;
-  user.vPitch = dy * k;
-  user.yaw += user.vYaw;
-  user.pitch = THREE.MathUtils.clamp(user.pitch + user.vPitch, -0.9, 0.9);
-});
-
-const endDrag = (e) => {
-  if (!user.dragging || e.pointerId !== user.id) return;
-  user.dragging = false;
-  stage.classList.remove('is-dragging');
-};
-canvas.addEventListener('pointerup', endDrag);
-canvas.addEventListener('pointercancel', endDrag);
-canvas.addEventListener('pointerleave', () => stage.classList.remove('is-over-planet'));
-
-// Clavier : flèches quand le canvas a le focus
-canvas.addEventListener('keydown', (e) => {
-  const step = 0.15;
-  if (e.key === 'ArrowLeft')  user.yaw -= step;
-  if (e.key === 'ArrowRight') user.yaw += step;
-  if (e.key === 'ArrowUp')    user.pitch = Math.max(-0.9, user.pitch - step);
-  if (e.key === 'ArrowDown')  user.pitch = Math.min(0.9, user.pitch + step);
-  if (e.key.startsWith('Arrow')) e.preventDefault();
-});
 
 // =========================================================================
 // 7. Animation calée sur l'heure réelle
@@ -383,19 +346,15 @@ const vel = new THREE.Vector3();
 const radial = new THREE.Vector3();
 const zAxis = new THREE.Vector3();
 const basis = new THREE.Matrix4();
+const srcPos = new THREE.Vector3();
+const srcVel = new THREE.Vector3();
+const srcNrm = new THREE.Vector3();
+const srcBasis = new THREE.Matrix4();
+const followMat = new THREE.Matrix4();
 const pad = (n, l = 4) => String(n).padStart(l, '0');
 let lastHud = 0, lastT = performance.now();
 
 function update(now, dt) {
-  // Inertie après un lâcher, puis retour doux de l'inclinaison
-  if (!user.dragging) {
-    user.yaw += user.vYaw;
-    user.pitch = THREE.MathUtils.clamp(user.pitch + user.vPitch, -0.9, 0.9);
-    user.vYaw *= 0.94; user.vPitch *= 0.94;
-    if (Math.abs(user.vPitch) < 0.0005) user.pitch *= 0.985;
-  }
-  userFrame.rotation.set(user.pitch, user.yaw, 0);
-
   const day = (now / PLANET_DAY_MS) * Math.PI * 2;
   spin.rotation.y = day;
   clouds.rotation.y = day * 0.08;          // les nuages dérivent un peu plus vite
@@ -409,6 +368,16 @@ function update(now, dt) {
   zAxis.crossVectors(vel, radial);
   basis.makeBasis(vel, radial, zAxis);
   ship.quaternion.setFromRotationMatrix(basis);
+
+  // Suivi : on fait tourner tout le système (globe + orbite) pour ramener la
+  // position et la direction de la station sur FOLLOW_POS / FOLLOW_VEL.
+  srcPos.copy(radial).applyQuaternion(orbitPlane.quaternion);
+  srcVel.copy(vel).applyQuaternion(orbitPlane.quaternion);
+  srcNrm.crossVectors(srcPos, srcVel);
+  srcBasis.makeBasis(srcPos, srcVel, srcNrm).transpose();
+  followMat.multiplyMatrices(followTarget, srcBasis);
+  follow.quaternion.setFromRotationMatrix(followMat);
+
   if (gravityRing) gravityRing.rotation.x += dt * 0.5;
 
   const arr = trailGeo.attributes.position.array;
