@@ -6,12 +6,12 @@
   const incidents = (window.JOURNAL_INCIDENTS || []).slice()
     .sort((a, b) => new Date(b.detectedAt) - new Date(a.detectedAt));
 
-  const SEVERITY = { low: ['Low', 1], medium: ['Medium', 2], high: ['High', 3] };
+  const SEVERITY = { low: ['Faible', 1], medium: ['Moyenne', 2], high: ['Haute', 3] };
   const STATUS = {
-    'investigating': 'Investigating',
-    'in-progress':   'In progress',
-    'monitoring':    'Monitoring',
-    'resolved':      'Resolved'
+    'investigating': 'Diagnostic',
+    'in-progress':   'En cours',
+    'monitoring':    'Sous surveillance',
+    'resolved':      'Résolu'
   };
 
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => (
@@ -32,10 +32,10 @@
   const open = incidents.filter((i) => statusOf(i) !== 'resolved');
   const worst = open.reduce((m, i) => Math.max(m, SEVERITY[i.severity]?.[1] || 0), 0);
   const ship = [
-    ['All systems nominal', 'ok'],
-    ['Nominal',             'info'],
-    ['Degraded',            'warn'],
-    ['Alert',               'alert']
+    ['Tous systèmes nominaux', 'ok'],
+    ['Nominal',                'info'],
+    ['Dégradé',                'warn'],
+    ['Alerte',                 'alert']
   ][worst];
 
   const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
@@ -78,11 +78,11 @@
 
         <dl class="incident-facts">
           <div><dt class="mono">Nature</dt><dd>${esc(inc.nature)}</dd></div>
-          <div><dt class="mono">${resolved ? 'Resolution' : 'Expected fix'}</dt><dd>${esc(inc.fix)}</dd></div>
+          <div><dt class="mono">${resolved ? 'Résolution' : 'Résolution prévue'}</dt><dd>${esc(inc.fix)}</dd></div>
         </dl>
 
         <details class="incident-log">
-          <summary class="mono">Timeline · ${(inc.updates || []).length} updates</summary>
+          <summary class="mono">Chronologie · ${(inc.updates || []).length} mises à jour</summary>
           <ol class="incident-timeline">${steps}</ol>
         </details>
       </article>

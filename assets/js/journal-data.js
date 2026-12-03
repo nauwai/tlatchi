@@ -19,31 +19,31 @@ window.JOURNAL_INCIDENTS = [
   {
     // EVT-02 — Incident technique mineur
     id: "INC-0001",
-    title: "Thermal sensor failure, module 3",
-    nature: "Thermal control",
+    title: "Défaillance d'un capteur thermique, module 3",
+    nature: "Contrôle thermique",
     severity: "low",
     detectedAt: "2079-12-03T11:00:00Z",
-    summary: "Redundant sensor: the backup took over. No impact on the mission.",
-    fix: "Faulty sensor replaced by Spc. T. Wong in 4 h. Module 3 readings back to nominal, backup sensor on standby again.",
+    summary: "Capteur redondant : le capteur de secours a pris le relais. Aucun impact sur la mission.",
+    fix: "Capteur défaillant remplacé par Spc. T. Wong en 4 h. Les mesures du module 3 sont revenues à la normale, le capteur de secours repasse en veille.",
     updates: [
-      { at: "2079-12-03T11:00:00Z", status: "investigating", text: "Sensor failure detected. Backup sensor took over. Diagnosis under way." },
-      { at: "2079-12-03T11:25:00Z", status: "in-progress",   text: "Spc. T. Wong, flight engineer, starts the repair. Estimated time: 4 h." },
-      { at: "2079-12-03T14:40:00Z", status: "monitoring",    text: "New sensor installed. Readings compared with the backup for 20 min." },
-      { at: "2079-12-03T15:05:00Z", status: "resolved",      text: "Readings stable and consistent. Incident closed." }
+      { at: "2079-12-03T11:00:00Z", status: "investigating", text: "Défaillance du capteur détectée. Le capteur de secours prend le relais. Diagnostic en cours." },
+      { at: "2079-12-03T11:25:00Z", status: "in-progress",   text: "Spc. T. Wong, ingénieure de bord, commence la réparation. Durée estimée : 4 h." },
+      { at: "2079-12-03T14:40:00Z", status: "monitoring",    text: "Nouveau capteur installé. Mesures comparées à celles du capteur de secours pendant 20 min." },
+      { at: "2079-12-03T15:05:00Z", status: "resolved",      text: "Mesures stables et cohérentes. Incident clos." }
     ]
   },
   {
     // EVT-04 — Tempête solaire
     id: "INC-0002",
-    title: "Class M4 solar storm, communications reduced",
-    nature: "Space weather · Communications",
+    title: "Tempête solaire de classe M4, communications réduites",
+    nature: "Météo spatiale · Communications",
     severity: "medium",
     detectedAt: "2079-12-03T15:00:00Z",
-    summary: "Data rate down to 10 % for 6 to 8 h. Crew safe. Short messages only.",
-    fix: "Storm expected to pass in 6–8 h. Full data rate back between 21:45 and 23:45 UTC.",
+    summary: "Débit réduit à 10 % pendant 6 à 8 h. Équipage en sécurité. Messages courts uniquement.",
+    fix: "Fin de la tempête attendue d'ici 6 à 8 h. Retour au plein débit entre 21:45 et 23:45 UTC.",
     updates: [
-      { at: "2079-12-03T15:00:00Z", status: "investigating", text: "Storm detected. Impact on communications expected at 15:45." },
-      { at: "2079-12-03T15:45:00Z", status: "in-progress",   text: "Data rate drops to 10 %. COM-DEGRAD protocol on: bandwidth saving mode." }
+      { at: "2079-12-03T15:00:00Z", status: "investigating", text: "Tempête détectée. Impact sur les communications attendu à 15:45." },
+      { at: "2079-12-03T15:45:00Z", status: "in-progress",   text: "Le débit chute à 10 %. Protocole COM-DEGRAD activé : mode économie de bande passante." }
     ]
   }
 ];

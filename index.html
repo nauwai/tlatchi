@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BIOSIS Cell — Aurora Control Center</title>
+  <title>Cellule BIOSIS — Centre de Contrôle Aurora</title>
   <meta name="description"
-    content="BIOSIS, a communication cell of the Aurora Control Center. Follow the AURORA mission live as Odyssey IV enters orbit around Kepler-452c.">
+    content="BIOSIS, cellule de communication du Centre de Contrôle Aurora. Suivez en direct la mission AURORA : l'Odyssey IV entre en orbite autour de Kepler-452c.">
   <link rel="icon" type="image/png" href="assets/images/logo-biosis.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,33 +24,33 @@
   <!-- ===== HEADER ===== -->
   <header class="site-header on-hero">
     <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="BIOSIS Cell, back to top">
+      <a href="#top" class="brand" aria-label="Cellule BIOSIS, retour en haut">
         <img class="brand-mark" src="assets/images/logo-biosis.png" alt="" width="28" height="30">
         <span class="brand-name">BIOSIS</span>
       </a>
 
       <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">
-        <span class="sr-only">Open menu</span>
+        <span class="sr-only">Ouvrir le menu</span>
         <span class="nav-toggle-bar"></span>
         <span class="nav-toggle-bar"></span>
       </button>
 
-      <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+      <nav id="main-nav" class="main-nav" aria-label="Navigation principale">
         <ul>
-          <li><a href="#impact">About</a></li>
+          <li><a href="#impact">À propos</a></li>
           <li><a href="#cell">Mission AURORA</a></li>
           <li class="nav-drop">
             <button class="nav-drop-toggle" type="button" aria-expanded="false" aria-controls="nav-resources">
-              Resources
+              Ressources
               <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
                 <path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"
                   stroke-linejoin="round" />
               </svg>
             </button>
             <ul class="nav-drop-menu" id="nav-resources">
-              <li><a href="journal.html"><strong>Journal</strong><span>Technical log and incident board</span></a></li>
-              <li><a href="press-release.html"><strong>Press releases</strong><span>Official statements and media kit</span></a></li>
-              <li><a href="#"><strong>Brand</strong><span>Logo, colors and usage guidelines</span></a></li>
+              <li><a href="journal.html"><strong>Journal de bord</strong><span>Journal technique et suivi des incidents</span></a></li>
+              <li><a href="press-release.html"><strong>Communiqués de presse</strong><span>Déclarations officielles et kit média</span></a></li>
+              <li><a href="#"><strong>Marque</strong><span>Logo, couleurs et règles d'usage</span></a></li>
             </ul>
           </li>
           <li><a href="#transmissions" class="nav-cta">Transmissions</a></li>
@@ -70,28 +70,28 @@
           <span class="planet-marker-dot"></span>
           <span class="planet-marker-text">
             <span class="mono">Zone Alpha</span>
-            <span>Aurelia Valley</span>
+            <span>Vallée d'Aurelia</span>
           </span>
         </div>
 
 
         <div class="container hero-content">
           <div class="hero-text">
-            <h1>Odyssey IV has arrived.<br>Kepler-452c awaits.</h1>
+            <h1>L'Odyssey&nbsp;IV est arrivé.<br>Kepler-452c nous attend.</h1>
             <p class="lead">
-              After an 18-month journey, six astronauts are in orbit around an exoplanet
-              1,400 light-years from Earth. The Aurora Control Center relays every
-              transmission, live.
+              Après 18 mois de voyage, six astronautes sont en orbite autour d'une exoplanète
+              située à 1 400 années-lumière de la Terre. Le Centre de Contrôle Aurora relaie
+              chaque transmission, en direct.
             </p>
             <div class="hero-actions">
-              <a href="#transmissions" class="btn btn-primary">Follow the transmissions</a>
-              <a href="#cell" class="btn btn-secondary">Discover the mission</a>
+              <a href="#transmissions" class="btn btn-primary">Suivre les transmissions</a>
+              <a href="#cell" class="btn btn-secondary">Découvrir la mission</a>
             </div>
           </div>
         </div>
 
         <!-- Position de l'Odyssey IV au-dessus du sol (mise à jour par planet.js) -->
-        <p class="hero-coords mono" id="hud-pos" aria-label="Odyssey IV ground track">--</p>
+        <p class="hero-coords mono" id="hud-pos" aria-label="Position de l'Odyssey IV au-dessus du sol">--</p>
       </div>
     </section>
 
@@ -107,22 +107,22 @@
         <div class="alert-body">
           <p class="alert-kicker mono">
             <span class="alert-live" aria-hidden="true"></span>
-            Latest alert · <span data-alert="id">SIG-0001</span> · <span data-alert="level">Anomaly</span>
-            <span class="alert-status" data-alert="status">Confidential</span>
+            Dernière alerte · <span data-alert="id">SIG-0001</span> · <span data-alert="level">Anomalie</span>
+            <span class="alert-status" data-alert="status">Confidentiel</span>
           </p>
 
-          <h2 id="alert-title" data-alert="title">Anomalous signal detected</h2>
-          <p class="alert-summary" data-alert="summary">An unidentified signal is being analysed by the Aurora Control Center.</p>
+          <h2 id="alert-title" data-alert="title">Signal anormal détecté</h2>
+          <p class="alert-summary" data-alert="summary">Un signal non identifié est en cours d'analyse par le Centre de Contrôle Aurora.</p>
           <div class="alert-redacted" data-alert="redacted" aria-hidden="true"></div>
 
           <dl class="alert-meta">
-            <div><dt class="mono">Detected</dt><dd class="mono" data-alert="detected">--</dd></div>
-            <div><dt class="mono">Source</dt><dd class="mono" data-alert="source">Classified</dd></div>
-            <div><dt class="mono">Signal active for</dt><dd class="mono" data-alert="elapsed">--:--:--</dd></div>
+            <div><dt class="mono">Détecté</dt><dd class="mono" data-alert="detected">--</dd></div>
+            <div><dt class="mono">Source</dt><dd class="mono" data-alert="source">Classifiée</dd></div>
+            <div><dt class="mono">Signal actif depuis</dt><dd class="mono" data-alert="elapsed">--:--:--</dd></div>
           </dl>
 
           <div class="alert-updates">
-            <p class="mono alert-updates-title">Updates</p>
+            <p class="mono alert-updates-title">Mises à jour</p>
             <ol data-alert="updates" aria-live="polite"></ol>
           </div>
         </div>
@@ -133,25 +133,25 @@
     <!-- ===== IMPACT : onglets + grille de cartes ===== -->
     <section id="impact" class="section impact">
       <div class="container">
-        <h2 class="impact-title">Every transmission,<br>told to the whole world</h2>
+        <h2 class="impact-title">Chaque transmission,<br>racontée au monde entier</h2>
 
         <p class="lead impact-subtitle">
-          Press releases, visuals, videos and websites: for 32 hours, BIOSIS produces
-          the official communication of the AURORA mission.
+          Communiqués de presse, visuels, vidéos et sites web : pendant 32 heures, BIOSIS
+          produit la communication officielle de la mission AURORA.
         </p>
 
         <div class="impact-grid">
           <a href="#" class="impact-card impact-a img-orbital-approach">
-            <span class="impact-tag">ACC · Mission status</span>
-            <p>Odyssey IV enters orbit around Kepler-452c after an 18-month journey</p>
+            <span class="impact-tag">CCA · Statut de la mission</span>
+            <p>L'Odyssey IV entre en orbite autour de Kepler-452c après 18 mois de voyage</p>
           </a>
           <a href="#" class="impact-card impact-m img-aurelia-valley">
-            <span class="impact-tag">Live</span>
-            <p>The first images of the surface are imminent. On Earth, 8 billion people are waiting.</p>
+            <span class="impact-tag">En direct</span>
+            <p>Les premières images de la surface sont imminentes. Sur Terre, 8 milliards de personnes attendent.</p>
           </a>
           <a href="#" class="impact-card impact-b img-orbit">
-            <span class="impact-tag">Crew</span>
-            <p>Six astronauts chosen from 12,000 candidates, led by Commander E. Ripley</p>
+            <span class="impact-tag">Équipage</span>
+            <p>Six astronautes choisis parmi 12 000 candidats, sous le commandement de la Cdt. E. Ripley</p>
           </a>
           <span class="impact-deco impact-s" aria-hidden="true"></span>
           <span class="impact-deco impact-t" aria-hidden="true"></span>
@@ -163,17 +163,17 @@
     <section id="cell" class="section about-section">
       <div class="container">
         <div class="about-intro">
-          <h2>Thirty-two years of a single journey</h2>
+          <h2>Trente-deux ans pour un seul voyage</h2>
           <p class="lead">
-            BIOSIS is the communication cell of the Aurora Control Center. From the first
-            signal of Kepler-452c to the arrival of Odyssey IV, we tell every step of the
-            mission to the whole world.
+            BIOSIS est la cellule de communication du Centre de Contrôle Aurora. Du premier
+            signal de Kepler-452c à l'arrivée de l'Odyssey IV, nous racontons chaque étape
+            de la mission au monde entier.
           </p>
         </div>
 
         <!-- Les traits et les dates sont générés par assets/js/chrono.js -->
         <div class="chrono" id="chrono">
-          <button class="chrono-arrow chrono-prev" type="button" aria-label="Previous date">
+          <button class="chrono-arrow chrono-prev" type="button" aria-label="Date précédente">
             <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
               <path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
                 stroke-linejoin="round" />
@@ -182,7 +182,7 @@
 
           <div class="chrono-track">
             <div class="chrono-ticks" aria-hidden="true"></div>
-            <div class="chrono-events" role="group" aria-label="Mission timeline"></div>
+            <div class="chrono-events" role="group" aria-label="Frise de la mission"></div>
             <div class="chrono-info" aria-live="polite">
               <p class="chrono-title"></p>
               <span class="chrono-cursor" aria-hidden="true"><span></span></span>
@@ -191,7 +191,7 @@
             </div>
           </div>
 
-          <button class="chrono-arrow chrono-next" type="button" aria-label="Next date">
+          <button class="chrono-arrow chrono-next" type="button" aria-label="Date suivante">
             <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
               <path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
                 stroke-linejoin="round" />
@@ -205,30 +205,30 @@
     <section id="transmissions" class="section updates">
       <div class="container">
         <div class="updates-head">
-          <h2>Latest transmissions</h2>
-          <a href="#" class="btn btn-secondary">All transmissions</a>
+          <h2>Dernières transmissions</h2>
+          <a href="#" class="btn btn-secondary">Toutes les transmissions</a>
         </div>
 
         <div class="updates-grid">
           <a href="#impact" class="update-card">
             <div class="update-visual tex-green-leaf" aria-hidden="true">
-              <span class="update-big">In orbit</span><span class="update-small mono">Odyssey IV · Kepler-452c</span>
+              <span class="update-big">En orbite</span><span class="update-small mono">Odyssey IV · Kepler-452c</span>
             </div>
-            <h3>Odyssey IV reaches orbit around Kepler-452c after 18 months</h3>
+            <h3>L'Odyssey IV atteint l'orbite de Kepler-452c après 18 mois</h3>
             <p class="update-meta"><span>Mission</span> <time datetime="2079-12-03">Dec 3, 2079</time></p>
           </a>
           <a href="#" class="update-card">
             <div class="update-visual tex-dry-leaf" aria-hidden="true">
-              <span class="update-big">Surface</span><span class="update-small mono">First images · imminent</span>
+              <span class="update-big">Surface</span><span class="update-small mono">Premières images · imminentes</span>
             </div>
-            <h3>The first images of the surface are imminent</h3>
-            <p class="update-meta"><span>Imagery</span> <time datetime="2079-12-03">Dec 3, 2079</time></p>
+            <h3>Les premières images de la surface sont imminentes</h3>
+            <p class="update-meta"><span>Imagerie</span> <time datetime="2079-12-03">Dec 3, 2079</time></p>
           </a>
           <a href="#" class="update-card">
             <div class="update-visual tex-blue-ink" aria-hidden="true">
-              <span class="update-big">32 h</span><span class="update-small mono">ACC · Live coverage</span>
+              <span class="update-big">32 h</span><span class="update-small mono">CCA · Couverture en direct</span>
             </div>
-            <h3>The Aurora Control Center opens 32 hours of live communication</h3>
+            <h3>Le Centre de Contrôle Aurora ouvre 32 heures de communication en direct</h3>
             <p class="update-meta"><span>Communication</span> <time datetime="2079-12-03">Dec 3, 2079</time></p>
           </a>
         </div>
@@ -242,11 +242,10 @@
       <div>
         <p class="brand"><img class="brand-mark" src="assets/images/logo-biosis.png" alt="" width="28" height="30"><span
             class="brand-name">BIOSIS</span></p>
-        <p class="footer-note">Communication cell of the Aurora Control Center.<br>AURORA Mission · Odyssey IV ·
-          Kepler-452c</p>
+        <p class="footer-note">Cellule de communication du Centre de Contrôle Aurora.<br>Mission AURORA · Odyssey IV · Kepler-452c</p>
       </div>
       <div>
-        <p class="footer-title mono">Credits</p>
+        <p class="footer-title mono">Crédits</p>
         <ul class="credits">
           <li>Macsven Donato Derouen</li>
           <li>Alvin Bonaventure Sanchez</li>
@@ -258,8 +257,8 @@
         </ul>
       </div>
       <div>
-        <p class="footer-title mono">Context</p>
-        <p class="footer-note">Created for the AURORA hackathon, BUT MMI, December 2026. Fictional universe.</p>
+        <p class="footer-title mono">Contexte</p>
+        <p class="footer-note">Réalisé pour le hackathon AURORA, BUT MMI, décembre 2026. Univers fictif.</p>
       </div>
     </div>
   </footer>

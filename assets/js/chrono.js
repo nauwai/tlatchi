@@ -7,12 +7,12 @@
 // date au format AAAA (ou AAAA-MM si le mois est connu),
 // title = au-dessus du curseur, text = en dessous
 const EVENTS = [
-  { date: '2047', title: 'First signal',     text: 'Unusual atmospheric signatures detected on Kepler-452c, 1,400 light-years away.' },
-  { date: '2058', title: 'AURORA Program',   text: 'The International Space Agency launches AURORA. Budget: 2 trillion credits.' },
-  { date: '2071', title: 'Odyssey IV',       text: 'Completed after 13 years of construction in Earth orbit. 340 meters long.' },
-  { date: '2072', title: 'Crew selection',   text: 'Six astronauts chosen from 12,000 candidates for 5 years of training.' },
-  { date: '2077', title: 'Launch',           text: 'Odyssey IV leaves Earth orbit. 8 billion witnesses.' },
-  { date: '2079', title: 'Orbit insertion',  text: 'After an 18-month journey, Odyssey IV reaches orbit around Kepler-452c.' },
+  { date: '2047', title: 'Premier signal',          text: 'Signatures atmosphériques inhabituelles détectées sur Kepler-452c, à 1 400 années-lumière.' },
+  { date: '2058', title: 'Programme AURORA',        text: 'L\'Agence Spatiale Internationale lance AURORA. Budget : 2 000 milliards de crédits.' },
+  { date: '2071', title: 'Odyssey IV',              text: 'Achevé après 13 ans de construction en orbite terrestre. 340 mètres de long.' },
+  { date: '2072', title: 'Sélection de l\'équipage', text: 'Six astronautes retenus parmi 12 000 candidats, pour 5 ans d\'entraînement.' },
+  { date: '2077', title: 'Lancement',               text: 'L\'Odyssey IV quitte l\'orbite terrestre. 8 milliards de témoins.' },
+  { date: '2079', title: 'Mise en orbite',          text: 'Après 18 mois de voyage, l\'Odyssey IV atteint l\'orbite de Kepler-452c.' },
 ];
 
 const START = '2045-01';      // début de la frise
@@ -20,7 +20,7 @@ const END   = '2081-12';      // fin de la frise
 const TICK_MONTHS = 6;        // un trait fin tous les 6 mois
 
 // ---------- Utilitaires ----------
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const MONTHS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
 // AAAA seule = milieu de l'année sur la frise, affichée « 2047 »
 const toMonths = (d) => { const [y, m] = d.split('-').map(Number); return y * 12 + (m ? m - 1 : 6); };
 const fmt = (d) => { const [y, m] = d.split('-').map(Number); return m ? `${MONTHS[m - 1]} ${y}` : String(y); };

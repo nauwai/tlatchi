@@ -97,21 +97,32 @@
     alert.innerHTML = `
       <div class="container storm-alert-inner">
         <span class="storm-status"><span class="storm-dot" aria-hidden="true"></span>
-          Solar storm<span class="storm-status-long">&nbsp;· Communications degraded</span></span>
+          Tempête solaire<span class="storm-status-long">&nbsp;· Communications dégradées</span></span>
         <span class="storm-metrics">
-          <span>Odyssey IV link <b data-storm="signal">34%</b></span>
-          <span class="storm-hide-sm">Packet loss <b data-storm="loss">41%</b></span>
-          <span class="storm-hide-sm storm-hide-md">Next clear window <b data-storm="window">00:12:47</b></span>
+          <span>Liaison Odyssey IV <b data-storm="signal">34%</b></span>
+          <span class="storm-hide-sm">Perte de paquets <b data-storm="loss">41%</b></span>
+          <span class="storm-hide-sm storm-hide-md">Fenêtre dans <b data-storm="window">00:12:47</b></span>
         </span>
-        <button class="storm-toggle" type="button">Restore signal</button>
+        <button class="storm-toggle" type="button">Rétablir le signal</button>
       </div>`;
     document.body.prepend(alert);
     alert.querySelector('.storm-toggle').addEventListener('click', () => setStorm(false));
 
+    // Le bandeau masque ses dernières mesures tant qu'elles ne tiennent pas en entier
+    // (aucun libellé coupé, quelle que soit la largeur de l'écran)
+    const metrics = alert.querySelector('.storm-metrics');
+    const fit = () => {
+      const items = [...metrics.children];
+      items.forEach((el) => { el.hidden = false; });
+      for (let i = items.length - 1; i > 0 && metrics.scrollWidth > metrics.clientWidth + 1; i--) items[i].hidden = true;
+    };
+    new ResizeObserver(fit).observe(alert);
+    if (document.fonts) document.fonts.ready.then(fit);
+
     const resume = document.createElement('button');
     resume.className = 'storm-resume';
     resume.type = 'button';
-    resume.textContent = 'Simulate solar storm';
+    resume.textContent = 'Simuler la tempête solaire';
     resume.addEventListener('click', () => setStorm(true));
     document.body.append(resume);
 
@@ -120,8 +131,8 @@
     lossScreen.setAttribute('aria-hidden', 'true');
     lossScreen.innerHTML = `
       <div class="storm-loss-box">
-        <span class="storm-loss-title">Signal lost</span>
-        <span class="storm-loss-sub">Reconnecting to Odyssey IV<span class="storm-loss-dots"></span></span>
+        <span class="storm-loss-title">Signal perdu</span>
+        <span class="storm-loss-sub">Reconnexion à l'Odyssey IV<span class="storm-loss-dots"></span></span>
       </div>`;
     document.body.append(lossScreen);
 

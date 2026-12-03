@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Technical log — BIOSIS Cell · Aurora Control Center</title>
+  <title>Journal de bord technique — Cellule BIOSIS · Centre de Contrôle Aurora</title>
   <meta name="description"
-    content="Technical log of the AURORA mission: every incident on board Odyssey IV, its severity, its status and its resolution, published openly by the Aurora Control Center.">
+    content="Journal de bord technique de la mission AURORA : chaque incident à bord de l'Odyssey IV, sa gravité, son statut et sa résolution, publiés en toute transparence par le Centre de Contrôle Aurora.">
   <link rel="icon" type="image/png" href="assets/images/logo-biosis.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,33 +24,33 @@
   <!-- ===== HEADER ===== -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="brand" aria-label="BIOSIS Cell, home">
+      <a href="index.html" class="brand" aria-label="Cellule BIOSIS, accueil">
         <img class="brand-mark" src="assets/images/logo-biosis.png" alt="" width="28" height="30">
         <span class="brand-name">BIOSIS</span>
       </a>
 
       <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">
-        <span class="sr-only">Open menu</span>
+        <span class="sr-only">Ouvrir le menu</span>
         <span class="nav-toggle-bar"></span>
         <span class="nav-toggle-bar"></span>
       </button>
 
-      <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+      <nav id="main-nav" class="main-nav" aria-label="Navigation principale">
         <ul>
-          <li><a href="index.html#impact">About</a></li>
+          <li><a href="index.html#impact">À propos</a></li>
           <li><a href="index.html#cell">Mission AURORA</a></li>
           <li class="nav-drop">
             <button class="nav-drop-toggle" type="button" aria-expanded="false" aria-controls="nav-resources">
-              Resources
+              Ressources
               <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
                 <path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"
                   stroke-linejoin="round" />
               </svg>
             </button>
             <ul class="nav-drop-menu" id="nav-resources">
-              <li><a href="journal.html" aria-current="page"><strong>Journal</strong><span>Technical log and incident board</span></a></li>
-              <li><a href="press-release.html"><strong>Press releases</strong><span>Official statements and media kit</span></a></li>
-              <li><a href="#"><strong>Brand</strong><span>Logo, colors and usage guidelines</span></a></li>
+              <li><a href="journal.html" aria-current="page"><strong>Journal de bord</strong><span>Journal technique et suivi des incidents</span></a></li>
+              <li><a href="press-release.html"><strong>Communiqués de presse</strong><span>Déclarations officielles et kit média</span></a></li>
+              <li><a href="#"><strong>Marque</strong><span>Logo, couleurs et règles d'usage</span></a></li>
             </ul>
           </li>
           <li><a href="index.html#transmissions" class="nav-cta">Transmissions</a></li>
@@ -66,41 +66,41 @@
       <div class="container">
         <div class="journal-top">
           <div class="journal-title">
-            <p class="mono journal-kicker">ACC · Odyssey IV</p>
-            <h1 id="board-title">Technical log</h1>
-            <p class="lead">Every incident on board, published as it happens.</p>
+            <p class="mono journal-kicker">CCA · Odyssey IV</p>
+            <h1 id="board-title">Journal de bord technique</h1>
+            <p class="lead">Chaque incident à bord, publié dès qu'il survient.</p>
           </div>
 
           <dl class="journal-status" aria-live="polite">
             <div class="journal-stat">
-              <dt class="mono">Ship</dt>
+              <dt class="mono">Vaisseau</dt>
               <dd><span class="state-dot" id="js-ship-dot" aria-hidden="true"></span><span id="js-ship-status">--</span>
               </dd>
             </div>
             <div class="journal-stat">
-              <dt class="mono">Open</dt>
+              <dt class="mono">En cours</dt>
               <dd id="js-open">--</dd>
             </div>
             <div class="journal-stat">
-              <dt class="mono">Resolved</dt>
+              <dt class="mono">Résolus</dt>
               <dd id="js-resolved">--</dd>
             </div>
           </dl>
         </div>
 
-        <div class="journal-filters" role="group" aria-label="Filter incidents by status">
-          <button type="button" class="journal-filter" data-filter="all" aria-pressed="true">All</button>
-          <button type="button" class="journal-filter" data-filter="open" aria-pressed="false">In progress</button>
-          <button type="button" class="journal-filter" data-filter="resolved" aria-pressed="false">Resolved</button>
+        <div class="journal-filters" role="group" aria-label="Filtrer les incidents par statut">
+          <button type="button" class="journal-filter" data-filter="all" aria-pressed="true">Tous</button>
+          <button type="button" class="journal-filter" data-filter="open" aria-pressed="false">En cours</button>
+          <button type="button" class="journal-filter" data-filter="resolved" aria-pressed="false">Résolus</button>
         </div>
 
         <ol class="incident-list" id="incident-list"></ol>
-        <p class="journal-empty" id="journal-empty" hidden>No incident matches this filter.</p>
+        <p class="journal-empty" id="journal-empty" hidden>Aucun incident ne correspond à ce filtre.</p>
         <noscript>
-          <p class="journal-empty">Enable JavaScript to display the technical log.</p>
+          <p class="journal-empty">Activez JavaScript pour afficher le journal de bord.</p>
         </noscript>
 
-        <p class="journal-note mono">All times UTC · ship time</p>
+        <p class="journal-note mono">Heures en UTC · heure du vaisseau</p>
       </div>
     </section>
   </main>
@@ -111,11 +111,10 @@
       <div>
         <p class="brand"><img class="brand-mark" src="assets/images/logo-biosis.png" alt="" width="28" height="30"><span
             class="brand-name">BIOSIS</span></p>
-        <p class="footer-note">Communication cell of the Aurora Control Center.<br>AURORA Mission · Odyssey IV ·
-          Kepler-452c</p>
+        <p class="footer-note">Cellule de communication du Centre de Contrôle Aurora.<br>Mission AURORA · Odyssey IV · Kepler-452c</p>
       </div>
       <div>
-        <p class="footer-title mono">Credits</p>
+        <p class="footer-title mono">Crédits</p>
         <ul class="credits">
           <li>Macsven Donato Derouen</li>
           <li>Alvin Bonaventure Sanchez</li>
@@ -127,8 +126,8 @@
         </ul>
       </div>
       <div>
-        <p class="footer-title mono">Context</p>
-        <p class="footer-note">Created for the AURORA hackathon, BUT MMI, December 2026. Fictional universe.</p>
+        <p class="footer-title mono">Contexte</p>
+        <p class="footer-note">Réalisé pour le hackathon AURORA, BUT MMI, décembre 2026. Univers fictif.</p>
       </div>
     </div>
   </footer>

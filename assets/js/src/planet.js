@@ -416,7 +416,7 @@ function update(now, dt) {
     if (hud.alt) hud.alt.textContent = `${alt.toFixed(1)} km`;
     if (hud.vel) hud.vel.textContent = `${(ORBIT_VEL_KMS - Math.sin(angle * 2) * 0.02).toFixed(2)} km/s`;
     if (hud.orbit) hud.orbit.textContent = pad(orbitNo);
-    if (hud.pos) hud.pos.textContent = `${fmt(lat, 'N', 'S')} · ${fmt(lon, 'E', 'W')}`;
+    if (hud.pos) hud.pos.textContent = `${fmt(lat, 'N', 'S')} · ${fmt(lon, 'E', 'O')}`;
   }
 }
 

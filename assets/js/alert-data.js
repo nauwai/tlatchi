@@ -23,27 +23,27 @@
 window.SIGNAL_ALERT = {
   id: "SIG-0001",
   visibility: "confidential",            // "confidential" | "public"
-  level: "Anomaly",                      // libellé du niveau d'alerte
+  level: "Anomalie",                     // libellé du niveau d'alerte
   detectedAt: "2079-12-03T17:12:00Z",
 
   // Affiché tant que l'alerte est confidentielle
   confidential: {
-    title: "Anomalous signal detected",
-    summary: "Odyssey IV has picked up an unidentified signal. Its origin and content are being analysed by the Aurora Control Center. Details will be released after ACC clearance.",
-    source: "Classified"
+    title: "Signal anormal détecté",
+    summary: "L'Odyssey IV a capté un signal non identifié. Son origine et son contenu sont en cours d'analyse par le Centre de Contrôle Aurora. Les détails seront communiqués après validation du CCA.",
+    source: "Classifiée"
   },
 
   // Affiché quand l'alerte devient publique — À COMPLÉTER au moment de la publication
   public: {
-    title: "Anomalous signal: official statement",
-    summary: "[Public statement to be written by BIOSIS once the ACC declassifies the information.]",
-    source: "[To be confirmed]"
+    title: "Signal anormal : déclaration officielle",
+    summary: "[Déclaration publique à rédiger par BIOSIS une fois l'information déclassifiée par le CCA.]",
+    source: "[À confirmer]"
   },
 
   updates: [
-    { at: "2079-12-03T17:12:00Z", visibility: "public",       text: "Unusual signal recorded by the Odyssey IV long-range receivers." },
-    { at: "2079-12-03T17:30:00Z", visibility: "confidential", text: "First analysis of the signal by the science team." },
-    { at: "2079-12-03T18:05:00Z", visibility: "confidential", text: "Signal pattern compared with known natural sources." }
+    { at: "2079-12-03T17:12:00Z", visibility: "public",       text: "Signal inhabituel enregistré par les récepteurs longue portée de l'Odyssey IV." },
+    { at: "2079-12-03T17:30:00Z", visibility: "confidential", text: "Première analyse du signal par l'équipe scientifique." },
+    { at: "2079-12-03T18:05:00Z", visibility: "confidential", text: "Profil du signal comparé aux sources naturelles connues." }
   ],
 
   // Nombre d'emplacements vides affichés pour les prochaines mises à jour

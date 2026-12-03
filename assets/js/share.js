@@ -21,10 +21,10 @@
   copyBtn.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(url);
-      say('Link copied');
+      say('Lien copié');
     } catch (e) {
       // Repli : sélection manuelle si le presse-papiers est bloqué
-      window.prompt('Copy this link:', url);
+      window.prompt('Copiez ce lien :', url);
     }
   });
 

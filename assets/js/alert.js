@@ -25,7 +25,7 @@
   root.classList.toggle('is-public', isPublic);
   set('[data-alert="id"]', esc(data.id));
   set('[data-alert="level"]', esc(data.level));
-  set('[data-alert="status"]', isPublic ? 'Public' : 'Confidential');
+  set('[data-alert="status"]', isPublic ? 'Public' : 'Confidentiel');
   set('[data-alert="title"]', esc(content.title));
   set('[data-alert="summary"]', esc(content.summary));
   set('[data-alert="source"]', esc(content.source));
@@ -40,12 +40,12 @@
       return `<li class="alert-update${hidden ? ' is-redacted' : ''}">
         <time class="mono" datetime="${esc(u.at)}">${fmtTime(u.at)}</time>
         ${hidden
-          ? '<span class="alert-update-text"><span class="redact" style="width:70%"></span><span class="sr-only">Classified update</span></span>'
+          ? '<span class="alert-update-text"><span class="redact" style="width:70%"></span><span class="sr-only">Mise à jour classifiée</span></span>'
           : `<span class="alert-update-text">${esc(u.text)}</span>`}
       </li>`;
     });
   const slots = Array.from({ length: data.pendingSlots || 0 }, () =>
-    `<li class="alert-update is-pending"><time class="mono">--:--</time><span class="alert-update-text">Awaiting next update</span></li>`);
+    `<li class="alert-update is-pending"><time class="mono">--:--</time><span class="alert-update-text">En attente de la prochaine mise à jour</span></li>`);
   set('[data-alert="updates"]', slots.concat(rows).join(''));
 
   // Durée depuis la détection (heure de la mission = même jour et même heure, année courante)
