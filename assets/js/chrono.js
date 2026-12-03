@@ -3,18 +3,16 @@
 // Navigation : clic sur un trait, flèches ‹ ›, touches ← → (frise sélectionnée),
 // glisser horizontalement (doigt ou souris).
 
-// ---------- Données (fausses pour l'instant : à remplacer) ----------
-// date au format AAAA-MM, title = au-dessus du curseur, text = en dessous
+// ---------- Données (source : dossier de mission AURORA) ----------
+// date au format AAAA (ou AAAA-MM si le mois est connu),
+// title = au-dessus du curseur, text = en dessous
 const EVENTS = [
-  { date: '2047-03', title: 'First signal',       text: 'Atmospheric signatures detected on Kepler-452c.' },
-  { date: '2052-09', title: 'Confirmation',       text: 'Water and oxygen confirmed by three observatories.' },
-  { date: '2056-06', title: 'AURORA Program',     text: 'Funding approved for the first crewed interstellar mission.' },
-  { date: '2061-01', title: 'BIOSIS founded',     text: 'The communication cell joins the Aurora Control Center.' },
-  { date: '2064-11', title: 'Crew selection',     text: 'Six astronauts chosen from 12,000 candidates.' },
-  { date: '2071-10', title: 'Odyssey IV',         text: 'Assembly completed in orbit after 13 years of work.' },
-  { date: '2078-06', title: 'Launch',             text: 'Departure from Earth orbit, watched by 9 billion people.' },
-  { date: '2079-03', title: 'Halfway',            text: 'First live transmission from deep space.' },
-  { date: '2079-12', title: 'Orbit insertion',    text: 'Odyssey IV enters orbit around Kepler-452c.' },
+  { date: '2047', title: 'First signal',     text: 'Unusual atmospheric signatures detected on Kepler-452c, 1,400 light-years away.' },
+  { date: '2058', title: 'AURORA Program',   text: 'The International Space Agency launches AURORA. Budget: 2 trillion credits.' },
+  { date: '2071', title: 'Odyssey IV',       text: 'Completed after 13 years of construction in Earth orbit. 340 meters long.' },
+  { date: '2072', title: 'Crew selection',   text: 'Six astronauts chosen from 12,000 candidates for 5 years of training.' },
+  { date: '2077', title: 'Launch',           text: 'Odyssey IV leaves Earth orbit. 8 billion witnesses.' },
+  { date: '2079', title: 'Orbit insertion',  text: 'After an 18-month journey, Odyssey IV reaches orbit around Kepler-452c.' },
 ];
 
 const START = '2045-01';      // début de la frise
@@ -23,8 +21,9 @@ const TICK_MONTHS = 6;        // un trait fin tous les 6 mois
 
 // ---------- Utilitaires ----------
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const toMonths = (d) => { const [y, m] = d.split('-').map(Number); return y * 12 + (m - 1); };
-const fmt = (d) => { const [y, m] = d.split('-').map(Number); return `${MONTHS[m - 1]} ${y}`; };
+// AAAA seule = milieu de l'année sur la frise, affichée « 2047 »
+const toMonths = (d) => { const [y, m] = d.split('-').map(Number); return y * 12 + (m ? m - 1 : 6); };
+const fmt = (d) => { const [y, m] = d.split('-').map(Number); return m ? `${MONTHS[m - 1]} ${y}` : String(y); };
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 const chrono = document.getElementById('chrono');

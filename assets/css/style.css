@@ -522,7 +522,8 @@ p { text-wrap: pretty; }
   background: var(--ink);
   transition: transform var(--ease);
 }
-.nav-toggle[aria-expanded="true"] .nav-toggle-bar:first-of-type { transform: translateY(3.75px) rotate(45deg); }
+/* nth-of-type(2) : le 1er <span> du bouton est le texte caché « Open menu » */
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-of-type(2) { transform: translateY(3.75px) rotate(45deg); }
 .nav-toggle[aria-expanded="true"] .nav-toggle-bar:last-of-type  { transform: translateY(-3.75px) rotate(-45deg); }
 
 
@@ -1311,7 +1312,7 @@ p { text-wrap: pretty; }
    12. FOOTER
    ========================================================================= */
 .site-footer {
-  padding-top: var(--sp-8);
+  padding-block: var(--sp-8);   /* plus de bandeau bas : marge égale en haut et en bas */
   background: var(--white);
 }
 .footer-inner {
@@ -1407,6 +1408,7 @@ p { text-wrap: pretty; }
     padding: var(--sp-2) var(--gutter) var(--sp-5);
   }
   .main-nav a {
+    display: flex;               /* lien sur toute la largeur : filet et zone de clic complets */
     height: 52px;
     padding: 0;
     border-radius: 0;
