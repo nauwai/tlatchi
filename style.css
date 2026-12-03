@@ -1,0 +1,1113 @@
+/* =========================================================================
+   CELLULE BIOSIS — CCA · Feuille de style principale
+   Direction artistique inspirée d'elevenlabs.io : sobre, sombre, éditoriale.
+
+   ─────────────────────────────────────────────────────────────────────────
+   RÈGLES DE LA DA — À RESPECTER POUR TOUTE NOUVELLE PAGE OU SECTION
+   ─────────────────────────────────────────────────────────────────────────
+   1. TOKENS UNIQUEMENT
+      Aucune couleur, taille, espacement, rayon ou ombre en valeur brute
+      hors de :root. On utilise var(--…). Besoin d'une nouvelle valeur ?
+      On l'ajoute d'abord ici, et on se demande si elle est vraiment utile.
+
+   2. COULEURS
+      - Hero sombre sur --primary (#17140F). Corps de page clair sur
+        --body (#F4F7FB), cartes blanches, texte en --ink (= --primary).
+      - UNE seule couleur d'accent : --accent (orange Kepler).
+        Usages autorisés : la planète, l'indicateur « en direct »,
+        l'étape « maintenant » de la frise, les identifiants mono,
+        le repère « Zone Alpha » sur la planète.
+        Interdit sur : les boutons, les titres, les fonds de section.
+      - Pas de dégradé décoratif. Seules exceptions : la planète 3D et le
+        voile qui rend le texte du hero lisible.
+      - Fonds sombres réservés au hero et à la section « Transmissions »
+        (--primary, cartes en --secondary). Partout ailleurs : --body.
+
+   3. TYPOGRAPHIE — Dosis partout, Geist Mono pour les codes
+      - --font-display (Dosis 300) : h1, h2, chiffres clés. Toujours en
+        graisse 300, interlettrage négatif. Jamais en gras.
+      - --font-body (Dosis 400/500) : tout le texte courant et l'interface.
+        500 = maximum. Pas de 600 ni de 700.
+      - --font-mono (Geist Mono) : identifiants, codes, métadonnées.
+        Toujours en petite taille (--fs-xs). Jamais pour une phrase entière.
+      - Uniquement les tailles de l'échelle --fs-*.
+      - Pas de MAJUSCULES sauf dans les éléments mono.
+      - Pas d'italique sauf pour un mot étranger (ex. « Biosis »).
+
+   4. ESPACEMENT
+      - Échelle de 4 px : --sp-1 à --sp-10. Rien entre deux valeurs.
+      - Les sections respirent : --section-y en haut et en bas, toujours.
+
+   5. FORMES
+      - Angles droits partout : boutons, cartes, conteneurs, étiquettes
+        (--r-sm à --r-xl = 0). --r-pill est réservé aux points ronds.
+      - Les contours sont des filets de 0,5 à 1 px (--hairline / --line).
+        Jamais de bordure épaisse ni d'ombre marquée.
+
+   6. COMPOSANTS
+      - Deux boutons seulement : .btn-primary (noir) et .btn-secondary
+        (blanc + filet). Un seul .btn-primary visible par écran.
+      - Les cartes sont blanches sur fond --surface-1, ou --surface-1
+        sur fond blanc. Jamais de carte colorée.
+
+   7. MOUVEMENT
+      - Discret et utile : transitions de 150 à 250 ms (--ease).
+      - Une seule animation continue sur la page : la scène 3D du hero
+        (rotation de la planète, orbite de l'Odyssey IV calée sur l'heure).
+      - Pas d'effet « glow », pas de parallax, pas de texte qui apparaît
+        lettre par lettre. Tout est coupé si prefers-reduced-motion.
+
+   8. TON VISUEL
+      - Pas d'emoji, d'icône décorative ni de « néon spatial ».
+        Le champ d'étoiles du hero est fixe et discret, jamais scintillant. Le côté spatial vient du contenu, du vocabulaire
+        de mission (mono) et de la planète, pas d'effets.
+   ========================================================================= */
+
+
+/* =========================================================================
+   1. TOKENS
+   ========================================================================= */
+:root {
+  /* --- Couleurs de marque --- */
+  --primary:     #17140F;   /* fond du hero (et de la section Transmissions) */
+  --secondary:   #221E18;   /* cartes sur fond sombre */
+  --body:        #F4F7FB;   /* fond du corps de page (tout sauf le hero) */
+
+  /* --- Couleurs : corps de page clair --- */
+  --bg:          var(--body);        /* fond de page */
+  --white:       #ffffff;   /* cartes, texte et boutons clairs sur le hero */
+  --card:        #ffffff;   /* cartes, bouton secondaire */
+  --surface-1:   #ffffff;   /* conteneurs (piliers) */
+  --surface-2:   #E6EBF2;   /* survol, séparateurs pleins */
+  --ink:         var(--primary);   /* texte principal, bouton principal */
+  --ink-2:       #45403A;   /* texte fort secondaire */
+  --ink-3:       #6E6962;   /* texte secondaire, légendes */
+  --ink-4:       #9C978F;   /* texte désactivé, métadonnées faibles */
+  --line:        #DDE3EA;   /* filets */
+
+  /* --- Couleurs : accent et états --- */
+  --accent:      #f0521c;   /* orange Kepler — usage restreint (règle 2) */
+  --accent-deep: #8a2a0c;   /* ombre de la planète uniquement */
+  /* --- Couleurs d'état --- */
+  --error:       #E5374B;   /* erreur, alerte critique */
+  --warning:     #F5B400;   /* avertissement */
+  --success:     #2EAD68;   /* succès, statut nominal */
+  --info:        #3CACC8;   /* information */
+
+  /* --- Couleurs : section sombre --- */
+  --dark-bg:     var(--primary);
+  --dark-surface:var(--secondary);
+  --dark-line:   #2E2921;
+  --dark-ink:    #f5f3f1;
+  --dark-ink-2:  #b8b3ac;
+  --dark-ink-3:  #8f8a83;
+  --space-bg:    var(--primary);   /* fond de la scène 3D (hero) */
+
+  /* --- Typographie --- */
+  --font-display: "Dosis", system-ui, sans-serif;
+  --font-body:    "Dosis", system-ui, -apple-system, sans-serif;
+  --font-mono:    "Geist Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  --fs-xs:   0.8125rem;  /* 13 px — mono, métadonnées */
+  --fs-sm:   0.875rem;   /* 14 px — interface, boutons, légendes */
+  --fs-md:   1rem;       /* 16 px — texte de carte */
+  --fs-lg:   1.125rem;   /* 18 px — texte courant */
+  --fs-xl:   1.5rem;     /* 24 px — titres de carte */
+  --fs-2xl:  clamp(1.75rem, 3.2vw, 2.25rem);  /* 28 → 36 px — h2 */
+  --fs-3xl:  clamp(2.5rem, 5.5vw, 4rem);      /* 40 → 64 px — h1, chiffres */
+
+  --lh-tight: 1.1;
+  --lh-snug:  1.35;
+  --lh-body:  1.6;
+
+  --ls-display: -0.025em;
+  --ls-ui:      0.01em;
+  --ls-mono:    0.04em;
+
+  /* --- Espacement (base 4 px) --- */
+  --sp-1:  0.25rem;  /*   4 */
+  --sp-2:  0.5rem;   /*   8 */
+  --sp-3:  0.75rem;  /*  12 */
+  --sp-4:  1rem;     /*  16 */
+  --sp-5:  1.5rem;   /*  24 */
+  --sp-6:  2rem;     /*  32 */
+  --sp-7:  3rem;     /*  48 */
+  --sp-8:  4rem;     /*  64 */
+  --sp-9:  6rem;     /*  96 */
+  --sp-10: 8rem;     /* 128 */
+
+  --section-y: clamp(var(--sp-8), 10vw, var(--sp-10));
+  --gutter:    clamp(var(--sp-4), 4vw, var(--sp-7));
+  --container: 1200px;
+  --measure:   38rem;   /* largeur max d'un paragraphe */
+  --header-h:  64px;
+
+  /* --- Formes --- */
+  --r-sm:   0;     /* petits éléments, étiquettes */
+  --r-md:   0;     /* boutons, liens de navigation */
+  --r-lg:   0;     /* cartes */
+  --r-xl:   0;     /* grands conteneurs */
+  --r-pill: 9999px;  /* uniquement les points ronds (indicateurs) */
+
+  --hairline: 0 0 0 0.5px rgba(23, 20, 15, 0.14);
+  --shadow-card: 0 0 0 0.5px rgba(23, 20, 15, 0.08), 0 1px 2px rgba(23, 20, 15, 0.04);
+  --shadow-card-hover: 0 0 0 0.5px rgba(23, 20, 15, 0.16), 0 4px 12px rgba(23, 20, 15, 0.06);
+
+  /* --- Mouvement --- */
+  --ease: 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+
+/* =========================================================================
+   2. BASE
+   ========================================================================= */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + var(--sp-4));
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-lg);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+img, svg { display: block; max-width: 100%; }
+sup { font-size: 0.65em; line-height: 0; }
+::selection { background: var(--ink); color: var(--bg); }
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: var(--r-sm);
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+
+/* =========================================================================
+   3. TYPOGRAPHIE
+   ========================================================================= */
+h1, h2 {
+  font-family: var(--font-display);
+  font-weight: 300;
+  letter-spacing: var(--ls-display);
+  line-height: var(--lh-tight);
+  text-wrap: balance;
+}
+h1 { font-size: var(--fs-3xl); }
+h2 { font-size: var(--fs-2xl); }
+
+h3 {
+  font-family: var(--font-body);
+  font-size: var(--fs-md);
+  font-weight: 500;
+  line-height: var(--lh-snug);
+}
+
+p { text-wrap: pretty; }
+
+.lead {
+  max-width: var(--measure);
+  font-size: var(--fs-lg);
+  color: var(--ink-3);
+}
+.lead em {
+  font-style: italic;
+  color: var(--ink);
+}
+
+/* Étiquette de section : petit texte gris, pas de majuscules forcées */
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  letter-spacing: var(--ls-ui);
+  color: var(--ink-3);
+}
+
+/* Métadonnées techniques : seul endroit où les majuscules sont permises */
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 400;
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+}
+
+
+/* =========================================================================
+   4. LAYOUT
+   ========================================================================= */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section { padding-block: var(--section-y); }
+.section-alt { background: var(--bg); }
+
+.section-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  max-width: 44rem;
+  margin-bottom: var(--sp-8);
+}
+
+
+/* =========================================================================
+   5. BOUTONS
+   ========================================================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 var(--sp-5);
+  border-radius: var(--r-md);
+  font-family: var(--font-body);
+  font-size: var(--fs-md);
+  font-weight: 400;
+  letter-spacing: var(--ls-ui);
+  white-space: nowrap;
+  transition: background-color var(--ease), box-shadow var(--ease), color var(--ease);
+}
+.btn-primary {
+  background: var(--ink);
+  color: var(--white);
+}
+.btn-primary:hover { background: var(--ink-2); }
+
+.btn-secondary,
+.btn-ghost {  /* .btn-ghost = alias conservé pour le HTML existant */
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--hairline);
+}
+.btn-secondary:hover,
+.btn-ghost:hover { background: var(--surface-1); }
+
+
+/* =========================================================================
+   6. HEADER
+   ========================================================================= */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: rgba(244, 247, 251, 0.85);   /* --body à 85 % */
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  box-shadow: 0 0.5px 0 transparent;
+  transition: box-shadow var(--ease);
+}
+.site-header.is-scrolled { box-shadow: 0 0.5px 0 var(--line); }
+
+/* Au-dessus de la scène 3D : header transparent, texte clair */
+.site-header.on-hero:not(.menu-open) {
+  background: linear-gradient(180deg, rgba(23, 20, 15, 0.55) 0%, rgba(23, 20, 15, 0) 100%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+}
+.site-header.on-hero:not(.menu-open) .brand-mark { background: var(--white); }
+.site-header.on-hero:not(.menu-open) .brand-name,
+.site-header.on-hero:not(.menu-open) .main-nav a { color: var(--white); }
+.site-header.on-hero:not(.menu-open) .brand-sub {
+  color: var(--dark-ink-3);
+  box-shadow: inset 0.5px 0 0 rgba(255, 255, 255, 0.2);
+}
+.site-header.on-hero:not(.menu-open) .main-nav a:hover { background: rgba(255, 255, 255, 0.08); }
+.site-header.on-hero:not(.menu-open) .main-nav .nav-cta { background: var(--white); color: var(--primary); }
+.site-header.on-hero:not(.menu-open) .main-nav .nav-cta:hover { background: var(--surface-2); }
+.site-header.on-hero:not(.menu-open) .nav-toggle-bar { background: var(--white); }
+
+/* Logo puis navigation, tous deux alignés à gauche */
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--sp-7);
+  height: var(--header-h);
+}
+.nav-toggle { margin-left: auto; }   /* mobile : le burger reste à droite */
+
+/* Desktop : liens à gauche, bouton « Transmissions » seul à droite */
+@media (min-width: 721px) {
+  .main-nav { flex: 1; }
+  .main-nav li:has(.nav-cta) { margin-left: auto; }
+}
+
+.brand { display: flex; align-items: center; gap: var(--sp-3); }
+.brand-mark {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--r-pill);
+  background: var(--ink);
+}
+.brand-name {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+.brand-sub {
+  font-size: var(--fs-sm);
+  color: var(--ink-3);
+  padding-left: var(--sp-3);
+  box-shadow: inset 0.5px 0 0 var(--line);
+}
+
+.main-nav ul { display: flex; align-items: center; gap: var(--sp-1); }
+.main-nav a {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 var(--sp-3);
+  border-radius: var(--r-md);
+  font-size: var(--fs-sm);
+  letter-spacing: var(--ls-ui);
+  color: var(--ink);
+  transition: background-color var(--ease);
+}
+.main-nav a:hover { background: rgba(23, 20, 15, 0.05); }
+
+/* Bouton d'action du header : version compacte du bouton principal */
+.main-nav .nav-cta {
+  margin-left: var(--sp-2);
+  padding: 0 var(--sp-4);
+  background: var(--ink);
+  color: var(--white);
+}
+.main-nav .nav-cta:hover { background: var(--ink-2); }
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  width: 40px;
+  height: 40px;
+  padding: 0 var(--sp-3);
+  border: 0;
+  border-radius: var(--r-md);
+  background: none;
+  cursor: pointer;
+}
+.nav-toggle-bar {
+  display: block;
+  width: 100%;
+  height: 1.5px;
+  background: var(--ink);
+  transition: transform var(--ease);
+}
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:first-of-type { transform: translateY(3.75px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:last-of-type  { transform: translateY(-3.75px) rotate(-45deg); }
+
+
+/* =========================================================================
+   7. HERO — scène 3D (Kepler-452c + Odyssey IV)
+   ========================================================================= */
+.hero { padding-bottom: 0; }
+
+/* Scène plein écran, bord à bord : la planète vit en arrière-plan */
+.hero-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--header-h) + var(--sp-8)) 0 var(--sp-8);
+  background: var(--space-bg);
+  color: var(--dark-ink);
+}
+
+/* Contenu aligné sur la grille du site */
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;      /* texte centré verticalement (desktop) */
+  gap: var(--sp-7);
+  flex: 1;
+}
+
+#planet-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  outline: none;
+  pointer-events: none;         /* planète non interactive (pas de rotation au drag) */
+  transition: opacity 1200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Seul le bloc de texte capte les clics dans le hero */
+.hero-content { pointer-events: none; }
+.hero-text { align-self: flex-start; pointer-events: auto; }
+
+.hero-hint {
+  position: absolute;
+  top: calc(var(--header-h) + var(--sp-4));
+  right: var(--gutter);
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: var(--r-sm);
+  background: rgba(23, 20, 15, 0.6);
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: var(--dark-ink-2);
+  pointer-events: none;
+}
+.hero-stage.is-ready #planet-canvas { opacity: 1; }
+
+/* Voile fonctionnel : garantit la lisibilité du texte au-dessus de la planète */
+.hero-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--space-bg) 0%, rgba(23, 20, 15, 0.75) 30%, rgba(23, 20, 15, 0) 60%);
+}
+
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+  max-width: 34rem;
+}
+.hero-text h1 { color: var(--white); }
+.hero-text .label { color: var(--dark-ink-3); }
+.hero-text .lead { color: var(--dark-ink-2); }
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  margin-top: var(--sp-2);
+}
+/* Boutons inversés sur fond sombre */
+.hero-stage .btn-primary { background: var(--white); color: var(--primary); }
+.hero-stage .btn-primary:hover { background: var(--surface-2); }
+.hero-stage .btn-secondary {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--white);
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.hero-stage .btn-secondary:hover { background: rgba(255, 255, 255, 0.12); }
+
+/* Indicateur « en direct » : point fixe, sans halo */
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+}
+
+/* Coordonnées de l'Odyssey IV (N / S · E / W), discrètes en bas à droite */
+.hero-coords {
+  position: absolute;
+  right: var(--sp-6);
+  bottom: var(--sp-6);
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--dark-ink);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* Repère « Zone Alpha » projeté sur la planète */
+.planet-marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: -4px 0 0 -4px;
+  pointer-events: none;
+  transition: opacity var(--ease);
+}
+.planet-marker.is-hidden { opacity: 0; }
+.planet-marker-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+}
+.planet-marker-text {
+  display: flex;
+  flex-direction: column;
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: var(--r-sm);
+  background: rgba(23, 20, 15, 0.6);
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-snug);
+  white-space: nowrap;
+}
+.planet-marker-text .mono { color: var(--accent); }
+
+/* Sans WebGL : image fixe de la planète, le contenu reste lisible */
+.hero-stage.no-webgl {
+  background: url("../images/planet-fallback.jpg") right center / cover no-repeat, var(--space-bg);
+}
+.hero-stage.no-webgl #planet-canvas,
+.hero-stage.no-webgl .planet-marker,
+.hero-stage.no-webgl .hero-hint,
+.hero-stage.no-webgl .hero-coords { display: none; }
+
+/* --- Bandeau de télémétrie (sous la scène) --- */
+.mission-clock {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: var(--sp-6);
+  background: var(--card);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-card);
+}
+.mission-clock > div { padding: var(--sp-5); }
+.mission-clock > div + div { box-shadow: inset 0.5px 0 0 var(--line); }
+.mission-clock dt {
+  font-size: var(--fs-sm);
+  color: var(--ink-3);
+  margin-bottom: var(--sp-1);
+}
+.mission-clock dd {
+  font-family: var(--font-mono);
+  font-size: var(--fs-md);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--ink);
+}
+/* Statuts : .status-ok (alias de success), .status-success, .status-warning, .status-error, .status-info */
+.status-ok,
+.status-success { color: var(--success); }
+.status-warning { color: var(--warning); }
+.status-error   { color: var(--error); }
+.status-info    { color: var(--info); }
+
+
+/* =========================================================================
+   8. MISSION — frise et chiffres
+   ========================================================================= */
+.timeline { box-shadow: inset 0 0.5px 0 var(--line); }
+.timeline li {
+  display: grid;
+  grid-template-columns: 10rem 1fr;
+  gap: var(--sp-5);
+  padding-block: var(--sp-5);
+  box-shadow: inset 0 -0.5px 0 var(--line);
+}
+.timeline .year { color: var(--ink-3); padding-top: 0.2em; }
+.timeline p { max-width: var(--measure); color: var(--ink-2); }
+.timeline .is-now .year { color: var(--accent); }
+.timeline .is-now p { color: var(--ink); }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--sp-5);
+  margin-top: var(--sp-8);
+}
+.stats li { display: flex; flex-direction: column; gap: var(--sp-2); }
+.stat-value {
+  font-family: var(--font-display);
+  font-size: var(--fs-3xl);
+  font-weight: 300;
+  letter-spacing: var(--ls-display);
+  line-height: 1;
+}
+.stat-label { font-size: var(--fs-sm); color: var(--ink-3); }
+
+
+/* =========================================================================
+   9. ÉQUIPAGE — cartes
+   ========================================================================= */
+.crew {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-4);
+}
+.crew-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  padding: var(--sp-5);
+  background: var(--card);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow var(--ease);
+}
+.crew-card:hover { box-shadow: var(--shadow-card-hover); }
+
+.crew-id { color: var(--ink-4); margin-bottom: var(--sp-5); }
+.crew-card h3 {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 300;
+  letter-spacing: var(--ls-display);
+}
+.crew-role { font-size: var(--fs-sm); color: var(--ink-2); }
+.crew-card p:last-child {
+  margin-top: var(--sp-3);
+  font-size: var(--fs-sm);
+  color: var(--ink-3);
+}
+
+
+/* =========================================================================
+   10. À PROPOS — cellule
+   ========================================================================= */
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: var(--sp-8);
+}
+.about .section-head { margin-bottom: 0; }
+.about-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+}
+.about-body > p:not(.lead) { max-width: var(--measure); color: var(--ink-2); }
+
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--sp-3);
+  margin-top: var(--sp-4);
+}
+.pillars li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  padding: var(--sp-5);
+  background: var(--surface-1);
+  border-radius: var(--r-lg);
+}
+.pillars .mono { color: var(--ink-4); margin-bottom: var(--sp-3); }
+.pillars p { font-size: var(--fs-sm); color: var(--ink-3); }
+
+
+/* =========================================================================
+   11. TRANSMISSIONS — seule section sombre
+   ========================================================================= */
+.section-dark {
+  background: var(--dark-bg);
+  color: var(--dark-ink);
+}
+.section-dark .label { color: var(--dark-ink-3); }
+
+.transmission {
+  max-width: 52rem;
+  padding: var(--sp-6);
+  background: var(--dark-surface);
+  border-radius: var(--r-xl);
+  box-shadow: inset 0 0 0 0.5px var(--dark-line);
+}
+.transmission-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-5);
+  padding-bottom: var(--sp-4);
+  margin-bottom: var(--sp-5);
+  color: var(--dark-ink-3);
+  box-shadow: inset 0 -0.5px 0 var(--dark-line);
+}
+.transmission-meta span:first-child { color: var(--accent); }
+.transmission-title {
+  margin-bottom: var(--sp-3);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--dark-ink-3);
+}
+.transmission-body {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 300;
+  line-height: var(--lh-snug);
+  letter-spacing: -0.01em;
+}
+
+
+/* =========================================================================
+   12. FOOTER
+   ========================================================================= */
+.site-footer {
+  padding-top: var(--sp-8);
+  box-shadow: inset 0 0.5px 0 var(--line);
+}
+.footer-inner {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: var(--sp-7);
+}
+.site-footer .brand-name { font-size: var(--fs-md); }
+.footer-title { color: var(--ink-4); margin-bottom: var(--sp-4); }
+.footer-note {
+  margin-top: var(--sp-3);
+  font-size: var(--fs-sm);
+  color: var(--ink-3);
+}
+.footer-title + .footer-note { margin-top: 0; }
+.credits {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  margin-top: var(--sp-8);
+  padding-block: var(--sp-5);
+  color: var(--ink-4);
+  box-shadow: inset 0 0.5px 0 var(--line);
+}
+.footer-bottom a { transition: color var(--ease); }
+.footer-bottom a:hover { color: var(--ink); }
+
+
+/* =========================================================================
+   12 bis. COMMUNIQUÉ DE PRESSE — page communique-de-presse.html
+   Une feuille blanche posée sur --body, lue comme un document officiel :
+   émetteur + mentions en haut, titre, chapô, corps, citation, encadrés,
+   « Fin du communiqué ».
+   ========================================================================= */
+.site-header .main-nav a[aria-current="page"] { background: rgba(23, 20, 15, 0.05); }
+
+.press-page {
+  padding-top: calc(var(--header-h) + var(--sp-7));
+  padding-bottom: var(--section-y);
+}
+
+.press-back {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  margin-bottom: var(--sp-4);
+  font-size: var(--fs-sm);
+  letter-spacing: var(--ls-ui);
+  color: var(--ink-3);
+  transition: color var(--ease);
+}
+.press-back:hover { color: var(--ink); }
+
+.press {
+  max-width: 64rem;
+  margin-inline: auto;
+  padding: var(--sp-8);
+  background: var(--card);
+  border-radius: var(--r-xl);
+  box-shadow: var(--shadow-card);
+}
+
+/* Émetteur à gauche, mentions à droite, filet dessous */
+.press-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--sp-5);
+  padding-bottom: var(--sp-5);
+  margin-bottom: var(--sp-7);
+  box-shadow: inset 0 -0.5px 0 var(--line);
+}
+.press-issuer { display: flex; align-items: center; gap: var(--sp-3); }
+.press-issuer > span:last-child { display: flex; flex-direction: column; line-height: var(--lh-snug); }
+.press-issuer-sub { font-size: var(--fs-sm); color: var(--ink-3); }
+
+.press-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--sp-1);
+  margin: 0;
+  color: var(--ink-4);
+}
+.press-meta dd { margin: 0; }
+.press-meta .press-kind { color: var(--accent); }
+
+.press h1 {
+  max-width: 48rem;
+  margin-bottom: var(--sp-7);
+  color: var(--ink);
+}
+
+.press-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 14rem;
+  gap: var(--sp-8);
+  align-items: start;
+}
+
+.press-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+  max-width: var(--measure);
+  color: var(--ink-2);
+}
+
+/* Chapô : premier paragraphe, plus grand, ouvert par la ligne de date */
+.press-lead {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 300;
+  line-height: var(--lh-snug);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.press-dateline {
+  font-family: var(--font-body);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+/* Citation : filet vertical, pas de couleur */
+.press-quote {
+  margin-block: var(--sp-4);
+  padding-left: var(--sp-5);
+  box-shadow: inset 1px 0 0 var(--ink);
+}
+.press-quote blockquote { margin: 0; }
+.press-quote blockquote p {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 300;
+  line-height: var(--lh-snug);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.press-quote figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-1) var(--sp-3);
+  margin-top: var(--sp-4);
+  font-size: var(--fs-sm);
+  color: var(--ink);
+}
+.press-quote figcaption .mono { color: var(--ink-4); }
+
+.press-section,
+.press-about,
+.press-contact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+.press-section { margin-top: var(--sp-5); }
+.press h2 { color: var(--ink); }
+.press-about h2,
+.press-contact h2 {
+  font-family: var(--font-body);
+  font-size: var(--fs-md);
+  font-weight: 500;
+  letter-spacing: var(--ls-ui);
+}
+
+/* Encadrés de fin : « À propos » et « Contact presse » */
+.press-about {
+  margin-top: var(--sp-6);
+  padding-top: var(--sp-6);
+  box-shadow: inset 0 0.5px 0 var(--line);
+}
+.press-about p { font-size: var(--fs-md); color: var(--ink-3); }
+
+.press-contact {
+  padding: var(--sp-5);
+  background: var(--bg);
+  border-radius: var(--r-lg);
+}
+.press-contact address {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  font-style: normal;
+  font-size: var(--fs-md);
+  color: var(--ink);
+}
+.press-contact a {
+  align-self: flex-start;
+  box-shadow: inset 0 -0.5px 0 var(--ink);
+  transition: box-shadow var(--ease);
+}
+.press-contact a:hover { box-shadow: inset 0 -1px 0 var(--ink); }
+
+.press-end {
+  margin-top: var(--sp-6);
+  padding-top: var(--sp-5);
+  text-align: center;
+  color: var(--ink-4);
+  box-shadow: inset 0 0.5px 0 var(--line);
+}
+
+/* Chiffres clés : colonne de droite, reste visible au défilement */
+.press-facts {
+  position: sticky;
+  top: calc(var(--header-h) + var(--sp-5));
+  padding-left: var(--sp-5);
+  box-shadow: inset 0.5px 0 0 var(--line);
+}
+.press-facts > .mono { color: var(--ink-4); margin-bottom: var(--sp-5); }
+.press-facts ul { display: flex; flex-direction: column; gap: var(--sp-5); }
+.press-facts li { display: flex; flex-direction: column; gap: var(--sp-1); }
+.press-fact-value {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  font-weight: 300;
+  letter-spacing: var(--ls-display);
+  line-height: 1;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+@media (max-width: 960px) {
+  .press { padding: var(--sp-7) var(--sp-6); }
+  .press-layout { grid-template-columns: 1fr; gap: var(--sp-7); }
+  .press-facts {
+    position: static;
+    order: -1;
+    padding: var(--sp-5) 0 0;
+    box-shadow: inset 0 0.5px 0 var(--line);
+  }
+  .press-facts ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-4); }
+}
+
+@media (max-width: 720px) {
+  .press-page { padding-top: calc(var(--header-h) + var(--sp-4)); }
+  .press { padding: var(--sp-6) var(--sp-4); }
+  .press-meta { align-items: flex-start; }
+  .press-facts ul { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--sp-5); }
+  .press-quote { padding-left: var(--sp-4); }
+}
+
+/* Impression : le communiqué seul, sur papier */
+@media print {
+  .site-header, .site-footer, .press-back { display: none; }
+  body { background: var(--white); }
+  .press-page { padding: 0; }
+  .press { padding: 0; box-shadow: none; }
+  .press-facts { position: static; }
+}
+
+
+/* =========================================================================
+   13. RESPONSIVE — 2 points de rupture seulement : 960 px et 720 px
+   ========================================================================= */
+@media (max-width: 960px) {
+  .hero-stage {
+    min-height: max(100svh, 760px);
+    padding: calc(var(--header-h) + var(--sp-7)) 0 var(--sp-5);
+  }
+  .hero-content { justify-content: flex-start; }
+  .hero-stage::before {
+    background: linear-gradient(180deg, var(--space-bg) 0%, rgba(23, 20, 15, 0.7) 38%, rgba(23, 20, 15, 0) 60%);
+  }
+  .hero-coords { right: var(--sp-5); bottom: var(--sp-5); }
+  .hero-hint { top: var(--sp-5); right: var(--sp-5); bottom: auto; display: none; }
+  .crew { grid-template-columns: repeat(2, 1fr); }
+  .about { grid-template-columns: 1fr; gap: var(--sp-6); }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+  .footer-inner > div:first-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 720px) {
+  :root { --header-h: 56px; }
+
+  .nav-toggle { display: flex; }
+  .brand-sub { display: none; }
+
+  .main-nav {
+    position: absolute;
+    top: var(--header-h);
+    left: 0;
+    right: 0;
+    max-height: 0;
+    overflow: hidden;
+    background: var(--bg);
+    box-shadow: 0 0.5px 0 var(--line);
+    transition: max-height 300ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  .main-nav.is-open { max-height: 360px; }
+  .main-nav ul {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: var(--sp-2) var(--gutter) var(--sp-5);
+  }
+  .main-nav a {
+    height: 52px;
+    padding: 0;
+    border-radius: 0;
+    font-size: var(--fs-lg);
+    box-shadow: inset 0 -0.5px 0 var(--line);
+  }
+  .main-nav a:hover { background: none; }
+  .main-nav .nav-cta {
+    justify-content: center;
+    margin: var(--sp-4) 0 0;
+    border-radius: var(--r-md);
+    box-shadow: none;
+  }
+
+  .hero-stage { min-height: max(100svh, 900px); }
+  .hero-actions .btn { flex: 1 1 100%; }
+
+  .mission-clock { grid-template-columns: 1fr; }
+  .mission-clock > div + div { box-shadow: inset 0 0.5px 0 var(--line); }
+
+  .timeline li { grid-template-columns: 1fr; gap: var(--sp-1); }
+  .stats { grid-template-columns: repeat(2, 1fr); row-gap: var(--sp-6); }
+  .crew { grid-template-columns: 1fr; }
+  .pillars { grid-template-columns: 1fr; }
+  .transmission { padding: var(--sp-5); }
+  .footer-inner { grid-template-columns: 1fr; gap: var(--sp-6); }
+  .footer-bottom { flex-direction: column; }
+}
+
+
+/* =========================================================================
+   14. ACCESSIBILITÉ — mouvement réduit
+   ========================================================================= */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html { scroll-behavior: auto; }
+}
