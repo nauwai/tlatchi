@@ -31,18 +31,20 @@
           <li><a href="#impact">About</a></li>
           <li><a href="#team">Team</a></li>
           <li><a href="#cell">Mission AURORA</a></li>
+          <li><a href="#gallery">Gallery</a></li>
           <li class="nav-drop">
             <button class="nav-drop-toggle" type="button" aria-expanded="false" aria-controls="nav-resources">
               Resources
               <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
             <ul class="nav-drop-menu" id="nav-resources">
-              <li><a href="#transmissions"><strong>Journal</strong><span>Latest transmissions from Odyssey IV</span></a></li>
+              <li><a href="transmissions.html"><strong>Transmissions</strong><span>Every message from Odyssey IV</span></a></li>
+              <li><a href="journal.html"><strong>Journal</strong><span>Technical log and incident board</span></a></li>
               <li><a href="#"><strong>Press releases</strong><span>Official statements and media kit</span></a></li>
               <li><a href="#"><strong>Brand</strong><span>Logo, colors and usage guidelines</span></a></li>
             </ul>
           </li>
-          <li><a href="#transmissions" class="nav-cta">Transmissions</a></li>
+          <li><a href="transmissions.html" class="nav-cta">Transmissions</a></li>
         </ul>
       </nav>
     </div>
@@ -226,16 +228,99 @@
       </div>
     </section>
 
+    <!-- ===== GALERIE : premières images de Kepler-452c (visuels de l'équipe) ===== -->
+    <section id="gallery" class="section gallery">
+      <div class="container">
+        <div class="gallery-head">
+          <h2>First images of Kepler-452c</h2>
+          <p class="lead">
+            Captured from Odyssey IV during orbital insertion. Wine-red continents,
+            turquoise seas and a ring that crosses the sky: our first look at a world
+            1,400 light-years from home.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <button class="gallery-item" type="button"
+                  data-place="Kepler-452c | Aurelia Valley" data-date="03.12.2079 — 10:24:17 UTC" data-author="Lt. A. Laurent">
+            <img src="assets/images/gallery/kepler-452c-aurelia-valley.webp" width="673" height="754" loading="lazy" decoding="async"
+                 alt="Low-orbit view of the Aurelia Valley: a turquoise river winding through wine-red mountains, with the planet's ring rising above a pink horizon.">
+            <span class="gallery-caption mono">
+              <span>Kepler-452c | Aurelia Valley</span>
+              <span>03.12.2079 — 10:24:17 UTC</span>
+              <span>Lt. A. Laurent</span>
+            </span>
+            <span class="gallery-zoom" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="16" height="16"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </button>
+
+          <button class="gallery-item" type="button"
+                  data-place="Kepler-452c | Orbital approach" data-date="03.12.2079 — 09:12:36 UTC" data-author="Cdt. E. Ripley">
+            <img src="assets/images/gallery/kepler-452c-orbital-approach.webp" width="670" height="369" loading="lazy" decoding="async"
+                 alt="Kepler-452c seen whole during the approach: a ringed planet with red and turquoise surface, two small moons nearby and part of Odyssey IV in the foreground.">
+            <span class="gallery-caption mono">
+              <span>Kepler-452c | Orbital approach</span>
+              <span>03.12.2079 — 09:12:36 UTC</span>
+              <span>Cdt. E. Ripley</span>
+            </span>
+            <span class="gallery-zoom" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="16" height="16"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </button>
+
+          <button class="gallery-item" type="button"
+                  data-place="Kepler-452c | Orbit" data-date="03.12.2079 — 10:11:52 UTC" data-author="Spc. T. Wong">
+            <img src="assets/images/gallery/kepler-452c-orbit.webp" width="670" height="370" loading="lazy" decoding="async"
+                 alt="Curve of Kepler-452c through a porthole: cream clouds over red land and turquoise seas, under a glowing pink atmosphere.">
+            <span class="gallery-caption mono">
+              <span>Kepler-452c | Orbit</span>
+              <span>03.12.2079 — 10:11:52 UTC</span>
+              <span>Spc. T. Wong</span>
+            </span>
+            <span class="gallery-zoom" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="16" height="16"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </button>
+        </div>
+
+        <p class="gallery-note">Select an image to view it full screen. Visuals created by the BIOSIS cell.</p>
+      </div>
+    </section>
+
+    <!-- Visionneuse plein écran (pilotée par assets/js/gallery.js) -->
+    <dialog class="lightbox" id="lightbox" aria-label="Kepler-452c image viewer">
+      <div class="lightbox-bar">
+        <span class="lightbox-count mono">01 / 03</span>
+        <button class="lightbox-btn lightbox-close" type="button" aria-label="Close viewer">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m3.5 3.5 9 9m0-9-9 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="lightbox-stage">
+        <img class="lightbox-img" src="data:," alt="">
+        <button class="lightbox-btn lightbox-prev" type="button" aria-label="Previous image">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="lightbox-btn lightbox-next" type="button" aria-label="Next image">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <p class="lightbox-caption" aria-live="polite">
+        <span class="lightbox-place mono"></span>
+        <span class="lightbox-meta mono"></span>
+      </p>
+    </dialog>
+
     <!-- ===== DERNIÈRES TRANSMISSIONS : 3 dernières infos reçues de la capsule ===== -->
     <section id="transmissions" class="section updates">
       <div class="container">
         <div class="updates-head">
           <h2>Latest transmissions</h2>
-          <a href="#" class="btn btn-secondary">All transmissions</a>
+          <a href="transmissions.html" class="btn btn-secondary">All transmissions</a>
         </div>
 
         <div class="updates-grid">
-          <a href="#" class="update-card">
+          <a href="#gallery" class="update-card">
             <div class="update-visual tex-green-leaf" aria-hidden="true">
               <span class="update-big">Zone Alpha</span><span class="update-small mono">Aurelia Valley · 412 km</span>
             </div>
@@ -292,6 +377,7 @@
   <script src="assets/js/script.js"></script>
   <script src="assets/js/chrono.js"></script>
   <script src="assets/js/rail.js"></script>
+  <script src="assets/js/gallery.js"></script>
   <!-- Three.js + textures + modèle empaquetés : fonctionne même en double-cliquant sur index.html -->
   <script src="assets/js/planet.bundle.js"></script>
 </body>

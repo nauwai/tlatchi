@@ -1,6 +1,6 @@
 // =========================================================================
 // Cellule BIOSIS — Scène 3D du hero
-// Kepler-452c (textures cuites dans Blender) + Odyssey IV (modèle Blender .glb)
+// Kepler-452c (textures cuites dans Blender, recolorées d'après les visuels V3 : sol bordeaux, eaux turquoise) + Odyssey IV (modèle Blender .glb)
 // L'orbite est calée sur l'heure réelle. La vue suit Odyssey IV : le globe tourne
 // sous la station. Aucune rotation à la souris / au doigt.
 // =========================================================================
@@ -177,7 +177,7 @@ spin.add(cloudShadow);
 const clouds = new THREE.Mesh(
   new THREE.SphereGeometry(R * 1.008, 128, 96),
   new THREE.MeshStandardMaterial({
-    color: 0xffffff, alphaMap: cloudTex, transparent: true, depthWrite: false,
+    color: 0xfff1e6, alphaMap: cloudTex, transparent: true, depthWrite: false,
     roughness: 1, metalness: 0, envMapIntensity: 0,
   })
 );
@@ -205,7 +205,7 @@ const atmoMaterial = (back, power, strength) => new THREE.ShaderMaterial({
       float l = dot(n, uLight);
       float day = smoothstep(-0.25, 0.55, l);
       float dusk = smoothstep(-0.25, 0.05, l) * (1.0 - smoothstep(0.05, 0.4, l));
-      vec3 col = mix(vec3(0.38, 0.62, 1.0), vec3(1.0, 0.55, 0.32), dusk * 0.6);
+      vec3 col = mix(vec3(1.0, 0.52, 0.58), vec3(1.0, 0.42, 0.30), dusk * 0.6);   // limbe rose (visuels V3)
       float a = pow(rim, ${power.toFixed(1)}) * (day + dusk * 0.5) * ${strength.toFixed(2)};
       gl_FragColor = vec4(col, a);
     }`,
