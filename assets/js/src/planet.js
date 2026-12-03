@@ -3,9 +3,21 @@
 // Kepler-452c (textures cuites dans Blender) + Odyssey IV (modèle Blender .glb)
 // L'orbite est calée sur l'heure réelle. La planète se tourne à la souris / au doigt.
 // =========================================================================
+// SOURCE — ne pas lier directement dans la page.
+// Ce fichier est empaqueté (Three.js + textures + modèle) dans assets/js/planet.bundle.js
+// pour fonctionner partout : double-clic sur index.html, GitHub Pages, réseau qui bloque les CDN.
+// Recompiler après modification :
+//   npx esbuild assets/js/src/planet.js --bundle --minify --format=iife \
+//     --loader:.jpg=dataurl --loader:.glb=dataurl --outfile=assets/js/planet.bundle.js
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+
+import colorUrl  from '../../textures/kepler-color.jpg';
+import normalUrl from '../../textures/kepler-normal.jpg';
+import roughUrl  from '../../textures/kepler-rough.jpg';
+import cloudsUrl from '../../textures/kepler-clouds.jpg';
+import shipUrl   from '../../models/odyssey-iv.glb';
 
 const stage  = document.querySelector('.hero-stage');
 const canvas = document.getElementById('planet-canvas');
@@ -30,7 +42,6 @@ const SHIP_LENGTH = 0.5;                    // taille affichée du vaisseau
 // Zone Alpha — vallée d'Aurelia (sur un continent de la texture)
 const ALPHA = { lat: 10, lon: -69 };
 
-const TEX = 'assets/textures/';
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const frozenTime = Date.now();
 const clockNow = () => (reduceMotion ? frozenTime : Date.now());
@@ -49,13 +60,22 @@ function latLonToDir(lat, lon) {
 // =========================================================================
 // 1. Moteur de rendu
 // =========================================================================
+// Sans WebGL (vieux PC, accélération matérielle coupée) : image fixe de secours
+const fallback = (reason) => {
+  stage.classList.add('no-webgl');
+  console.warn('[TLATCHI] Scène 3D désactivée :', reason);
+};
+
 let renderer;
 try {
-  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  if (!renderer.getContext()) throw new Error('contexte WebGL indisponible');
 } catch (e) {
-  stage.classList.add('no-webgl');
+  fallback(e.message);
   throw e;
 }
+canvas.addEventListener('webglcontextlost', () => fallback('contexte WebGL perdu'));
+
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -95,10 +115,12 @@ scene.add(new THREE.AmbientLight(0x23303d, 0.18));
 // =========================================================================
 const manager = new THREE.LoadingManager();
 manager.onLoad = () => stage.classList.add('is-ready');
+manager.onError = (url) => console.warn('[TLATCHI] Ressource non chargée :', url.slice(0, 60));
+setTimeout(() => stage.classList.add('is-ready'), 6000);   // filet de sécurité
 const texLoader = new THREE.TextureLoader(manager);
 const maxAniso = renderer.capabilities.getMaxAnisotropy();
-const tex = (file, srgb = false) => {
-  const t = texLoader.load(TEX + file);
+const tex = (url, srgb = false) => {
+  const t = texLoader.load(url);
   if (srgb) t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = maxAniso;
   return t;
@@ -124,10 +146,10 @@ axialTilt.add(spin);
 const planet = new THREE.Mesh(
   new THREE.SphereGeometry(R, 160, 120),
   new THREE.MeshStandardMaterial({
-    map: tex('kepler-color.jpg', true),
-    normalMap: tex('kepler-normal.jpg'),
+    map: tex(colorUrl, true),
+    normalMap: tex(normalUrl),
     normalScale: new THREE.Vector2(1.4, 1.4),
-    roughnessMap: tex('kepler-rough.jpg'),
+    roughnessMap: tex(roughUrl),
     roughness: 1,
     metalness: 0,
     envMapIntensity: 0,
@@ -135,7 +157,7 @@ const planet = new THREE.Mesh(
 );
 spin.add(planet);
 
-const cloudTex = tex('kepler-clouds.jpg');
+const cloudTex = tex(cloudsUrl);
 
 // Ombre portée des nuages sur le sol
 const cloudShadow = new THREE.Mesh(
@@ -231,7 +253,7 @@ const ship = new THREE.Group();          // pivot orienté sur la trajectoire
 orbitPlane.add(ship);
 let gravityRing = null;
 
-new GLTFLoader(manager).load('assets/models/odyssey-iv.glb', (gltf) => {
+new GLTFLoader(manager).load(shipUrl, (gltf) => {
   const model = gltf.scene;
 
   // Mise à l'échelle : le vaisseau (axe +X) mesure SHIP_LENGTH
@@ -282,7 +304,8 @@ function layout() {
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
   if (camera.aspect > 1.15) {
-    system.position.set(R * 1.05, -R * 0.15, 0);
+    // Plus l'écran est large, plus la planète glisse à droite (le texte reste libre)
+    system.position.set(R * Math.min(0.35 + 0.45 * camera.aspect, 1.6), -R * 0.1, 0);
     camera.position.z = 8.2;
   } else {
     system.position.set(0, -R * 1.55, 0);
@@ -421,10 +444,10 @@ function update(now, dt) {
     if (lon < -180) lon += 360;
     const alt = ORBIT_ALT_KM + Math.sin(angle * 2) * 3.4;
     const fmt = (v, p, n) => `${Math.abs(v).toFixed(1)}° ${v >= 0 ? p : n}`;
-    if (hud.alt) hud.alt.textContent = `${alt.toFixed(1).replace('.', ',')} km`;
-    if (hud.vel) hud.vel.textContent = `${(ORBIT_VEL_KMS - Math.sin(angle * 2) * 0.02).toFixed(2).replace('.', ',')} km/s`;
+    if (hud.alt) hud.alt.textContent = `${alt.toFixed(1)} km`;
+    if (hud.vel) hud.vel.textContent = `${(ORBIT_VEL_KMS - Math.sin(angle * 2) * 0.02).toFixed(2)} km/s`;
     if (hud.orbit) hud.orbit.textContent = pad(orbitNo);
-    if (hud.pos) hud.pos.textContent = `${fmt(lat, 'N', 'S')} · ${fmt(lon, 'E', 'O')}`;
+    if (hud.pos) hud.pos.textContent = `${fmt(lat, 'N', 'S')} · ${fmt(lon, 'E', 'W')}`;
   }
 }
 

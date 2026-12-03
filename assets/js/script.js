@@ -8,6 +8,7 @@ toggle.addEventListener('click', () => {
   const open = toggle.getAttribute('aria-expanded') === 'true';
   toggle.setAttribute('aria-expanded', String(!open));
   nav.classList.toggle('is-open', !open);
+  document.querySelector('.site-header').classList.toggle('menu-open', !open);
 });
 
 // Ferme le menu après un clic sur un lien
@@ -15,13 +16,21 @@ nav.querySelectorAll('a').forEach((link) => {
   link.addEventListener('click', () => {
     toggle.setAttribute('aria-expanded', 'false');
     nav.classList.remove('is-open');
+    document.querySelector('.site-header').classList.remove('menu-open');
   });
 });
 
-// ---------- Filet sous le header au scroll ----------
+// ---------- Header : transparent sur la scène 3D, clair ensuite ----------
 const header = document.querySelector('.site-header');
-const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+const heroStage = document.querySelector('.hero-stage');
+const onScroll = () => {
+  const y = window.scrollY;
+  const onHero = heroStage && y < heroStage.offsetHeight - header.offsetHeight;
+  header.classList.toggle('on-hero', !!onHero);
+  header.classList.toggle('is-scrolled', !onHero && y > 8);
+};
 window.addEventListener('scroll', onScroll, { passive: true });
+window.addEventListener('resize', onScroll);
 onScroll();
 
 // ---------- Compte à rebours : fin de mission (ven. 4 déc. 2026, 17h00, Paris) ----------
@@ -33,7 +42,7 @@ const pad = (n) => String(n).padStart(2, '0');
 function updateCountdown() {
   const diff = missionEnd - new Date();
   if (diff <= 0) {
-    countdown.textContent = 'Mission terminée';
+    countdown.textContent = 'Mission complete';
     return;
   }
   const h = Math.floor(diff / 3600000);
