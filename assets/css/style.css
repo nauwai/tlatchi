@@ -1775,9 +1775,129 @@ html.lightbox-open { overflow: hidden; }
   .press-quote { padding-left: var(--sp-4); }
 }
 
+/* --- Salle de presse : liste des communiqués (press-release.html) --- */
+.press-index-head {
+  max-width: 44rem;
+  margin-bottom: var(--sp-7);
+}
+.press-index-kicker { color: var(--accent); margin-bottom: var(--sp-3); }
+.press-index-head h1 { margin-bottom: var(--sp-4); }
+
+.press-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+.press-card {
+  display: grid;
+  grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: var(--r-xl);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow var(--ease);
+}
+.press-card:hover { box-shadow: var(--shadow-card-hover); }
+.press-card-visual {
+  position: relative;
+  overflow: hidden;
+  min-height: 14rem;
+}
+.press-card-visual img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+.press-card:hover .press-card-visual img { transform: scale(1.05); }
+.press-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: var(--sp-6);
+}
+.press-card-meta { display: flex; gap: var(--sp-3); color: var(--ink-4); }
+.press-card-meta span { color: var(--accent); }
+.press-card-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 400;
+  letter-spacing: var(--ls-display);
+  line-height: var(--lh-snug);
+  color: var(--ink);
+}
+.press-card-excerpt { font-size: var(--fs-md); color: var(--ink-3); max-width: var(--measure); }
+.press-card-more {
+  margin-top: auto;
+  padding-top: var(--sp-3);
+  font-size: var(--fs-sm);
+  color: var(--btn);
+}
+
+/* --- Article : partage, image principale, autres communiqués --- */
+.press-share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: calc(var(--sp-7) * -1 + var(--sp-4)) 0 var(--sp-7);
+}
+.press-share-btn {
+  height: 36px;
+  padding: 0 var(--sp-4);
+  border: 0;
+  border-radius: var(--r-md);
+  background: var(--bg);
+  box-shadow: var(--hairline);
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color var(--ease);
+}
+.press-share-btn:hover { background: var(--surface-2); }
+.press-share-msg { color: var(--ok, var(--success)); }
+
+.press-figure { margin: 0 0 var(--sp-7); }
+.press-figure img {
+  width: 100%;
+  max-height: 32rem;
+  object-fit: cover;
+  border-radius: var(--r-lg);
+}
+.press-figure figcaption { margin-top: var(--sp-3); color: var(--ink-4); }
+
+.press-more {
+  max-width: 64rem;
+  margin: var(--sp-7) auto 0;
+}
+.press-more > .mono { color: var(--ink-4); margin-bottom: var(--sp-3); }
+.press-more ul { display: flex; flex-direction: column; gap: var(--sp-2); }
+.press-more a {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  padding: var(--sp-4) var(--sp-5);
+  border-radius: var(--r-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow var(--ease);
+}
+.press-more a:hover { box-shadow: var(--shadow-card-hover); }
+.press-more a .mono { color: var(--ink-4); }
+.press-more a span:last-child { font-size: var(--fs-lg); color: var(--ink); }
+
+@media (max-width: 720px) {
+  .press-card { grid-template-columns: 1fr; }
+  .press-card-visual { min-height: 0; aspect-ratio: 16 / 9; }
+  .press-card-body { padding: var(--sp-5); }
+}
+
 /* Impression : le communiqué seul, sur papier */
 @media print {
-  .site-header, .site-footer, .press-back { display: none; }
+  .site-header, .site-footer, .press-back, .press-share, .press-more, .storm-alert, .storm-resume { display: none; }
   body { background: var(--white); }
   .press-page { padding: 0; }
   .press { padding: 0; box-shadow: none; }
