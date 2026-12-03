@@ -73,38 +73,31 @@
       </div>
     </section>
 
-    <!-- ===== À PROPOS : frise chronologique ===== -->
-    <section id="cell" class="section about-section">
+    <!-- ===== IMPACT : onglets + grille de cartes ===== -->
+    <section id="impact" class="section impact">
       <div class="container">
-        <div class="about-intro">
-          <h2>Thirty years of a single journey</h2>
-          <p class="lead">
-            BIOSIS is the communication cell of the Aurora Control Center. From the first
-            signal of Kepler-452c to the arrival of Odyssey IV, we tell every step of the
-            mission to the whole world.
-          </p>
-        </div>
+        <h2 class="impact-title">Every transmission,<br>told to the whole world</h2>
 
-        <!-- Les traits et les dates sont générés par assets/js/chrono.js -->
-        <div class="chrono" id="chrono">
-          <button class="chrono-arrow chrono-prev" type="button" aria-label="Previous date">
-            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
+        <p class="lead impact-subtitle">
+          Press releases, live updates and interviews: everything the world needs
+          to follow the AURORA mission, written by BIOSIS.
+        </p>
 
-          <div class="chrono-track">
-            <div class="chrono-ticks" aria-hidden="true"></div>
-            <div class="chrono-events" role="group" aria-label="Mission timeline"></div>
-            <div class="chrono-info" aria-live="polite">
-              <p class="chrono-title"></p>
-              <span class="chrono-cursor" aria-hidden="true"><span></span></span>
-              <p class="chrono-text"></p>
-              <p class="chrono-date"></p>
-            </div>
-          </div>
-
-          <button class="chrono-arrow chrono-next" type="button" aria-label="Next date">
-            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
+        <div class="impact-grid">
+          <a href="#" class="impact-card impact-a tone-kepler">
+            <span class="impact-tag">ACC · Press release</span>
+            <p>Odyssey IV enters orbit around Kepler-452c after an 18-month journey</p>
+          </a>
+          <a href="#" class="impact-card impact-m tone-night">
+            <span class="impact-tag">Live</span>
+            <p>“The Aurelia Valley is immense.” First words from low orbit, watched by 9 billion people</p>
+          </a>
+          <a href="#" class="impact-card impact-b tone-mono">
+            <span class="impact-tag">Interview</span>
+            <p>Commander Ripley on leading six astronauts 1,400 light-years from home</p>
+          </a>
+          <span class="impact-deco impact-s" aria-hidden="true"></span>
+          <span class="impact-deco impact-t" aria-hidden="true"></span>
         </div>
       </div>
     </section>
@@ -180,6 +173,42 @@
             <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
           <button class="chrono-arrow rail-next" type="button" aria-label="Next team members" aria-controls="team-rail">
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== À PROPOS : frise chronologique ===== -->
+    <section id="cell" class="section about-section">
+      <div class="container">
+        <div class="about-intro">
+          <h2>Thirty years of a single journey</h2>
+          <p class="lead">
+            BIOSIS is the communication cell of the Aurora Control Center. From the first
+            signal of Kepler-452c to the arrival of Odyssey IV, we tell every step of the
+            mission to the whole world.
+          </p>
+        </div>
+
+        <!-- Les traits et les dates sont générés par assets/js/chrono.js -->
+        <div class="chrono" id="chrono">
+          <button class="chrono-arrow chrono-prev" type="button" aria-label="Previous date">
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+
+          <div class="chrono-track">
+            <div class="chrono-ticks" aria-hidden="true"></div>
+            <div class="chrono-events" role="group" aria-label="Mission timeline"></div>
+            <div class="chrono-info" aria-live="polite">
+              <p class="chrono-title"></p>
+              <span class="chrono-cursor" aria-hidden="true"><span></span></span>
+              <p class="chrono-text"></p>
+              <p class="chrono-date"></p>
+            </div>
+          </div>
+
+          <button class="chrono-arrow chrono-next" type="button" aria-label="Next date">
             <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
         </div>

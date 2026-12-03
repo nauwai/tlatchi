@@ -266,6 +266,27 @@ p { text-wrap: pretty; }
 }
 
 .section { padding-block: var(--section-y); }
+
+/* Filets de structure (comme une grille d'architecte) :
+   - une ligne horizontale pleine largeur entre chaque section ;
+   - deux lignes verticales qui suivent les bords du contenu (.container)
+     sur toute la hauteur de la page, hors hero. */
+.section,
+.site-footer {
+  position: relative;
+  border-top: 1px solid var(--line);
+}
+.section::before,
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left:  max(0px, (100% - var(--container)) / 2);
+  right: max(0px, (100% - var(--container)) / 2);
+  border-inline: 1px solid var(--line);
+  pointer-events: none;
+}
 .section-alt { background: var(--bg); }
 
 .section-head {
@@ -945,6 +966,7 @@ p { text-wrap: pretty; }
    ========================================================================= */
 /* Bandeau blanc pleine largeur, pour détacher la section du fond --body */
 #team { background: var(--white); }
+#team::before { display: none; }   /* les lignes verticales passent sous le bandeau */
 
 .rail-nav {
   display: flex;
@@ -1021,11 +1043,105 @@ p { text-wrap: pretty; }
 
 
 /* =========================================================================
+   11 quater. IMPACT — titre et sous-titre centrés, grille de cartes
+   Grille de 7 colonnes × 3 rangées de cases carrées :
+     a = carte 2×2 (gauche)   m = grande carte 3×3 (centre)   b = carte 2×2 (droite)
+     s, t = petits blocs décoratifs 1×1
+   ========================================================================= */
+.impact-title {
+  max-width: 40rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* Sous-titre centré sous le titre */
+.impact-subtitle {
+  max-width: 34rem;
+  margin: var(--sp-4) auto var(--sp-7);
+  text-align: center;
+  color: var(--ink-3);
+}
+
+.impact-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  aspect-ratio: 7 / 3;
+  gap: var(--sp-4);
+  grid-template-areas:
+    "a a m m m s ."
+    "a a m m m b b"
+    ". t m m m b b";
+}
+.impact-a { grid-area: a; }
+.impact-m { grid-area: m; }
+.impact-b { grid-area: b; }
+.impact-s { grid-area: s; }
+.impact-t { grid-area: t; }
+
+.impact-deco {
+  border-radius: var(--r-xl);
+  background: var(--surface-2);
+  opacity: 0.6;
+}
+
+/* Carte : fond en dégradé (en attendant des visuels), texte en bas */
+.impact-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--sp-5);
+  border-radius: var(--r-xl);
+  color: var(--white);
+}
+.impact-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--tone);
+  transition: transform 700ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+.impact-card::after {      /* voile pour la lisibilité du texte */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(23, 20, 15, 0) 45%, rgba(23, 20, 15, 0.55) 100%);
+}
+.impact-card:hover::before { transform: scale(1.04); }
+.impact-card p {
+  max-width: 32rem;
+  font-size: var(--fs-lg);
+  line-height: var(--lh-snug);
+}
+.impact-tag {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+/* Teintes de fond (à remplacer par des images : background: url(...) center / cover) */
+.tone-kepler { --tone: radial-gradient(120% 90% at 20% 10%, #F2B33D 0%, #D9681F 45%, #5A2A12 100%); }
+.tone-night  { --tone: radial-gradient(90% 80% at 70% 30%, #2C4A6B 0%, #14202E 55%, #090C11 100%); }
+.tone-mono   { --tone: linear-gradient(160deg, #8A8A8A 0%, #3B3B3B 60%, #1C1C1C 100%); }
+.tone-ocean  { --tone: radial-gradient(110% 90% at 30% 20%, #3CACC8 0%, #004E89 55%, #0B1E33 100%); }
+
+@media (prefers-reduced-motion: reduce) {
+  .impact-card::before { transition: none; }
+}
+
+
+/* =========================================================================
    12. FOOTER
    ========================================================================= */
 .site-footer {
   padding-top: var(--sp-8);
-  box-shadow: inset 0 0.5px 0 var(--line);
 }
 .footer-inner {
   display: grid;
@@ -1077,6 +1193,18 @@ p { text-wrap: pretty; }
   .crew { grid-template-columns: repeat(2, 1fr); }
   .about { grid-template-columns: 1fr; gap: var(--sp-6); }
   .about-intro { grid-template-columns: 1fr; gap: var(--sp-5); }
+  /* Impact : grande carte en haut, les deux autres côte à côte, sans blocs décoratifs */
+  .impact-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+    grid-template-areas:
+      "m m"
+      "a b";
+    aspect-ratio: auto;
+  }
+  .impact-m { aspect-ratio: 16 / 10; }
+  .impact-a, .impact-b { aspect-ratio: 1; }
+  .impact-deco { display: none; }
   .chrono { padding: var(--sp-6); gap: var(--sp-4); }
   .footer-inner { grid-template-columns: 1fr 1fr; }
   .footer-inner > div:first-child { grid-column: 1 / -1; }
@@ -1133,6 +1261,9 @@ p { text-wrap: pretty; }
   .pillars { grid-template-columns: 1fr; }
   .chrono { min-height: 400px; padding: var(--sp-5) var(--sp-4); gap: var(--sp-2); }
   .chrono-arrow { width: 36px; height: 36px; }
+  .section::before, .site-footer::before { display: none; }
+  .impact-grid { grid-template-columns: 1fr; grid-template-areas: "m" "a" "b"; }
+  .impact-m, .impact-a, .impact-b { aspect-ratio: 4 / 3; }
   .team-rail .team-card { flex-basis: 72vw; }
   .chrono-info { width: 180px; margin-left: -90px; }
   .chrono-title { font-size: var(--fs-lg); }
