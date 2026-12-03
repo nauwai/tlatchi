@@ -1928,38 +1928,3 @@ html.lightbox-open { overflow: hidden; }
   .main-nav .nav-drop-menu a[aria-current="page"] { background: none; }
 }
 
-
-/* =========================================================================
-   16. TOUTES LES TRANSMISSIONS — page transmissions.html
-   Réutilise les classes du journal (.journal-*, .incident, .badge).
-   ========================================================================= */
-.tx-system {
-  padding: var(--sp-3) var(--sp-4);
-  border-radius: var(--r-sm);
-  background: var(--bg);
-  box-shadow: var(--hairline);
-  color: var(--ink-2);
-  line-height: var(--lh-body);
-}
-.tx-quote {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-3);
-  max-width: 48rem;
-  margin: 0;
-  padding-left: var(--sp-5);
-  box-shadow: inset 1px 0 0 var(--line);
-}
-.tx-quote p {
-  font-size: var(--fs-lg);
-  line-height: var(--lh-body);
-  color: var(--ink-2);
-}
-.tx-quote footer { color: var(--ink-3); }
-.tx-link {
-  align-self: flex-start;
-  font-size: var(--fs-sm);
-  color: var(--btn);
-  transition: color var(--ease);
-}
-.tx-link:hover { color: var(--btn-hover); }

@@ -1,15 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Technical log — BIOSIS Cell · Aurora Control Center</title>
-  <meta name="description" content="Technical log of the AURORA mission: every incident on board Odyssey IV, its severity, its status and its resolution, published openly by the Aurora Control Center.">
+  <meta name="description"
+    content="Technical log of the AURORA mission: every incident on board Odyssey IV, its severity, its status and its resolution, published openly by the Aurora Control Center.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500&family=Geist+Mono:wght@400&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
+
 <body class="page-journal">
 
   <!-- ===== HEADER (identique à l'accueil, liens vers index.html) ===== -->
@@ -35,16 +40,19 @@
           <li class="nav-drop">
             <button class="nav-drop-toggle" type="button" aria-expanded="false" aria-controls="nav-resources">
               Resources
-              <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+                <path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
             </button>
             <ul class="nav-drop-menu" id="nav-resources">
-              <li><a href="transmissions.html"><strong>Transmissions</strong><span>Every message from Odyssey IV</span></a></li>
-              <li><a href="journal.html" aria-current="page"><strong>Journal</strong><span>Technical log and incident board</span></a></li>
+              <li><a href="journal.html" aria-current="page"><strong>Journal</strong><span>Technical log and incident
+                    board</span></a></li>
               <li><a href="#"><strong>Press releases</strong><span>Official statements and media kit</span></a></li>
               <li><a href="#"><strong>Brand</strong><span>Logo, colors and usage guidelines</span></a></li>
             </ul>
           </li>
-          <li><a href="transmissions.html" class="nav-cta">Transmissions</a></li>
+          <li><a href="index.html#transmissions" class="nav-cta">Transmissions</a></li>
         </ul>
       </nav>
     </div>
@@ -65,7 +73,8 @@
           <dl class="journal-status" aria-live="polite">
             <div class="journal-stat">
               <dt class="mono">Ship</dt>
-              <dd><span class="state-dot" id="js-ship-dot" aria-hidden="true"></span><span id="js-ship-status">--</span></dd>
+              <dd><span class="state-dot" id="js-ship-dot" aria-hidden="true"></span><span id="js-ship-status">--</span>
+              </dd>
             </div>
             <div class="journal-stat">
               <dt class="mono">Open</dt>
@@ -86,7 +95,9 @@
 
         <ol class="incident-list" id="incident-list"></ol>
         <p class="journal-empty" id="journal-empty" hidden>No incident matches this filter.</p>
-        <noscript><p class="journal-empty">Enable JavaScript to display the technical log.</p></noscript>
+        <noscript>
+          <p class="journal-empty">Enable JavaScript to display the technical log.</p>
+        </noscript>
 
         <p class="journal-note mono">All times UTC · ship time</p>
       </div>
@@ -98,15 +109,19 @@
     <div class="container footer-inner">
       <div>
         <p class="brand-name">BIOSIS</p>
-        <p class="footer-note">Communication cell of the Aurora Control Center.<br>AURORA Mission · Odyssey IV · Kepler-452c</p>
+        <p class="footer-note">Communication cell of the Aurora Control Center.<br>AURORA Mission · Odyssey IV ·
+          Kepler-452c</p>
       </div>
       <div>
         <p class="footer-title mono">Credits</p>
         <ul class="credits">
-          <li>First Last — Art Direction</li>
-          <li>First Last — Web Development</li>
-          <li>First Last — Copywriting</li>
-          <li>First Last — Video</li>
+          <li>Bonaventure-Sanchez Alvin</li>
+          <li>BLANQUART Noé</li>
+          <li>Elbs Linda</li>
+          <li>Donato-Derouen Macsven</li>
+          <li>Kabamba Mulowayi Djuste</li>
+          <li>Raigne Nicolas Jérémi</li>
+          <li>AYRES-BEAUME Allan</li>
         </ul>
       </div>
       <div>
@@ -124,4 +139,5 @@
   <script src="assets/js/journal-data.js"></script>
   <script src="assets/js/journal.js"></script>
 </body>
+
 </html>
