@@ -24,10 +24,12 @@ window.JOURNAL_INCIDENTS = [
     severity: "low",
     detectedAt: "2079-12-03T11:00:00Z",
     summary: "Redundant sensor: the backup took over. No impact on the mission.",
-    fix: "Repair by the crew, estimated at 4 h (around 15:00 UTC).",
+    fix: "Faulty sensor replaced by Spc. T. Wong in 4 h. Module 3 readings back to nominal, backup sensor on standby again.",
     updates: [
-      { at: "2079-12-03T11:00:00Z", status: "investigating", text: "Sensor failure detected. Diagnosis under way." },
-      { at: "2079-12-03T11:00:00Z", status: "in-progress",   text: "Spc. N. Davis and the crew start the repair." }
+      { at: "2079-12-03T11:00:00Z", status: "investigating", text: "Sensor failure detected. Backup sensor took over. Diagnosis under way." },
+      { at: "2079-12-03T11:25:00Z", status: "in-progress",   text: "Spc. T. Wong, flight engineer, starts the repair. Estimated time: 4 h." },
+      { at: "2079-12-03T14:40:00Z", status: "monitoring",    text: "New sensor installed. Readings compared with the backup for 20 min." },
+      { at: "2079-12-03T15:05:00Z", status: "resolved",      text: "Readings stable and consistent. Incident closed." }
     ]
   },
   {
@@ -41,7 +43,7 @@ window.JOURNAL_INCIDENTS = [
     fix: "Storm expected to pass in 6–8 h. Full data rate back between 21:45 and 23:45 UTC.",
     updates: [
       { at: "2079-12-03T15:00:00Z", status: "investigating", text: "Storm detected. Impact on communications expected at 15:45." },
-      { at: "2079-12-03T15:00:00Z", status: "in-progress",   text: "COM-DEGRAD protocol on: bandwidth saving mode." }
+      { at: "2079-12-03T15:45:00Z", status: "in-progress",   text: "Data rate drops to 10 %. COM-DEGRAD protocol on: bandwidth saving mode." }
     ]
   }
 ];

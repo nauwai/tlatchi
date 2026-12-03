@@ -1,0 +1,346 @@
+/* =========================================================================
+   CELLULE BIOSIS — MODE DÉGRADÉ « TEMPÊTE SOLAIRE »
+   -------------------------------------------------------------------------
+   Tout le mode tient dans une classe : <html class="is-degraded">.
+   - Retirer la classe = retour à la normale (aucun autre changement).
+   - Bascule : bouton dans le bandeau d'alerte / bouton flottant
+     (assets/js/degraded.js), mémorisée dans le navigateur.
+   - Forcer un état par l'URL : ?comms=normal ou ?comms=degraded
+   Règle : les effets restent courts et légers, le texte reste lisible.
+   Les animations sont coupées si « réduire les animations » est activé.
+   ========================================================================= */
+
+:root {
+  --alert-h: 44px;
+  --storm-red:  var(--error);   /* #E5374B */
+  --storm-cyan: var(--info);    /* #3CACC8 */
+}
+
+/* -------------------------------------------------------------------------
+   1. Bandeau d'alerte (injecté par degraded.js)
+   ------------------------------------------------------------------------- */
+.storm-alert { display: none; }
+
+.is-degraded body { padding-top: var(--alert-h); }
+.is-degraded .site-header { top: var(--alert-h); }
+.is-degraded { scroll-padding-top: calc(var(--alert-h) + var(--header-h) + var(--sp-4)); }
+
+.is-degraded .storm-alert {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  height: var(--alert-h);
+  overflow: hidden;
+  color: var(--white);
+  background:
+    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.12) 0 10px, transparent 10px 20px),
+    var(--storm-red);
+  background-size: 28px 28px, auto;
+  animation: storm-stripes 1.2s linear infinite;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+}
+@keyframes storm-stripes { to { background-position: 28px 0, 0 0; } }
+
+.storm-alert-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-5);
+  width: 100%;
+  white-space: nowrap;
+}
+.storm-status {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-weight: 400;
+}
+.storm-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--r-pill);
+  background: var(--white);
+  animation: storm-blink 1s steps(2, start) infinite;
+}
+@keyframes storm-blink { to { opacity: 0.15; } }
+
+/* Les mesures se coupent proprement si la place manque : le bouton reste visible */
+.storm-metrics {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  gap: var(--sp-5);
+  opacity: 0.9;
+}
+.storm-metrics b { font-weight: 400; font-variant-numeric: tabular-nums; }
+
+.storm-toggle {
+  margin-left: auto;
+  flex: none;
+  height: 28px;
+  padding: 0 var(--sp-3);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: var(--r-md);
+  background: rgba(0, 0, 0, 0.15);
+  color: var(--white);
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+  transition: background-color var(--ease);
+}
+.storm-toggle:hover { background: rgba(0, 0, 0, 0.35); }
+
+/* Bouton flottant pour relancer la tempête (visible seulement en mode normal) */
+.storm-resume {
+  position: fixed;
+  left: var(--sp-4);
+  bottom: var(--sp-4);
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  height: 36px;
+  padding: 0 var(--sp-4);
+  border: 0;
+  border-radius: var(--r-md);
+  background: var(--primary);
+  color: var(--white);
+  box-shadow: 0 6px 20px rgba(23, 20, 15, 0.25);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.storm-resume::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: var(--r-pill);
+  background: var(--storm-red);
+}
+.is-degraded .storm-resume { display: none; }
+
+/* -------------------------------------------------------------------------
+   2. Parasites permanents : grain animé, lignes de balayage, barre qui roule
+   ------------------------------------------------------------------------- */
+.is-degraded body::after {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  z-index: 55;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.16;
+  mix-blend-mode: overlay;          /* visible sur fond clair comme sur le hero sombre */
+  animation: storm-grain 0.4s steps(4) infinite;
+}
+@keyframes storm-grain {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(-6%, 4%); }
+  50%  { transform: translate(5%, -7%); }
+  75%  { transform: translate(-3%, -4%); }
+  100% { transform: translate(4%, 6%); }
+}
+
+.is-degraded body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 54;
+  pointer-events: none;
+  background:
+    /* barre d'interférence qui descend */
+    linear-gradient(180deg, transparent 0%, rgba(60, 172, 200, 0.14) 46%, rgba(255, 255, 255, 0.10) 50%, rgba(229, 55, 75, 0.14) 54%, transparent 100%) 0 -25vh / 100% 18vh no-repeat,
+    /* lignes de balayage */
+    repeating-linear-gradient(180deg, rgba(23, 20, 15, 0.06) 0 1px, transparent 1px 3px);
+  animation: storm-roll 5s linear infinite;
+}
+@keyframes storm-roll {
+  0%   { background-position: 0 -25vh, 0 0; }
+  100% { background-position: 0 125vh, 0 0; }
+}
+
+/* -------------------------------------------------------------------------
+   3. Glitch des titres (h1, h2) — piloté image par image par degraded.js
+   Deux calques (rouge / cyan) montrent une tranche du titre, décalée.
+   ------------------------------------------------------------------------- */
+.is-degraded .storm-glitch { position: relative; }
+.is-degraded .storm-glitch::before,
+.is-degraded .storm-glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  white-space: pre-line;
+  pointer-events: none;
+  visibility: hidden;
+}
+.is-degraded .storm-glitch.is-glitching {
+  transform: translateX(var(--g-x, 0)) skewX(var(--g-skew, 0));
+}
+.is-degraded .storm-glitch.is-glitching::before {
+  visibility: visible;
+  color: var(--storm-red);
+  clip-path: inset(var(--g-clip-a, 40% 0 40% 0));
+  transform: translateX(var(--g-xa, -6px));
+}
+.is-degraded .storm-glitch.is-glitching::after {
+  visibility: visible;
+  color: var(--storm-cyan);
+  clip-path: inset(var(--g-clip-b, 20% 0 60% 0));
+  transform: translateX(var(--g-xb, 6px));
+}
+
+/* Texte en cours de décodage */
+.is-degraded .storm-corrupt {
+  text-shadow: 2px 0 rgba(229, 55, 75, 0.7), -2px 0 rgba(60, 172, 200, 0.7);
+}
+
+/* -------------------------------------------------------------------------
+   4. Décrochage des images et de la scène 3D — piloté par degraded.js
+   ------------------------------------------------------------------------- */
+.is-degraded .storm-shake {
+  transform: translate(var(--s-x, 0), var(--s-y, 0));
+  filter: hue-rotate(var(--s-hue, 0deg)) contrast(1.5) saturate(1.6);
+}
+/* Sur les visuels seulement : des bandes de l'image disparaissent */
+.is-degraded .impact-card.storm-shake,
+.is-degraded .update-visual.storm-shake,
+.is-degraded #planet-canvas.storm-shake {
+  clip-path: inset(var(--s-clip, 0 0 0 0));
+}
+
+/* Léger tremblement permanent de la planète, avec décrochage périodique */
+.is-degraded #planet-canvas:not(.storm-shake) { animation: storm-jitter 4s steps(1) infinite; }
+@keyframes storm-jitter {
+  0%, 86%, 100% { transform: none; filter: none; }
+  87% { transform: translate(-8px, 0) skewX(-3deg); filter: hue-rotate(50deg) saturate(1.8); }
+  88% { transform: translate(7px, 2px); filter: contrast(1.8) brightness(1.3); }
+  89% { transform: translate(-3px, -1px); filter: grayscale(0.7); }
+  90% { transform: translate(2px, 0); filter: invert(0.15); }
+}
+
+/* Couleurs des visuels qui sautent de temps en temps */
+.is-degraded .impact-card::before,
+.is-degraded .update-visual::before { animation: storm-rgb 4.5s steps(1) infinite; }
+.is-degraded .impact-card:nth-child(2)::before,
+.is-degraded .update-card:nth-child(2) .update-visual::before { animation-delay: -1.5s; }
+.is-degraded .impact-card:nth-child(3)::before,
+.is-degraded .update-card:nth-child(3) .update-visual::before { animation-delay: -3s; }
+@keyframes storm-rgb {
+  0%, 90%, 100% { filter: none; }
+  91% { filter: hue-rotate(-40deg) saturate(2) contrast(1.4); }
+  92% { filter: grayscale(1) contrast(1.8) brightness(1.3); }
+  93% { filter: hue-rotate(70deg) saturate(1.6); }
+  94% { filter: invert(0.2); }
+}
+
+/* -------------------------------------------------------------------------
+   4 bis. Coupure de signal (« SIGNAL LOST ») — rare, ~1 s
+   ------------------------------------------------------------------------- */
+.storm-loss {
+  position: fixed;
+  inset: 0;
+  z-index: 58;                       /* sous le bandeau, au-dessus du contenu */
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    rgba(23, 20, 15, 0.72);
+  transition: opacity 120ms steps(2), visibility 0s linear 120ms;
+}
+.storm-hit .storm-loss {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 80ms steps(2), visibility 0s;
+  animation: storm-loss-noise 0.2s steps(3) infinite;
+}
+@keyframes storm-loss-noise {
+  0%   { background-position: 0 0, 0 0; }
+  33%  { background-position: -40px 30px, 0 0; }
+  66%  { background-position: 25px -45px, 0 0; }
+  100% { background-position: -15px 10px, 0 0; }
+}
+.storm-loss-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-5) var(--sp-7);
+  border: 1px solid var(--storm-red);
+  border-radius: var(--r-md);
+  background: rgba(23, 20, 15, 0.85);
+  color: var(--white);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  text-align: center;
+}
+.storm-loss-title {
+  font-size: clamp(1.25rem, 3vw, 2rem);
+  color: var(--storm-red);
+  text-shadow: 3px 0 var(--storm-cyan), -3px 0 rgba(229, 55, 75, 0.6);
+  animation: storm-blink 0.25s steps(2, start) infinite;
+}
+.storm-loss-sub { font-size: var(--fs-xs); opacity: 0.85; }
+.storm-loss-dots::after { content: ""; animation: storm-dots 0.9s steps(4) infinite; }
+@keyframes storm-dots {
+  0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; }
+}
+
+/* Pendant la coupure : le contenu tremble et décroche */
+.storm-hit main,
+.storm-hit .site-footer { animation: storm-hit 0.3s steps(2) infinite; }
+.storm-hit .storm-alert { animation: storm-alert-flash 0.15s steps(2) infinite; }
+@keyframes storm-hit {
+  0%   { transform: translate(-6px, 0); filter: contrast(1.4) hue-rotate(20deg); }
+  50%  { transform: translate(5px, 2px); filter: grayscale(0.8) brightness(1.2); }
+  100% { transform: translate(-2px, -1px); filter: none; }
+}
+@keyframes storm-alert-flash { to { background-color: var(--primary); } }
+
+/* -------------------------------------------------------------------------
+   5. Tablette et mobile
+   ------------------------------------------------------------------------- */
+@media (max-width: 1100px) {
+  .storm-metrics .storm-hide-md { display: none; }
+}
+@media (max-width: 900px) {
+  .storm-status-long { display: none; }
+}
+@media (max-width: 720px) {
+  :root { --alert-h: 40px; }
+  .storm-metrics .storm-hide-sm { display: none; }
+  .storm-alert-inner { gap: var(--sp-3); }
+  .storm-status-long { display: none; }
+}
+@media (max-width: 420px) {
+  .storm-metrics { display: none; }
+}
+
+/* -------------------------------------------------------------------------
+   6. Accessibilité : pas d'animation si l'utilisateur les a réduites
+   ------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .is-degraded .storm-alert,
+  .is-degraded .storm-dot,
+  .is-degraded body::after,
+  .is-degraded body::before,
+  .is-degraded #planet-canvas,
+  .is-degraded .impact-card::before,
+  .is-degraded .update-visual::before { animation: none; }
+  .is-degraded body::before { background-position: 0 -25vh, 0 0; }
+  .storm-loss { display: none; }
+}
