@@ -1122,6 +1122,198 @@ p { text-wrap: pretty; }
 
 
 /* =========================================================================
+   11 bis-0. DERNIÈRE ALERTE — signal anormal (assets/js/alert.js + alert-data.js)
+   Bloc sombre, sobre : radar qui pulse, oscilloscope avec une anomalie,
+   statut Confidentiel / Public, texte caviardé tant que c'est confidentiel.
+   ========================================================================= */
+.alert-section {
+  background: var(--primary);
+  color: var(--dark-ink);
+  border-top-color: var(--dark-line);
+}
+.alert-section::before { display: none; }        /* pas de lignes verticales sur le fond sombre */
+
+.alert-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+  gap: var(--sp-8);
+  align-items: center;
+}
+
+/* --- Radar : 3 ondes qui s'élargissent + balayage --- */
+.alert-scope { display: flex; flex-direction: column; gap: var(--sp-5); }
+.alert-radar {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: var(--r-pill);
+  background:
+    radial-gradient(circle, transparent 0 32%, rgba(245, 241, 234, 0.07) 32% calc(32% + 1px), transparent calc(32% + 1px) 64%, rgba(245, 241, 234, 0.07) 64% calc(64% + 1px), transparent calc(64% + 1px)),
+    linear-gradient(transparent calc(50% - 0.5px), rgba(245, 241, 234, 0.07) 0 calc(50% + 0.5px), transparent 0),
+    linear-gradient(90deg, transparent calc(50% - 0.5px), rgba(245, 241, 234, 0.07) 0 calc(50% + 0.5px), transparent 0);
+  box-shadow: inset 0 0 0 1px rgba(245, 241, 234, 0.12);
+  overflow: hidden;
+}
+/* Balayage rotatif */
+.alert-radar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: conic-gradient(from 0deg, rgba(229, 55, 75, 0.35), rgba(229, 55, 75, 0) 22%, transparent 100%);
+  animation: alert-sweep 4s linear infinite;
+}
+/* Point du signal, au centre */
+.alert-radar i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: var(--r-pill);
+  background: var(--error);
+  box-shadow: 0 0 16px 4px rgba(229, 55, 75, 0.6);
+  animation: alert-beat 1.6s ease-in-out infinite;
+}
+/* Ondes qui partent du centre */
+.alert-radar span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 100%;
+  height: 100%;
+  margin: -50% 0 0 -50%;
+  border-radius: var(--r-pill);
+  border: 1px solid rgba(229, 55, 75, 0.6);
+  transform: scale(0.05);
+  opacity: 0;
+  animation: alert-ring 3.6s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+}
+.alert-radar span:nth-child(2) { animation-delay: 1.2s; }
+.alert-radar span:nth-child(3) { animation-delay: 2.4s; }
+
+@keyframes alert-sweep { to { transform: rotate(1turn); } }
+@keyframes alert-beat {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%      { transform: scale(1.5); opacity: 0.6; }
+}
+@keyframes alert-ring {
+  0%   { transform: scale(0.05); opacity: 0.9; }
+  100% { transform: scale(1); opacity: 0; }
+}
+
+/* --- Oscilloscope : tracé qui défile, l'anomalie passe régulièrement --- */
+.alert-wave {
+  height: 64px;
+  overflow: hidden;
+  border-radius: var(--r-md);
+  background:
+    linear-gradient(transparent calc(50% - 0.5px), rgba(245, 241, 234, 0.08) 0 calc(50% + 0.5px), transparent 0),
+    var(--secondary);
+  box-shadow: inset 0 0 0 1px rgba(245, 241, 234, 0.08);
+}
+.alert-wave svg {
+  display: block;
+  width: 200%;
+  height: 100%;
+  animation: alert-scroll 5s linear infinite;
+}
+.alert-wave path {
+  fill: none;
+  stroke: var(--error);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+@keyframes alert-scroll { to { transform: translateX(-50%); } }
+
+/* --- Texte --- */
+.alert-body { display: flex; flex-direction: column; gap: var(--sp-4); min-width: 0; }
+.alert-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  color: var(--dark-ink-3);
+}
+.alert-live {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--r-pill);
+  background: var(--error);
+  animation: alert-beat 1.6s ease-in-out infinite;
+}
+.alert-status {
+  margin-left: var(--sp-2);
+  padding: 3px var(--sp-2);
+  border-radius: var(--r-sm);
+  border: 1px solid var(--error);
+  color: var(--error);
+}
+.alert-section.is-public .alert-status { border-color: var(--success); color: var(--success); }
+
+.alert-body h2 { color: var(--white); }
+.alert-summary { max-width: var(--measure); color: var(--dark-ink-2); }
+
+/* Caviardage : barres pleines à la place du texte confidentiel */
+.alert-redacted { display: flex; flex-direction: column; gap: 8px; max-width: var(--measure); }
+.alert-redacted:empty { display: none; }
+.redact {
+  display: block;
+  height: 0.9em;
+  border-radius: var(--r-sm);
+  background: repeating-linear-gradient(90deg, rgba(245, 241, 234, 0.16) 0 6px, rgba(245, 241, 234, 0.10) 6px 8px);
+}
+
+.alert-meta {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: var(--sp-6);
+  margin-top: var(--sp-2);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--dark-line);
+}
+.alert-meta dt { color: var(--dark-ink-3); margin-bottom: var(--sp-1); }
+.alert-meta dd { color: var(--dark-ink); font-variant-numeric: tabular-nums; }
+
+/* Mises à jour : les plus récentes en haut, emplacements réservés en pointillés */
+.alert-updates { margin-top: var(--sp-2); }
+.alert-updates-title { color: var(--dark-ink-3); margin-bottom: var(--sp-3); }
+.alert-updates ol { display: flex; flex-direction: column; gap: var(--sp-2); }
+.alert-update {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-md);
+  background: var(--secondary);
+  font-size: var(--fs-sm);
+  color: var(--dark-ink-2);
+}
+.alert-update time { color: var(--dark-ink-3); }
+.alert-update.is-pending {
+  background: none;
+  border: 1px dashed var(--dark-line);
+  color: var(--dark-ink-3);
+}
+
+@media (max-width: 960px) {
+  .alert-inner { grid-template-columns: 1fr; gap: var(--sp-6); }
+  .alert-scope { flex-direction: row; align-items: center; }
+  .alert-radar { width: 9rem; flex: none; }
+  .alert-wave { flex: 1; }
+}
+@media (max-width: 720px) {
+  .alert-meta { grid-template-columns: 1fr 1fr; gap: var(--sp-4); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .alert-radar::before, .alert-radar i, .alert-radar span, .alert-wave svg, .alert-live { animation: none; }
+  .alert-radar span { opacity: 0; }
+}
+
+
+/* =========================================================================
    11 quater. IMPACT — titre et sous-titre centrés, grille de cartes
    Grille de 7 colonnes × 3 rangées de cases carrées :
      a = carte 2×2 (gauche)   m = grande carte 3×3 (centre)   b = carte 2×2 (droite)

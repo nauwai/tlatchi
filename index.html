@@ -95,6 +95,41 @@
       </div>
     </section>
 
+    <!-- ===== DERNIÈRE ALERTE : signal anormal (données : assets/js/alert-data.js) ===== -->
+    <section id="alert" class="section alert-section" aria-labelledby="alert-title">
+      <div class="container alert-inner">
+
+        <div class="alert-scope" aria-hidden="true">
+          <div class="alert-radar"><span></span><span></span><span></span><i></i></div>
+          <div class="alert-wave" data-alert="wave"></div>
+        </div>
+
+        <div class="alert-body">
+          <p class="alert-kicker mono">
+            <span class="alert-live" aria-hidden="true"></span>
+            Latest alert · <span data-alert="id">SIG-0001</span> · <span data-alert="level">Anomaly</span>
+            <span class="alert-status" data-alert="status">Confidential</span>
+          </p>
+
+          <h2 id="alert-title" data-alert="title">Anomalous signal detected</h2>
+          <p class="alert-summary" data-alert="summary">An unidentified signal is being analysed by the Aurora Control Center.</p>
+          <div class="alert-redacted" data-alert="redacted" aria-hidden="true"></div>
+
+          <dl class="alert-meta">
+            <div><dt class="mono">Detected</dt><dd class="mono" data-alert="detected">--</dd></div>
+            <div><dt class="mono">Source</dt><dd class="mono" data-alert="source">Classified</dd></div>
+            <div><dt class="mono">Signal active for</dt><dd class="mono" data-alert="elapsed">--:--:--</dd></div>
+          </dl>
+
+          <div class="alert-updates">
+            <p class="mono alert-updates-title">Updates</p>
+            <ol data-alert="updates" aria-live="polite"></ol>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
     <!-- ===== IMPACT : onglets + grille de cartes ===== -->
     <section id="impact" class="section impact">
       <div class="container">
@@ -231,6 +266,8 @@
 
   <script src="assets/js/script.js"></script>
   <script src="assets/js/chrono.js"></script>
+  <script src="assets/js/alert-data.js"></script>
+  <script src="assets/js/alert.js"></script>
   <!-- Three.js + textures + modèle empaquetés : fonctionne même en double-cliquant sur index.html -->
   <script src="assets/js/planet.bundle.js"></script>
 </body>
