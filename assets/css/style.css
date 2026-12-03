@@ -1,0 +1,834 @@
+/* =========================================================================
+   CELLULE TLATCHI — CCA · Feuille de style principale
+   Direction artistique inspirée d'elevenlabs.io : sobre, claire, éditoriale.
+
+   ─────────────────────────────────────────────────────────────────────────
+   RÈGLES DE LA DA — À RESPECTER POUR TOUTE NOUVELLE PAGE OU SECTION
+   ─────────────────────────────────────────────────────────────────────────
+   1. TOKENS UNIQUEMENT
+      Aucune couleur, taille, espacement, rayon ou ombre en valeur brute
+      hors de :root. On utilise var(--…). Besoin d'une nouvelle valeur ?
+      On l'ajoute d'abord ici, et on se demande si elle est vraiment utile.
+
+   2. COULEURS
+      - Le site est noir sur blanc cassé. 95 % de la page est en niveaux
+        de gris chauds (--ink, --ink-2, --ink-3, --surface-*).
+      - UNE seule couleur d'accent : --accent (orange Kepler).
+        Usages autorisés : la planète, l'indicateur « en direct »,
+        l'étape « maintenant » de la frise, les identifiants mono,
+        le repère « Zone Alpha » sur la planète.
+        Interdit sur : les boutons, les titres, les fonds de section.
+      - Pas de dégradé décoratif. Seules exceptions : la planète 3D et le
+        voile qui rend le texte du hero lisible.
+      - Fonds sombres réservés à 2 zones : la scène du hero (espace) et la
+        section « Transmissions ». Nulle part ailleurs.
+
+   3. TYPOGRAPHIE — 3 familles, pas une de plus
+      - --font-display (Geist 300) : h1, h2, chiffres clés. Toujours en
+        graisse 300, interlettrage négatif. Jamais en gras.
+      - --font-body (Inter 400/500) : tout le texte courant et l'interface.
+        500 = maximum. Pas de 600 ni de 700.
+      - --font-mono (Geist Mono) : identifiants, codes, métadonnées.
+        Toujours en petite taille (--fs-xs). Jamais pour une phrase entière.
+      - Uniquement les tailles de l'échelle --fs-*.
+      - Pas de MAJUSCULES sauf dans les éléments mono.
+      - Pas d'italique sauf pour un mot étranger (ex. « Tlatchi »).
+
+   4. ESPACEMENT
+      - Échelle de 4 px : --sp-1 à --sp-10. Rien entre deux valeurs.
+      - Les sections respirent : --section-y en haut et en bas, toujours.
+
+   5. FORMES
+      - Boutons et puces : pilule (--r-pill).
+      - Cartes : --r-lg. Conteneurs larges : --r-xl. Petits éléments : --r-sm.
+      - Les contours sont des filets de 0,5 à 1 px (--hairline / --line).
+        Jamais de bordure épaisse ni d'ombre marquée.
+
+   6. COMPOSANTS
+      - Deux boutons seulement : .btn-primary (noir) et .btn-secondary
+        (blanc + filet). Un seul .btn-primary visible par écran.
+      - Les cartes sont blanches sur fond --surface-1, ou --surface-1
+        sur fond blanc. Jamais de carte colorée.
+
+   7. MOUVEMENT
+      - Discret et utile : transitions de 150 à 250 ms (--ease).
+      - Une seule animation continue sur la page : la scène 3D du hero
+        (rotation de la planète, orbite de l'Odyssey IV calée sur l'heure).
+      - Pas d'effet « glow », pas de parallax, pas de texte qui apparaît
+        lettre par lettre. Tout est coupé si prefers-reduced-motion.
+
+   8. TON VISUEL
+      - Pas d'emoji, d'icône décorative ni de « néon spatial ».
+        Le champ d'étoiles du hero est fixe et discret, jamais scintillant. Le côté spatial vient du contenu, du vocabulaire
+        de mission (mono) et de la planète, pas d'effets.
+   ========================================================================= */
+
+
+/* =========================================================================
+   1. TOKENS
+   ========================================================================= */
+:root {
+  /* --- Couleurs : neutres chauds --- */
+  --bg:          #fdfcfc;   /* fond de page */
+  --white:       #ffffff;   /* cartes, bouton secondaire */
+  --surface-1:   #f5f3f1;   /* sections alternées, conteneurs */
+  --surface-2:   #ebe8e4;   /* survol sur surface-1, séparateurs pleins */
+  --ink:         #000000;   /* texte principal, bouton principal */
+  --ink-2:       #44403b;   /* texte fort secondaire */
+  --ink-3:       #777169;   /* texte secondaire, légendes */
+  --ink-4:       #a59f97;   /* texte désactivé, métadonnées faibles */
+  --line:        #e5e5e5;   /* filets */
+
+  /* --- Couleurs : accent et états --- */
+  --accent:      #f0521c;   /* orange Kepler — usage restreint (règle 2) */
+  --accent-deep: #8a2a0c;   /* ombre de la planète uniquement */
+  --ok:          #2f7d57;   /* statut nominal */
+
+  /* --- Couleurs : section sombre --- */
+  --dark-bg:     #0c0c0c;
+  --dark-surface:#161616;
+  --dark-line:   #2a2a2a;
+  --dark-ink:    #f5f3f1;
+  --dark-ink-2:  #b8b3ac;
+  --dark-ink-3:  #8f8a83;
+  --space-bg:    #05070a;   /* fond de la scène 3D */
+
+  /* --- Typographie --- */
+  --font-display: "Geist", "Inter", system-ui, sans-serif;
+  --font-body:    "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono:    "Geist Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  --fs-xs:   0.8125rem;  /* 13 px — mono, métadonnées */
+  --fs-sm:   0.875rem;   /* 14 px — interface, boutons, légendes */
+  --fs-md:   1rem;       /* 16 px — texte de carte */
+  --fs-lg:   1.125rem;   /* 18 px — texte courant */
+  --fs-xl:   1.5rem;     /* 24 px — titres de carte */
+  --fs-2xl:  clamp(1.75rem, 3.2vw, 2.25rem);  /* 28 → 36 px — h2 */
+  --fs-3xl:  clamp(2.5rem, 5.5vw, 4rem);      /* 40 → 64 px — h1, chiffres */
+
+  --lh-tight: 1.1;
+  --lh-snug:  1.35;
+  --lh-body:  1.6;
+
+  --ls-display: -0.025em;
+  --ls-ui:      0.01em;
+  --ls-mono:    0.04em;
+
+  /* --- Espacement (base 4 px) --- */
+  --sp-1:  0.25rem;  /*   4 */
+  --sp-2:  0.5rem;   /*   8 */
+  --sp-3:  0.75rem;  /*  12 */
+  --sp-4:  1rem;     /*  16 */
+  --sp-5:  1.5rem;   /*  24 */
+  --sp-6:  2rem;     /*  32 */
+  --sp-7:  3rem;     /*  48 */
+  --sp-8:  4rem;     /*  64 */
+  --sp-9:  6rem;     /*  96 */
+  --sp-10: 8rem;     /* 128 */
+
+  --section-y: clamp(var(--sp-8), 10vw, var(--sp-10));
+  --gutter:    clamp(var(--sp-4), 4vw, var(--sp-7));
+  --container: 1200px;
+  --measure:   38rem;   /* largeur max d'un paragraphe */
+  --header-h:  64px;
+
+  /* --- Formes --- */
+  --r-sm:   4px;
+  --r-md:   12px;
+  --r-lg:   16px;
+  --r-xl:   24px;
+  --r-pill: 9999px;
+
+  --hairline: 0 0 0 0.5px rgba(0, 0, 0, 0.125);
+  --shadow-card: 0 0 0 0.5px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-card-hover: 0 0 0 0.5px rgba(0, 0, 0, 0.18), 0 4px 12px rgba(0, 0, 0, 0.05);
+
+  /* --- Mouvement --- */
+  --ease: 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+
+/* =========================================================================
+   2. BASE
+   ========================================================================= */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + var(--sp-4));
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-lg);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+img, svg { display: block; max-width: 100%; }
+sup { font-size: 0.65em; line-height: 0; }
+::selection { background: var(--ink); color: var(--bg); }
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: var(--r-sm);
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+
+/* =========================================================================
+   3. TYPOGRAPHIE
+   ========================================================================= */
+h1, h2 {
+  font-family: var(--font-display);
+  font-weight: 300;
+  letter-spacing: var(--ls-display);
+  line-height: var(--lh-tight);
+  text-wrap: balance;
+}
+h1 { font-size: var(--fs-3xl); }
+h2 { font-size: var(--fs-2xl); }
+
+h3 {
+  font-family: var(--font-body);
+  font-size: var(--fs-md);
+  font-weight: 500;
+  line-height: var(--lh-snug);
+}
+
+p { text-wrap: pretty; }
+
+.lead {
+  max-width: var(--measure);
+  font-size: var(--fs-lg);
+  color: var(--ink-3);
+}
+.lead em {
+  font-style: italic;
+  color: var(--ink);
+}
+
+/* Étiquette de section : petit texte gris, pas de majuscules forcées */
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  letter-spacing: var(--ls-ui);
+  color: var(--ink-3);
+}
+
+/* Métadonnées techniques : seul endroit où les majuscules sont permises */
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 400;
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+}
+
+
+/* =========================================================================
+   4. LAYOUT
+   ========================================================================= */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section { padding-block: var(--section-y); }
+.section-alt { background: var(--surface-1); }
+
+.section-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  max-width: 44rem;
+  margin-bottom: var(--sp-8);
+}
+
+
+/* =========================================================================
+   5. BOUTONS
+   ========================================================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 var(--sp-5);
+  border-radius: var(--r-pill);
+  font-family: var(--font-body);
+  font-size: var(--fs-md);
+  font-weight: 400;
+  letter-spacing: var(--ls-ui);
+  white-space: nowrap;
+  transition: background-color var(--ease), box-shadow var(--ease), color var(--ease);
+}
+.btn-primary {
+  background: var(--ink);
+  color: var(--white);
+}
+.btn-primary:hover { background: var(--ink-2); }
+
+.btn-secondary,
+.btn-ghost {  /* .btn-ghost = alias conservé pour le HTML existant */
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: var(--hairline);
+}
+.btn-secondary:hover,
+.btn-ghost:hover { background: var(--surface-1); }
+
+
+/* =========================================================================
+   6. HEADER
+   ========================================================================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(253, 252, 252, 0.85);
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  box-shadow: 0 0.5px 0 transparent;
+  transition: box-shadow var(--ease);
+}
+.site-header.is-scrolled { box-shadow: 0 0.5px 0 var(--line); }
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-h);
+}
+
+.brand { display: flex; align-items: center; gap: var(--sp-3); }
+.brand-mark {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--r-pill);
+  background: var(--ink);
+}
+.brand-name {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+.brand-sub {
+  font-size: var(--fs-sm);
+  color: var(--ink-3);
+  padding-left: var(--sp-3);
+  box-shadow: inset 0.5px 0 0 var(--line);
+}
+
+.main-nav ul { display: flex; align-items: center; gap: var(--sp-1); }
+.main-nav a {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 var(--sp-3);
+  border-radius: var(--r-pill);
+  font-size: var(--fs-sm);
+  letter-spacing: var(--ls-ui);
+  color: var(--ink);
+  transition: background-color var(--ease);
+}
+.main-nav a:hover { background: rgba(0, 0, 0, 0.05); }
+
+/* Bouton d'action du header : version compacte du bouton principal */
+.main-nav .nav-cta {
+  margin-left: var(--sp-2);
+  padding: 0 var(--sp-4);
+  background: var(--ink);
+  color: var(--white);
+}
+.main-nav .nav-cta:hover { background: var(--ink-2); }
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  width: 40px;
+  height: 40px;
+  padding: 0 var(--sp-3);
+  border: 0;
+  border-radius: var(--r-pill);
+  background: none;
+  cursor: pointer;
+}
+.nav-toggle-bar {
+  display: block;
+  width: 100%;
+  height: 1.5px;
+  background: var(--ink);
+  transition: transform var(--ease);
+}
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:first-of-type { transform: translateY(3.75px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:last-of-type  { transform: translateY(-3.75px) rotate(-45deg); }
+
+
+/* =========================================================================
+   7. HERO — scène 3D (Kepler-452c + Odyssey IV)
+   ========================================================================= */
+.hero {
+  padding-top: var(--sp-4);
+  padding-bottom: var(--sp-8);
+}
+
+/* Grand conteneur sombre arrondi : la planète vit en arrière-plan */
+.hero-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--sp-7);
+  min-height: clamp(560px, calc(100vh - var(--header-h) - var(--sp-7)), 820px);
+  padding: var(--sp-8) var(--sp-7) var(--sp-6);
+  background: var(--space-bg);
+  border-radius: var(--r-xl);
+  color: var(--dark-ink);
+}
+
+#planet-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  outline: none;
+  touch-action: pan-y;          /* scroll vertical conservé sur mobile */
+  transition: opacity 1200ms cubic-bezier(0.2, 0, 0, 1);
+}
+.hero-stage.is-over-planet #planet-canvas { cursor: grab; }
+.hero-stage.is-dragging #planet-canvas { cursor: grabbing; }
+.hero-stage:has(#planet-canvas:focus-visible) { box-shadow: 0 0 0 2px var(--accent); }
+
+/* Seuls le texte et la télémétrie captent la souris : le reste va au canvas */
+.hero-text, .hero-hud { align-self: flex-start; }
+
+.hero-hint {
+  position: absolute;
+  top: var(--sp-6);
+  right: var(--sp-6);
+  color: var(--dark-ink-3);
+  pointer-events: none;
+}
+.hero-stage.is-ready #planet-canvas { opacity: 1; }
+
+/* Voile fonctionnel : garantit la lisibilité du texte au-dessus de la planète */
+.hero-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--space-bg) 0%, rgba(5, 7, 10, 0.75) 30%, rgba(5, 7, 10, 0) 60%);
+}
+
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+  max-width: 34rem;
+}
+.hero-text h1 { color: var(--white); }
+.hero-text .label { color: var(--dark-ink-3); }
+.hero-text .lead { color: var(--dark-ink-2); }
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  margin-top: var(--sp-2);
+}
+/* Boutons inversés sur fond sombre */
+.hero-stage .btn-primary { background: var(--white); color: var(--ink); }
+.hero-stage .btn-primary:hover { background: var(--surface-2); }
+.hero-stage .btn-secondary {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--white);
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.hero-stage .btn-secondary:hover { background: rgba(255, 255, 255, 0.12); }
+
+/* Indicateur « en direct » : point fixe, sans halo */
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+}
+
+/* Télémétrie temps réel de l'Odyssey IV */
+.hero-hud {
+  display: grid;
+  grid-template-columns: repeat(4, max-content);
+  gap: var(--sp-6);
+}
+.hero-hud dt { color: var(--dark-ink-3); margin-bottom: var(--sp-1); }
+.hero-hud dd { color: var(--white); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
+
+/* Repère « Zone Alpha » projeté sur la planète */
+.planet-marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: -4px 0 0 -4px;
+  pointer-events: none;
+  transition: opacity var(--ease);
+}
+.planet-marker.is-hidden { opacity: 0; }
+.planet-marker-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+}
+.planet-marker-text {
+  display: flex;
+  flex-direction: column;
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: var(--r-sm);
+  background: rgba(5, 7, 10, 0.6);
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-snug);
+  white-space: nowrap;
+}
+.planet-marker-text .mono { color: var(--accent); }
+
+/* Sans WebGL : fond sombre simple, le contenu reste lisible */
+.hero-stage.no-webgl #planet-canvas { display: none; }
+
+/* --- Bandeau de télémétrie (sous la scène) --- */
+.mission-clock {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: var(--sp-4);
+  background: var(--white);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-card);
+}
+.mission-clock > div { padding: var(--sp-5); }
+.mission-clock > div + div { box-shadow: inset 0.5px 0 0 var(--line); }
+.mission-clock dt {
+  font-size: var(--fs-sm);
+  color: var(--ink-3);
+  margin-bottom: var(--sp-1);
+}
+.mission-clock dd {
+  font-family: var(--font-mono);
+  font-size: var(--fs-md);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.mission-clock .status-ok { color: var(--ok); }
+
+
+/* =========================================================================
+   8. MISSION — frise et chiffres
+   ========================================================================= */
+.timeline { box-shadow: inset 0 0.5px 0 var(--line); }
+.timeline li {
+  display: grid;
+  grid-template-columns: 10rem 1fr;
+  gap: var(--sp-5);
+  padding-block: var(--sp-5);
+  box-shadow: inset 0 -0.5px 0 var(--line);
+}
+.timeline .year { color: var(--ink-3); padding-top: 0.2em; }
+.timeline p { max-width: var(--measure); color: var(--ink-2); }
+.timeline .is-now .year { color: var(--accent); }
+.timeline .is-now p { color: var(--ink); }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--sp-5);
+  margin-top: var(--sp-8);
+}
+.stats li { display: flex; flex-direction: column; gap: var(--sp-2); }
+.stat-value {
+  font-family: var(--font-display);
+  font-size: var(--fs-3xl);
+  font-weight: 300;
+  letter-spacing: var(--ls-display);
+  line-height: 1;
+}
+.stat-label { font-size: var(--fs-sm); color: var(--ink-3); }
+
+
+/* =========================================================================
+   9. ÉQUIPAGE — cartes
+   ========================================================================= */
+.crew {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-4);
+}
+.crew-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  padding: var(--sp-5);
+  background: var(--white);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow var(--ease);
+}
+.crew-card:hover { box-shadow: var(--shadow-card-hover); }
+
+.crew-id { color: var(--ink-4); margin-bottom: var(--sp-5); }
+.crew-card h3 {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 300;
+  letter-spacing: var(--ls-display);
+}
+.crew-role { font-size: var(--fs-sm); color: var(--ink-2); }
+.crew-card p:last-child {
+  margin-top: var(--sp-3);
+  font-size: var(--fs-sm);
+  color: var(--ink-3);
+}
+
+
+/* =========================================================================
+   10. À PROPOS — cellule
+   ========================================================================= */
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: var(--sp-8);
+}
+.about .section-head { margin-bottom: 0; }
+.about-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+}
+.about-body > p:not(.lead) { max-width: var(--measure); color: var(--ink-2); }
+
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--sp-3);
+  margin-top: var(--sp-4);
+}
+.pillars li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  padding: var(--sp-5);
+  background: var(--surface-1);
+  border-radius: var(--r-lg);
+}
+.pillars .mono { color: var(--ink-4); margin-bottom: var(--sp-3); }
+.pillars p { font-size: var(--fs-sm); color: var(--ink-3); }
+
+
+/* =========================================================================
+   11. TRANSMISSIONS — seule section sombre
+   ========================================================================= */
+.section-dark {
+  background: var(--dark-bg);
+  color: var(--dark-ink);
+}
+.section-dark .label { color: var(--dark-ink-3); }
+
+.transmission {
+  max-width: 52rem;
+  padding: var(--sp-6);
+  background: var(--dark-surface);
+  border-radius: var(--r-xl);
+  box-shadow: inset 0 0 0 0.5px var(--dark-line);
+}
+.transmission-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-5);
+  padding-bottom: var(--sp-4);
+  margin-bottom: var(--sp-5);
+  color: var(--dark-ink-3);
+  box-shadow: inset 0 -0.5px 0 var(--dark-line);
+}
+.transmission-meta span:first-child { color: var(--accent); }
+.transmission-title {
+  margin-bottom: var(--sp-3);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--dark-ink-3);
+}
+.transmission-body {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 300;
+  line-height: var(--lh-snug);
+  letter-spacing: -0.01em;
+}
+
+
+/* =========================================================================
+   12. FOOTER
+   ========================================================================= */
+.site-footer {
+  padding-top: var(--sp-8);
+  box-shadow: inset 0 0.5px 0 var(--line);
+}
+.footer-inner {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: var(--sp-7);
+}
+.site-footer .brand-name { font-size: var(--fs-md); }
+.footer-title { color: var(--ink-4); margin-bottom: var(--sp-4); }
+.footer-note {
+  margin-top: var(--sp-3);
+  font-size: var(--fs-sm);
+  color: var(--ink-3);
+}
+.footer-title + .footer-note { margin-top: 0; }
+.credits {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  margin-top: var(--sp-8);
+  padding-block: var(--sp-5);
+  color: var(--ink-4);
+  box-shadow: inset 0 0.5px 0 var(--line);
+}
+.footer-bottom a { transition: color var(--ease); }
+.footer-bottom a:hover { color: var(--ink); }
+
+
+/* =========================================================================
+   13. RESPONSIVE — 2 points de rupture seulement : 960 px et 720 px
+   ========================================================================= */
+@media (max-width: 960px) {
+  .hero-stage {
+    justify-content: flex-start;
+    min-height: 760px;
+    padding: var(--sp-7) var(--sp-5) var(--sp-5);
+  }
+  .hero-stage::before {
+    background: linear-gradient(180deg, var(--space-bg) 0%, rgba(5, 7, 10, 0.7) 38%, rgba(5, 7, 10, 0) 60%);
+  }
+  .hero-hud { margin-top: auto; grid-template-columns: repeat(2, 1fr); gap: var(--sp-4); align-self: stretch; }
+  .hero-hint { top: var(--sp-5); right: var(--sp-5); bottom: auto; display: none; }
+  .crew { grid-template-columns: repeat(2, 1fr); }
+  .about { grid-template-columns: 1fr; gap: var(--sp-6); }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+  .footer-inner > div:first-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 720px) {
+  :root { --header-h: 56px; }
+
+  .nav-toggle { display: flex; }
+  .brand-sub { display: none; }
+
+  .main-nav {
+    position: absolute;
+    top: var(--header-h);
+    left: 0;
+    right: 0;
+    max-height: 0;
+    overflow: hidden;
+    background: var(--bg);
+    box-shadow: 0 0.5px 0 var(--line);
+    transition: max-height 300ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  .main-nav.is-open { max-height: 360px; }
+  .main-nav ul {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: var(--sp-2) var(--gutter) var(--sp-5);
+  }
+  .main-nav a {
+    height: 52px;
+    padding: 0;
+    border-radius: 0;
+    font-size: var(--fs-lg);
+    box-shadow: inset 0 -0.5px 0 var(--line);
+  }
+  .main-nav a:hover { background: none; }
+  .main-nav .nav-cta {
+    justify-content: center;
+    margin: var(--sp-4) 0 0;
+    border-radius: var(--r-pill);
+    box-shadow: none;
+  }
+
+  .hero-stage { min-height: 960px; border-radius: var(--r-lg); }
+  .hero-hud {
+    padding: var(--sp-4);
+    border-radius: var(--r-md);
+    background: rgba(5, 7, 10, 0.55);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .hero-actions .btn { flex: 1 1 100%; }
+
+  .mission-clock { grid-template-columns: 1fr; }
+  .mission-clock > div + div { box-shadow: inset 0 0.5px 0 var(--line); }
+
+  .timeline li { grid-template-columns: 1fr; gap: var(--sp-1); }
+  .stats { grid-template-columns: repeat(2, 1fr); row-gap: var(--sp-6); }
+  .crew { grid-template-columns: 1fr; }
+  .pillars { grid-template-columns: 1fr; }
+  .transmission { padding: var(--sp-5); }
+  .footer-inner { grid-template-columns: 1fr; gap: var(--sp-6); }
+  .footer-bottom { flex-direction: column; }
+}
+
+
+/* =========================================================================
+   14. ACCESSIBILITÉ — mouvement réduit
+   ========================================================================= */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html { scroll-behavior: auto; }
+}
