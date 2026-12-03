@@ -1189,7 +1189,7 @@ p { text-wrap: pretty; }
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(180deg, rgba(23, 20, 15, 0) 45%, rgba(23, 20, 15, 0.55) 100%);
+  background: linear-gradient(180deg, rgba(23, 20, 15, 0.25) 0%, rgba(23, 20, 15, 0) 25%, rgba(23, 20, 15, 0) 40%, rgba(23, 20, 15, 0.75) 100%);
 }
 .impact-card:hover::before { transform: scale(1.04); }
 .impact-card p {
@@ -1210,6 +1210,11 @@ p { text-wrap: pretty; }
 .tone-night  { --tone: radial-gradient(90% 80% at 70% 30%, #2C4A6B 0%, #14202E 55%, #090C11 100%); }
 .tone-mono   { --tone: linear-gradient(160deg, #8A8A8A 0%, #3B3B3B 60%, #1C1C1C 100%); }
 .tone-ocean  { --tone: radial-gradient(110% 90% at 30% 20%, #3CACC8 0%, #004E89 55%, #0B1E33 100%); }
+
+/* Premières images de Kepler-452c (visuels de l'équipe, assets/images/gallery) */
+.img-orbital-approach { --tone: url("../images/gallery/kepler-452c-orbital-approach.webp") center / cover; }
+.img-aurelia-valley   { --tone: url("../images/gallery/kepler-452c-aurelia-valley.webp") center / cover; }
+.img-orbit            { --tone: url("../images/gallery/kepler-452c-orbit.webp") center / cover; }
 
 @media (prefers-reduced-motion: reduce) {
   .impact-card::before { transition: none; }
