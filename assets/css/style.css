@@ -1350,6 +1350,232 @@ p { text-wrap: pretty; }
 
 
 /* =========================================================================
+   12 bis. COMMUNIQUÉ DE PRESSE — page press-release.html (texte : Linda, branche presse-release)
+   Une feuille blanche posée sur --body, lue comme un document officiel :
+   émetteur + mentions en haut, titre, chapô, corps, citation, encadrés,
+   « Fin du communiqué ».
+   ========================================================================= */
+.site-header .main-nav > ul > li > a[aria-current="page"] { background: rgba(23, 20, 15, 0.05); }
+.main-nav .nav-drop-menu a[aria-current="page"] { background: rgba(245, 241, 234, 0.08); }
+
+.press-page {
+  padding-top: calc(var(--header-h) + var(--sp-7));
+  padding-bottom: var(--section-y);
+}
+
+.press-back {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  margin-bottom: var(--sp-4);
+  font-size: var(--fs-sm);
+  letter-spacing: var(--ls-ui);
+  color: var(--ink-3);
+  transition: color var(--ease);
+}
+.press-back:hover { color: var(--ink); }
+
+.press {
+  max-width: 64rem;
+  margin-inline: auto;
+  padding: var(--sp-8);
+  background: var(--card);
+  border-radius: var(--r-xl);
+  box-shadow: var(--shadow-card);
+}
+
+/* Émetteur à gauche, mentions à droite, filet dessous */
+.press-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--sp-5);
+  padding-bottom: var(--sp-5);
+  margin-bottom: var(--sp-7);
+  box-shadow: inset 0 -0.5px 0 var(--line);
+}
+.press-issuer { display: flex; align-items: center; gap: var(--sp-3); }
+.press-issuer > span:last-child { display: flex; flex-direction: column; line-height: var(--lh-snug); }
+.press-issuer-sub { font-size: var(--fs-sm); color: var(--ink-3); }
+
+.press-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--sp-1);
+  margin: 0;
+  color: var(--ink-4);
+}
+.press-meta dd { margin: 0; }
+.press-meta .press-kind { color: var(--accent); }
+
+.press h1 {
+  max-width: 48rem;
+  margin-bottom: var(--sp-7);
+  color: var(--ink);
+}
+
+.press-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 14rem;
+  gap: var(--sp-8);
+  align-items: start;
+}
+
+.press-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+  max-width: var(--measure);
+  color: var(--ink-2);
+}
+
+/* Chapô : premier paragraphe, plus grand, ouvert par la ligne de date */
+.press-lead {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 300;
+  line-height: var(--lh-snug);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.press-dateline {
+  font-family: var(--font-body);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+/* Citation : filet vertical, pas de couleur */
+.press-quote {
+  margin-block: var(--sp-4);
+  padding-left: var(--sp-5);
+  box-shadow: inset 1px 0 0 var(--ink);
+}
+.press-quote blockquote { margin: 0; }
+.press-quote blockquote p {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 300;
+  line-height: var(--lh-snug);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.press-quote figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-1) var(--sp-3);
+  margin-top: var(--sp-4);
+  font-size: var(--fs-sm);
+  color: var(--ink);
+}
+.press-quote figcaption .mono { color: var(--ink-4); }
+
+.press-section,
+.press-about,
+.press-contact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+.press-section { margin-top: var(--sp-5); }
+.press h2 { color: var(--ink); }
+.press-about h2,
+.press-contact h2 {
+  font-family: var(--font-body);
+  font-size: var(--fs-md);
+  font-weight: 500;
+  letter-spacing: var(--ls-ui);
+}
+
+/* Encadrés de fin : « À propos » et « Contact presse » */
+.press-about {
+  margin-top: var(--sp-6);
+  padding-top: var(--sp-6);
+  box-shadow: inset 0 0.5px 0 var(--line);
+}
+.press-about p { font-size: var(--fs-md); color: var(--ink-3); }
+
+.press-contact {
+  padding: var(--sp-5);
+  background: var(--bg);
+  border-radius: var(--r-lg);
+}
+.press-contact address {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  font-style: normal;
+  font-size: var(--fs-md);
+  color: var(--ink);
+}
+.press-contact a {
+  align-self: flex-start;
+  box-shadow: inset 0 -0.5px 0 var(--ink);
+  transition: box-shadow var(--ease);
+}
+.press-contact a:hover { box-shadow: inset 0 -1px 0 var(--ink); }
+
+.press-end {
+  margin-top: var(--sp-6);
+  padding-top: var(--sp-5);
+  text-align: center;
+  color: var(--ink-4);
+  box-shadow: inset 0 0.5px 0 var(--line);
+}
+
+/* Chiffres clés : colonne de droite, reste visible au défilement */
+.press-facts {
+  position: sticky;
+  top: calc(var(--header-h) + var(--sp-5));
+  padding-left: var(--sp-5);
+  box-shadow: inset 0.5px 0 0 var(--line);
+}
+.press-facts > .mono { color: var(--ink-4); margin-bottom: var(--sp-5); }
+.press-facts ul { display: flex; flex-direction: column; gap: var(--sp-5); }
+.press-facts li { display: flex; flex-direction: column; gap: var(--sp-1); }
+.press-fact-value {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  font-weight: 300;
+  letter-spacing: var(--ls-display);
+  line-height: 1;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+@media (max-width: 960px) {
+  .press { padding: var(--sp-7) var(--sp-6); }
+  .press-layout { grid-template-columns: 1fr; gap: var(--sp-7); }
+  .press-facts {
+    position: static;
+    order: -1;
+    padding: var(--sp-5) 0 0;
+    box-shadow: inset 0 0.5px 0 var(--line);
+  }
+  .press-facts ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-4); }
+}
+
+@media (max-width: 720px) {
+  .press-page { padding-top: calc(var(--header-h) + var(--sp-4)); }
+  .press { padding: var(--sp-6) var(--sp-4); }
+  .press-meta { align-items: flex-start; }
+  .press-facts ul { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--sp-5); }
+  .press-quote { padding-left: var(--sp-4); }
+}
+
+/* Impression : le communiqué seul, sur papier */
+@media print {
+  .site-header, .site-footer, .press-back { display: none; }
+  body { background: var(--white); }
+  .press-page { padding: 0; }
+  .press { padding: 0; box-shadow: none; }
+  .press-facts { position: static; }
+}
+
+
+/* =========================================================================
    13. RESPONSIVE — 2 points de rupture seulement : 960 px et 720 px
    ========================================================================= */
 @media (max-width: 960px) {
