@@ -20,6 +20,29 @@ nav.querySelectorAll('a').forEach((link) => {
   });
 });
 
+// ---------- Menu déroulant « Resources » ----------
+// Clic pour ouvrir / fermer ; survol sur ordinateur ; fermé par Échap,
+// par un clic ailleurs ou par le choix d'un lien.
+const dropToggle = document.querySelector('.nav-drop-toggle');
+const drop = dropToggle?.closest('.nav-drop');
+if (dropToggle && drop) {
+  const setDrop = (open) => dropToggle.setAttribute('aria-expanded', String(open));
+  const isOpen = () => dropToggle.getAttribute('aria-expanded') === 'true';
+
+  dropToggle.addEventListener('click', () => setDrop(!isOpen()));
+
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 721px)');
+  let closeTimer;
+  drop.addEventListener('mouseenter', () => { if (canHover.matches) { clearTimeout(closeTimer); setDrop(true); } });
+  drop.addEventListener('mouseleave', () => { if (canHover.matches) closeTimer = setTimeout(() => setDrop(false), 150); });
+
+  document.addEventListener('click', (e) => { if (!drop.contains(e.target)) setDrop(false); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isOpen()) { setDrop(false); dropToggle.focus(); }
+  });
+  drop.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setDrop(false)));
+}
+
 // ---------- Header : transparent sur la scène 3D, clair ensuite ----------
 const header = document.querySelector('.site-header');
 const heroStage = document.querySelector('.hero-stage');

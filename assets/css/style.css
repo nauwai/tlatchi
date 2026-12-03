@@ -363,6 +363,11 @@ p { text-wrap: pretty; }
   box-shadow: inset 0.5px 0 0 rgba(255, 255, 255, 0.2);
 }
 .site-header.on-hero:not(.menu-open) .main-nav a:hover { background: rgba(255, 255, 255, 0.08); }
+.site-header.on-hero:not(.menu-open) .nav-drop-toggle { color: var(--white); }
+.site-header.on-hero:not(.menu-open) .nav-drop-toggle:hover { background: rgba(255, 255, 255, 0.08); }
+/* Le panneau déroulant garde le même style sombre sur le hero */
+.site-header.on-hero:not(.menu-open) .main-nav .nav-drop-menu a { color: var(--dark-ink); }
+.site-header.on-hero:not(.menu-open) .main-nav .nav-drop-menu a:hover { background: rgba(245, 241, 234, 0.06); }
 .site-header.on-hero:not(.menu-open) .main-nav .nav-cta { background: var(--btn); color: var(--white); }
 .site-header.on-hero:not(.menu-open) .main-nav .nav-cta:hover { background: var(--btn-hover); }
 .site-header.on-hero:not(.menu-open) .nav-toggle-bar { background: var(--white); }
@@ -425,6 +430,76 @@ p { text-wrap: pretty; }
   color: var(--white);
 }
 .main-nav .nav-cta:hover { background: var(--btn-hover); }
+
+/* --- Menu déroulant « Resources » --- */
+.nav-drop { position: relative; }
+.nav-drop-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 var(--sp-3);
+  border: 0;
+  border-radius: var(--r-md);
+  background: none;
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  letter-spacing: var(--ls-ui);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color var(--ease);
+}
+.nav-drop-toggle:hover { background: rgba(23, 20, 15, 0.05); }
+.nav-drop-toggle svg { transition: transform 250ms cubic-bezier(0.32, 0.72, 0, 1); }
+.nav-drop-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+.main-nav .nav-drop-menu {
+  position: absolute;
+  top: calc(100% + var(--sp-2));
+  left: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  width: 300px;
+  padding: var(--sp-2);
+  border-radius: var(--r-lg);
+  background: var(--secondary);
+  box-shadow: inset 0 0 0 1px rgba(245, 241, 234, 0.08), 0 16px 40px rgba(23, 20, 15, 0.35);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity 200ms ease, transform 250ms cubic-bezier(0.32, 0.72, 0, 1), visibility 0s linear 250ms;
+}
+.nav-drop-toggle[aria-expanded="true"] + .nav-drop-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 200ms ease, transform 250ms cubic-bezier(0.32, 0.72, 0, 1), visibility 0s;
+}
+/* Panneau sombre (couleurs de la DA) : titre + description par lien */
+.main-nav .nav-drop-menu a {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  height: auto;
+  padding: var(--sp-3);
+  border-radius: var(--r-md);
+  color: var(--dark-ink);
+  transition: background-color var(--ease);
+}
+.main-nav .nav-drop-menu a:hover { background: rgba(245, 241, 234, 0.06); }
+.nav-drop-menu strong {
+  font-size: var(--fs-md);
+  font-weight: 500;
+}
+.nav-drop-menu span {
+  font-size: var(--fs-sm);
+  color: var(--dark-ink-3);
+}
 
 .nav-toggle {
   display: none;
@@ -1138,10 +1213,105 @@ p { text-wrap: pretty; }
 
 
 /* =========================================================================
+   11 quinquies. DERNIÈRES TRANSMISSIONS — 3 cartes (visuel, titre, catégorie, date)
+   ========================================================================= */
+.updates-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-6);
+}
+
+.updates-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-4);
+}
+
+.update-card { display: flex; flex-direction: column; }
+
+/* Visuel carré : dégradé + gros texte (en attendant de vraies images) */
+.update-visual {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--sp-5);
+  margin-bottom: var(--sp-4);
+  border-radius: var(--r-xl);
+  color: var(--white);
+}
+.update-visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--tone);
+  transition: transform 700ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+.update-card:hover .update-visual::before { transform: scale(1.05); }
+/* Voile sombre en haut et en bas pour garder le texte blanc lisible sur les textures */
+.update-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(23, 20, 15, 0.45) 0%, rgba(23, 20, 15, 0) 40%, rgba(23, 20, 15, 0) 60%, rgba(23, 20, 15, 0.5) 100%);
+}
+
+/* Textures de la DA (assets/images/textures, WebP 1200 px).
+   Disponibles : blue-ink, dry-leaf, green-leaf, green-foam, psychedelic,
+   kiwi-negative, pink-green-watercolor, ink-watercolor */
+.tex-blue-ink      { --tone: url("../images/textures/blue-ink.webp") center / cover; }
+.tex-dry-leaf      { --tone: url("../images/textures/dry-leaf.webp") center / cover; }
+.tex-green-leaf    { --tone: url("../images/textures/green-leaf.webp") center / cover; }
+.tex-green-foam    { --tone: url("../images/textures/green-foam.webp") center / cover; }
+.tex-psychedelic   { --tone: url("../images/textures/psychedelic.webp") center / cover; }
+.tex-kiwi-negative { --tone: url("../images/textures/kiwi-negative.webp") center / cover; }
+.tex-pink-green    { --tone: url("../images/textures/pink-green-watercolor.webp") center / cover; }
+.tex-ink-watercolor{ --tone: url("../images/textures/ink-watercolor.webp") center / cover; }
+.update-big {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-weight: 300;
+  letter-spacing: var(--ls-display);
+  line-height: 1;
+}
+.update-small { opacity: 0.8; }
+
+.update-card h3 {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 400;
+  letter-spacing: var(--ls-display);
+  line-height: var(--lh-snug);
+  transition: color var(--ease);
+}
+.update-card:hover h3 { color: var(--btn); }
+.update-meta {
+  display: flex;
+  gap: var(--sp-3);
+  margin-top: var(--sp-2);
+  font-size: var(--fs-sm);
+}
+.update-meta span { color: var(--ink); }
+.update-meta time { color: var(--ink-3); }
+
+@media (prefers-reduced-motion: reduce) {
+  .update-visual::before { transition: none; }
+}
+
+
+/* =========================================================================
    12. FOOTER
    ========================================================================= */
 .site-footer {
   padding-top: var(--sp-8);
+  background: var(--white);
 }
 .footer-inner {
   display: grid;
@@ -1227,7 +1397,7 @@ p { text-wrap: pretty; }
     box-shadow: 0 0.5px 0 var(--line);
     transition: max-height 300ms cubic-bezier(0.2, 0, 0, 1);
   }
-  .main-nav.is-open { max-height: 360px; }
+  .main-nav.is-open { max-height: 520px; }
   .main-nav ul {
     flex-direction: column;
     align-items: stretch;
@@ -1242,6 +1412,42 @@ p { text-wrap: pretty; }
     box-shadow: inset 0 -0.5px 0 var(--line);
   }
   .main-nav a:hover { background: none; }
+
+  /* Mobile : « Resources » se déplie dans la liste */
+  .nav-drop-toggle {
+    width: 100%;
+    height: 52px;
+    padding: 0;
+    justify-content: space-between;
+    border-radius: 0;
+    font-size: var(--fs-lg);
+    box-shadow: inset 0 -0.5px 0 var(--line);
+  }
+  .nav-drop-toggle:hover { background: none; }
+  .main-nav .nav-drop-menu {
+    position: static;
+    display: none;
+    min-width: 0;
+    padding: 0 0 0 var(--sp-4);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  .nav-drop-toggle[aria-expanded="true"] + .nav-drop-menu { display: flex; }
+  .main-nav .nav-drop-menu {
+    width: auto;
+  }
+  .main-nav .nav-drop-menu a {
+    padding: var(--sp-3) 0;
+    border-radius: 0;
+    color: var(--ink);
+    box-shadow: inset 0 -0.5px 0 var(--line);
+  }
+  .main-nav .nav-drop-menu a:hover { background: none; }
+  .nav-drop-menu span { color: var(--ink-3); }
   .main-nav .nav-cta {
     justify-content: center;
     margin: var(--sp-4) 0 0;
@@ -1261,6 +1467,7 @@ p { text-wrap: pretty; }
   .pillars { grid-template-columns: 1fr; }
   .chrono { min-height: 400px; padding: var(--sp-5) var(--sp-4); gap: var(--sp-2); }
   .chrono-arrow { width: 36px; height: 36px; }
+  .updates-grid { grid-template-columns: 1fr; gap: var(--sp-7); }
   .section::before, .site-footer::before { display: none; }
   .impact-grid { grid-template-columns: 1fr; grid-template-areas: "m" "a" "b"; }
   .impact-m, .impact-a, .impact-b { aspect-ratio: 4 / 3; }

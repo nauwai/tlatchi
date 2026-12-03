@@ -28,9 +28,20 @@
 
       <nav id="main-nav" class="main-nav" aria-label="Main navigation">
         <ul>
-          <li><a href="#mission">Mission</a></li>
-          <li><a href="#crew">Crew</a></li>
-          <li><a href="#cell">The cell</a></li>
+          <li><a href="#impact">About</a></li>
+          <li><a href="#team">Team</a></li>
+          <li><a href="#cell">Mission AURORA</a></li>
+          <li class="nav-drop">
+            <button class="nav-drop-toggle" type="button" aria-expanded="false" aria-controls="nav-resources">
+              Resources
+              <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <ul class="nav-drop-menu" id="nav-resources">
+              <li><a href="#transmissions"><strong>Journal</strong><span>Latest transmissions from Odyssey IV</span></a></li>
+              <li><a href="#"><strong>Press releases</strong><span>Official statements and media kit</span></a></li>
+              <li><a href="#"><strong>Brand</strong><span>Logo, colors and usage guidelines</span></a></li>
+            </ul>
+          </li>
           <li><a href="#transmissions" class="nav-cta">Transmissions</a></li>
         </ul>
       </nav>
@@ -211,6 +222,40 @@
           <button class="chrono-arrow chrono-next" type="button" aria-label="Next date">
             <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== DERNIÈRES TRANSMISSIONS : 3 dernières infos reçues de la capsule ===== -->
+    <section id="transmissions" class="section updates">
+      <div class="container">
+        <div class="updates-head">
+          <h2>Latest transmissions</h2>
+          <a href="#" class="btn btn-secondary">All transmissions</a>
+        </div>
+
+        <div class="updates-grid">
+          <a href="#" class="update-card">
+            <div class="update-visual tex-green-leaf" aria-hidden="true">
+              <span class="update-big">Zone Alpha</span><span class="update-small mono">Aurelia Valley · 412 km</span>
+            </div>
+            <h3>First high-resolution images of the Aurelia Valley</h3>
+            <p class="update-meta"><span>Imagery</span> <time datetime="2079-12-03">Dec 3, 2079</time></p>
+          </a>
+          <a href="#" class="update-card">
+            <div class="update-visual tex-dry-leaf" aria-hidden="true">
+              <span class="update-big">Orbit 0050</span><span class="update-small mono">Odyssey IV · Kepler-452c</span>
+            </div>
+            <h3>Odyssey IV completes its 50th orbit around Kepler-452c</h3>
+            <p class="update-meta"><span>Telemetry</span> <time datetime="2079-12-02">Dec 2, 2079</time></p>
+          </a>
+          <a href="#" class="update-card">
+            <div class="update-visual tex-blue-ink" aria-hidden="true">
+              <span class="update-big">O<sub>2</sub> 19.4%</span><span class="update-small mono">Atmospheric sample #07</span>
+            </div>
+            <h3>Atmospheric sample confirms breathable oxygen levels</h3>
+            <p class="update-meta"><span>Science</span> <time datetime="2079-11-29">Nov 29, 2079</time></p>
+          </a>
         </div>
       </div>
     </section>
