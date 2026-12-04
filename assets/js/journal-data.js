@@ -40,10 +40,12 @@ window.JOURNAL_INCIDENTS = [
     severity: "medium",
     detectedAt: "2079-12-03T15:00:00Z",
     summary: "Débit réduit à 10 % pendant 6 à 8 h. Équipage en sécurité. Messages courts uniquement.",
-    fix: "Fin de la tempête attendue d'ici 6 à 8 h. Retour au plein débit entre 21:45 et 23:45 UTC.",
+    fix: "Tempête terminée. Retour au plein débit à 21:50 UTC, avant la sortie de Laurent et Wong dans le secteur 7.",
     updates: [
       { at: "2079-12-03T15:00:00Z", status: "investigating", text: "Tempête détectée. Impact sur les communications attendu à 15:45." },
-      { at: "2079-12-03T15:45:00Z", status: "in-progress",   text: "Le débit chute à 10 %. Protocole COM-DEGRAD activé : mode économie de bande passante." }
+      { at: "2079-12-03T15:45:00Z", status: "in-progress",   text: "Le débit chute à 10 %. Protocole COM-DEGRAD activé : mode économie de bande passante." },
+      { at: "2079-12-03T16:31:00Z", status: "monitoring",    text: "Tempête en décroissance, le signal se stabilise (point d'étape de l'équipage)." },
+      { at: "2079-12-03T21:50:00Z", status: "resolved",      text: "Plein débit rétabli. Protocole COM-DEGRAD levé. Incident clos." }
     ]
   }
 ];

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tableau de bord — Cellule BIOSIS · Centre de Contrôle Aurora</title>
+  <meta name="description"
+    content="Tableau de bord de la mission AURORA : chiffres clés, état des systèmes, équipage et toutes les transmissions de l'Odyssey IV.">
+  <link rel="icon" type="image/png" href="assets/images/logo-biosis.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500&family=Geist+Mono:wght@400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=12">
+</head>
+
+<body class="page-dashboard">
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Cellule BIOSIS, accueil">
+        <img class="brand-mark" src="assets/images/logo-biosis.png" alt="" width="28" height="30">
+        <span class="brand-name">BIOSIS</span>
+      </a>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">
+        <span class="sr-only">Ouvrir le menu</span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html#impact">À propos</a></li>
+          <li><a href="index.html#cell">Mission AURORA</a></li>
+          <li><a href="decouverte.html">Découverte</a></li>
+          <li class="nav-drop">
+            <button class="nav-drop-toggle" type="button" aria-expanded="false" aria-controls="nav-resources">
+              Ressources
+              <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+                <path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </button>
+            <ul class="nav-drop-menu" id="nav-resources">
+              <li><a href="tableau-de-bord.html" aria-current="page"><strong>Tableau de bord</strong><span>La mission AURORA d'un coup d'œil</span></a></li>
+              <li><a href="journal.html"><strong>Journal de bord</strong><span>Journal technique et suivi des incidents</span></a></li>
+              <li><a href="press-release.html"><strong>Communiqués de presse</strong><span>Déclarations officielles et kit média</span></a></li>
+              <li><a href="decouverte.html"><strong>Découverte du secteur 7</strong><span>Chronologie, signal et questions du public</span></a></li>
+              <li><a href="decodeur.html"><strong>Décodeur de la séquence</strong><span>La séquence répétée du signal, pas à pas</span></a></li>
+              <li><a href="eva.html"><strong>Suivi de l'EVA</strong><span>Le parcours de Laurent et Wong, en direct</span></a></li>
+              <li><a href="vrai-ou-faux.html"><strong>Vrai ou faux</strong><span>Les rumeurs vérifiées, sources à l'appui</span></a></li>
+              <li><a href="crise.html"><strong>Centre de crise</strong><span>Démenti, faits vérifiés, statut de l'équipage</span></a></li>
+              <li><a href="#"><strong>Marque</strong><span>Logo, couleurs et règles d'usage</span></a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="s7-main">
+
+    <!-- ===== EN-TÊTE + CHIFFRES CLÉS (assets/js/dashboard.js) ===== -->
+    <section class="section" aria-labelledby="dash-title">
+      <div class="container">
+        <div class="s7-head">
+          <div class="s7-head-text">
+            <p class="mono s7-kicker">Tableau de bord · mission AURORA</p>
+            <h1 id="dash-title">La mission, d'un coup d'œil</h1>
+            <p class="lead">Où en est l'Odyssey IV, ce qui a été découvert et ce qui est sous surveillance. Chaque chiffre vient d'une transmission ou d'une page de ce site, et se met à jour tout seul.</p>
+          </div>
+          <dl class="eva-stats">
+            <div><dt class="mono">Heure du vaisseau</dt><dd id="dash-clock">--</dd></div>
+            <div><dt class="mono">Position</dt><dd>Orbite de Kepler-452c</dd></div>
+          </dl>
+        </div>
+
+        <dl class="dash-kpis">
+          <div>
+            <dt class="mono">Depuis le premier survol</dt>
+            <dd id="kpi-elapsed">--</dd>
+            <p>Zone Alpha, 3 déc. à 09:45 UTC</p>
+          </div>
+          <div>
+            <dt class="mono">Transmissions reçues</dt>
+            <dd id="kpi-transmissions">--</dd>
+            <p id="kpi-transmissions-note"></p>
+          </div>
+          <div>
+            <dt class="mono">Équipage</dt>
+            <dd id="kpi-crew">--</dd>
+            <p id="kpi-crew-note"></p>
+          </div>
+          <div>
+            <dt class="mono">Rythme de la structure</dt>
+            <dd id="kpi-signal">--</dd>
+            <p id="kpi-signal-note"></p>
+          </div>
+          <div>
+            <dt class="mono">Incidents techniques</dt>
+            <dd id="kpi-incidents">--</dd>
+            <p id="kpi-incidents-note"></p>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ===== ÉTAT DES SYSTÈMES ===== -->
+    <section id="etat" class="section" aria-labelledby="systems-title">
+      <div class="container">
+        <div class="s7-section-head">
+          <div>
+            <p class="mono">État actuel</p>
+            <h2 id="systems-title">Ce qui va bien, ce qui est surveillé</h2>
+            <p>Un point par sujet suivi par la cellule. Le détail est sur la page indiquée.</p>
+          </div>
+          <p class="dash-legend mono">
+            <span><i data-state="ok"></i>Normal</span>
+            <span><i data-state="watch"></i>À surveiller</span>
+            <span><i data-state="info"></i>Information</span>
+          </p>
+        </div>
+        <ul class="dash-systems" id="dash-systems"></ul>
+      </div>
+    </section>
+
+    <!-- ===== TRANSMISSIONS ===== -->
+    <section id="transmissions" class="section" aria-labelledby="events-title">
+      <div class="container">
+        <div class="s7-section-head">
+          <div>
+            <p class="mono">Chronologie · heure du vaisseau (UTC)</p>
+            <h2 id="events-title">Toutes les transmissions de l'Odyssey IV</h2>
+            <p>Chaque point de la frise est une transmission. Cliquez sur un point pour la retrouver dans la liste.</p>
+          </div>
+        </div>
+        <div class="dash-axis" id="dash-axis" aria-label="Frise des transmissions"></div>
+        <div class="journal-filters dash-filters" role="group" aria-label="Filtrer les transmissions">
+          <button type="button" class="journal-filter" data-dash-filter="all" aria-pressed="true">Toutes</button>
+          <button type="button" class="journal-filter" data-dash-filter="s7" aria-pressed="false">Secteur 7</button>
+          <button type="button" class="journal-filter" data-dash-filter="crise" aria-pressed="false">Alertes et crises</button>
+          <button type="button" class="journal-filter" data-dash-filter="bord" aria-pressed="false">À bord</button>
+        </div>
+        <ol class="dash-events" id="dash-events" aria-live="polite"></ol>
+        <noscript><p class="journal-empty">Activez JavaScript pour afficher le tableau de bord.</p></noscript>
+      </div>
+    </section>
+
+    <!-- ===== ÉQUIPAGE (assets/data/equipage.json + crew-status.js) ===== -->
+    <section id="equipage" class="section" aria-labelledby="crew-title">
+      <div class="container">
+        <div class="s7-section-head">
+          <div>
+            <p class="mono">Statut en temps réel</p>
+            <h2 id="crew-title">L'équipage</h2>
+            <p>Où se trouve chaque membre et ce qu'il fait. Jamais son état de santé : cela reste entre l'équipage et ses proches.</p>
+          </div>
+          <p class="mono crew-updated" id="crew-updated" aria-live="polite"></p>
+        </div>
+        <ul class="crew-grid" id="crew-status" data-src="assets/data/equipage.json" aria-live="polite"></ul>
+        <p class="crew-legend mono">
+          <span><i data-status="service"></i>En service : à son poste, à bord</span>
+          <span><i data-status="eva"></i>En EVA : en sortie à la surface</span>
+          <span><i data-status="repos"></i>Au repos : période de sommeil prévue</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== REPÈRES ===== -->
+    <section id="reperes" class="section" aria-labelledby="facts-title">
+      <div class="container">
+        <div class="s7-section-head">
+          <div>
+            <p class="mono">Dossier de mission</p>
+            <h2 id="facts-title">Les repères de la mission</h2>
+          </div>
+        </div>
+        <dl class="dash-facts" id="dash-facts"></dl>
+        <div class="dec-links">
+          <a class="s7-link" href="decouverte.html">Découverte du secteur 7</a>
+          <a class="s7-link" href="decodeur.html">Décodeur de la séquence</a>
+          <a class="s7-link" href="eva.html">Suivi de l'EVA</a>
+          <a class="s7-link" href="journal.html">Journal de bord</a>
+          <a class="s7-link" href="crise.html">Centre de crise</a>
+          <a class="s7-link" href="press-release.html">Communiqués de presse</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="brand"><img class="brand-mark" src="assets/images/logo-biosis.png" alt="" width="28" height="30"><span
+            class="brand-name">BIOSIS</span></p>
+        <p class="footer-note">Cellule de communication du Centre de Contrôle Aurora.<br>Mission AURORA · Odyssey IV · Kepler-452c</p>
+      </div>
+      <div>
+        <p class="footer-title mono">Crédits</p>
+        <ul class="credits">
+          <li>Macsven Donato Derouen</li>
+          <li>Alvin Bonaventure Sanchez</li>
+          <li>Djuste Kabamba Mulowayi</li>
+          <li>Noé Blanquart</li>
+          <li>Linda Elbs</li>
+          <li>Jeremi Raigne Nicolas</li>
+          <li>Allan Ayres Beaume</li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-title mono">Contexte</p>
+        <p class="footer-note">Réalisé pour le hackathon AURORA, BUT MMI, décembre 2026. Univers fictif.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/script.js?v=12"></script>
+  <script src="assets/js/journal-data.js?v=12"></script>
+  <script src="assets/js/decoder-data.js?v=12"></script>
+  <script src="assets/js/dashboard-data.js?v=12"></script>
+  <script src="assets/js/dashboard.js?v=12"></script>
+  <script src="assets/js/crew-status.js?v=12"></script>
+</body>
+
+</html>

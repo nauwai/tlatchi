@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Décodeur de la séquence — Cellule BIOSIS · Centre de Contrôle Aurora</title>
+  <meta name="description"
+    content="Décodez pas à pas la séquence répétée détectée dans le signal du secteur 7 : signal brut, motif qui se répète, transcription, interprétation.">
+  <link rel="icon" type="image/png" href="assets/images/logo-biosis.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500&family=Geist+Mono:wght@400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=12">
+</head>
+
+<body class="page-decoder">
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Cellule BIOSIS, accueil">
+        <img class="brand-mark" src="assets/images/logo-biosis.png" alt="" width="28" height="30">
+        <span class="brand-name">BIOSIS</span>
+      </a>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">
+        <span class="sr-only">Ouvrir le menu</span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html#impact">À propos</a></li>
+          <li><a href="index.html#cell">Mission AURORA</a></li>
+          <li><a href="decouverte.html">Découverte</a></li>
+          <li class="nav-drop">
+            <button class="nav-drop-toggle" type="button" aria-expanded="false" aria-controls="nav-resources">
+              Ressources
+              <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+                <path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </button>
+            <ul class="nav-drop-menu" id="nav-resources">
+              <li><a href="tableau-de-bord.html"><strong>Tableau de bord</strong><span>La mission AURORA d'un coup d'œil</span></a></li>
+              <li><a href="journal.html"><strong>Journal de bord</strong><span>Journal technique et suivi des incidents</span></a></li>
+              <li><a href="press-release.html"><strong>Communiqués de presse</strong><span>Déclarations officielles et kit média</span></a></li>
+              <li><a href="decouverte.html"><strong>Découverte du secteur 7</strong><span>Chronologie, signal et questions du public</span></a></li>
+              <li><a href="decodeur.html" aria-current="page"><strong>Décodeur de la séquence</strong><span>La séquence répétée du signal, pas à pas</span></a></li>
+              <li><a href="eva.html"><strong>Suivi de l'EVA</strong><span>Le parcours de Laurent et Wong, en direct</span></a></li>
+              <li><a href="vrai-ou-faux.html"><strong>Vrai ou faux</strong><span>Les rumeurs vérifiées, sources à l'appui</span></a></li>
+              <li><a href="crise.html"><strong>Centre de crise</strong><span>Démenti, faits vérifiés, statut de l'équipage</span></a></li>
+              <li><a href="#"><strong>Marque</strong><span>Logo, couleurs et règles d'usage</span></a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="s7-main">
+
+    <!-- ===== EN-TÊTE ===== -->
+    <section class="section" aria-labelledby="dec-title">
+      <div class="container">
+        <div class="s7-head">
+          <div class="s7-head-text">
+            <p class="mono s7-kicker">Secteur 7 · Transmission EVT-13 · 4 déc., 10:31 UTC</p>
+            <h1 id="dec-title">Décoder la séquence du secteur 7</h1>
+            <p class="lead">Ce matin, la structure cristalline a changé de rythme : elle s'illumine désormais toutes les 4,7 secondes, dix fois plus vite qu'avant. Et son signal contient une séquence qui se répète. Ce module vous montre, étape par étape, comment on passe du signal brut à une suite de nombres.</p>
+          </div>
+          <dl class="eva-stats">
+            <div><dt class="mono">Pulsation</dt><dd>4,7 s <span class="dec-was">au lieu de 47 s</span></dd></div>
+            <div><dt class="mono">Séquence</dt><dd><span data-rep-len>47</span> temps · <span data-rep-dur>3 min 41 s</span></dd></div>
+            <div><dt class="mono">Statut</dt><dd>Analyse en cours</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== DÉCODEUR (assets/js/decoder-data.js + decoder.js) ===== -->
+    <section id="decoder" class="section signal-section dec-section" aria-labelledby="decoder-title">
+      <div class="container">
+        <div class="s7-section-head">
+          <div>
+            <p class="mono">Module interactif · 4 étapes</p>
+            <h2 id="decoder-title">Du signal brut à la séquence</h2>
+            <p>Avancez à votre rythme ou lancez le décodage automatique. Survolez le tracé pour lire chaque temps. Aux étapes 3 et 4, cliquez sur un groupe pour l'isoler.</p>
+          </div>
+          <button type="button" class="sig-btn dec-auto" data-auto aria-pressed="false">Décoder automatiquement</button>
+        </div>
+
+        <ol class="dec-steps" aria-label="Étapes du décodage">
+          <li><button type="button" data-go="0" aria-current="step"><span class="mono">01</span><strong>Capter</strong></button></li>
+          <li><button type="button" data-go="1" aria-current="false"><span class="mono">02</span><strong>Isoler le motif</strong></button></li>
+          <li><button type="button" data-go="2" aria-current="false"><span class="mono">03</span><strong>Transcrire</strong></button></li>
+          <li><button type="button" data-go="3" aria-current="false"><span class="mono">04</span><strong>Interpréter</strong></button></li>
+        </ol>
+        <p class="sr-only" aria-live="polite" data-live></p>
+
+        <div class="sig-module dec-module">
+          <div class="sig-scope">
+            <div class="sig-canvas-wrap dec-canvas-wrap" tabindex="0" role="img" aria-label="Tracé du signal brut capté dans le secteur 7.">
+              <canvas></canvas>
+              <p class="sig-readout mono" hidden></p>
+            </div>
+            <div class="sig-controls">
+              <div class="sig-group">
+                <button type="button" class="sig-btn" data-prev disabled>Précédent</button>
+                <button type="button" class="sig-btn" data-next>Étape suivante</button>
+              </div>
+              <div class="sig-group dec-filter">
+                <label class="mono" for="dec-filter">Filtrer le bruit</label>
+                <input type="range" id="dec-filter" min="0" max="100" value="0" step="1">
+                <output class="mono" data-filter-out for="dec-filter">0 %</output>
+              </div>
+            </div>
+          </div>
+
+          <div class="sig-side dec-side">
+            <!-- Étape 1 -->
+            <div class="dec-panel" data-panel="0">
+              <p class="mono">Étape 1 · Capter</p>
+              <h3>Un signal noyé dans le bruit</h3>
+              <p>Voici ce que reçoivent les antennes de l'Odyssey IV : des pics réguliers, mais aussi des parasites et une dérive lente. Faites glisser le filtre pour enlever le bruit.</p>
+              <p>À mesure que le tracé s'éclaircit, on voit que certains temps contiennent une impulsion et d'autres non.</p>
+            </div>
+            <!-- Étape 2 -->
+            <div class="dec-panel" data-panel="1" hidden>
+              <p class="mono">Étape 2 · Isoler le motif</p>
+              <h3>La même suite revient tous les <span data-rep-len>47</span> temps</h3>
+              <p>En comparant le signal avec lui-même décalé, on trouve la longueur du motif : <span data-rep-len>47</span> temps de 4,7 s, soit <span data-rep-dur>3 min 41 s</span>.</p>
+              <p>C'est, à une seconde près, la durée du signal capté le 3 décembre à 18:31 (3 min 42 s). Et 47, c'était l'ancien cycle de la structure, en secondes.</p>
+            </div>
+            <!-- Étape 3 -->
+            <div class="dec-panel" data-panel="2" hidden>
+              <p class="mono">Étape 3 · Transcrire</p>
+              <h3>Impulsion = 1, silence = 0</h3>
+              <p>Au-dessus du seuil, on note 1. En dessous, 0. Une répétition donne :</p>
+              <p class="dec-binary mono" data-binary></p>
+              <p>Les impulsions vont par groupes, séparés par un silence. Comptez-les :</p>
+              <ul class="dec-chips" data-groups aria-label="Nombre d'impulsions par groupe"></ul>
+            </div>
+            <!-- Étape 4 -->
+            <div class="dec-panel" data-panel="3" hidden>
+              <p class="mono">Étape 4 · Interpréter</p>
+              <h3>2, 3, 5, 7, 11, 13</h3>
+              <p>Ce sont les six premiers nombres premiers : des nombres qui ne se divisent que par 1 et par eux-mêmes. Aucun phénomène naturel connu ne produit cette suite.</p>
+              <form class="dec-quiz">
+                <label for="dec-guess">À vous : si la séquence continuait, combien d'impulsions compterait le groupe suivant ?</label>
+                <div>
+                  <input type="number" id="dec-guess" name="guess" min="1" max="99" step="1" inputmode="numeric" autocomplete="off">
+                  <button type="submit" class="sig-btn">Vérifier</button>
+                </div>
+                <p class="dec-quiz-msg" data-quiz-msg aria-live="polite"></p>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <p class="sig-note"><strong>Ce que montre ce module.</strong> Le rythme de 4,7 s et l'existence d'une séquence répétée viennent de la transmission du 4 décembre à 10:31. Le tracé et la transcription sont une représentation construite par BIOSIS : les relevés bruts n'ont pas encore été publiés par le CCA. Nous les remplacerons par les vraies mesures dès qu'elles le seront.</p>
+      </div>
+    </section>
+
+    <!-- ===== CE QUE L'ON PEUT DIRE ===== -->
+    <section id="lecture" class="section" aria-labelledby="reading-title">
+      <div class="container">
+        <div class="s7-section-head">
+          <div>
+            <p class="mono">Protocole NOVA · lecture prudente</p>
+            <h2 id="reading-title">Ce que la séquence dit, et ce qu'elle ne dit pas</h2>
+            <p>Une suite de nombres premiers est une découverte scientifique majeure. Elle ne répond pas, à elle seule, à la question de son origine.</p>
+          </div>
+        </div>
+        <div class="dec-reading">
+          <div class="s7-note">
+            <p class="mono">Ce que l'on sait</p>
+            <ul class="dec-list">
+              <li>La structure pulse toutes les 4,7 s depuis le 4 décembre, 10:31 UTC.</li>
+              <li>Son champ électromagnétique a été multiplié par dix.</li>
+              <li>Le signal contient une séquence qui se répète à l'identique.</li>
+              <li>Cette séquence est structurée : ce n'est pas du bruit.</li>
+            </ul>
+          </div>
+          <div class="s7-note">
+            <p class="mono">Ce que l'on ne sait pas</p>
+            <ul class="dec-list">
+              <li>Pourquoi la structure a changé de rythme ce matin.</li>
+              <li>Comment une structure d'origine inconnue produit une suite ordonnée.</li>
+              <li>Si la séquence est adressée à quelqu'un.</li>
+              <li>Si elle va encore changer.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="dec-links">
+          <a class="s7-link" href="decouverte.html#signal">Le signal avant le changement de rythme</a>
+          <a class="s7-link" href="decouverte.html">Tout sur la découverte du secteur 7</a>
+          <a class="s7-link" href="tableau-de-bord.html">Tableau de bord de la mission</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="brand"><img class="brand-mark" src="assets/images/logo-biosis.png" alt="" width="28" height="30"><span
+            class="brand-name">BIOSIS</span></p>
+        <p class="footer-note">Cellule de communication du Centre de Contrôle Aurora.<br>Mission AURORA · Odyssey IV · Kepler-452c</p>
+      </div>
+      <div>
+        <p class="footer-title mono">Crédits</p>
+        <ul class="credits">
+          <li>Macsven Donato Derouen</li>
+          <li>Alvin Bonaventure Sanchez</li>
+          <li>Djuste Kabamba Mulowayi</li>
+          <li>Noé Blanquart</li>
+          <li>Linda Elbs</li>
+          <li>Jeremi Raigne Nicolas</li>
+          <li>Allan Ayres Beaume</li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-title mono">Contexte</p>
+        <p class="footer-note">Réalisé pour le hackathon AURORA, BUT MMI, décembre 2026. Univers fictif.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/script.js?v=12"></script>
+  <script src="assets/js/decoder-data.js?v=12"></script>
+  <script src="assets/js/decoder.js?v=12"></script>
+</body>
+
+</html>

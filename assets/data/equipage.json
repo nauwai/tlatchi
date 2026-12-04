@@ -1,6 +1,6 @@
 {
   "_lisezmoi": "Statut de l'équipage, affiché par assets/js/crew-status.js (crise.html#equipage). Pour mettre à jour : changer status, activity et lastSign d'un membre, puis updatedAt. status = \"service\" | \"eva\" | \"repos\". Heures du vaisseau (UTC). Aucune donnée médicale ou personnelle : on indique où est la personne et ce qu'elle fait, jamais son état de santé.",
-  "updatedAt": "2079-12-04T03:40:00Z",
+  "updatedAt": "2079-12-04T14:01:00Z",
   "crew": [
     {
       "id": "ripley",
@@ -8,10 +8,10 @@
       "title": "Commandante",
       "role": "Commandement",
       "status": "service",
-      "activity": "Coordonne l'EVA depuis le poste de commande.",
+      "activity": "A transmis le message de fin de mission, avec tout l'équipage.",
       "location": "À bord de l'Odyssey IV",
-      "lastSign": "2079-12-04T03:40:00Z",
-      "lastSignSource": "Point de situation au CCA"
+      "lastSign": "2079-12-04T14:01:00Z",
+      "lastSignSource": "Message de l'équipage au complet (EVT-14)"
     },
     {
       "id": "patel",
@@ -19,32 +19,32 @@
       "title": "Docteur",
       "role": "Science",
       "status": "service",
-      "activity": "Analyse les relevés du secteur 7, cycle par cycle.",
+      "activity": "Analyse la séquence répétée émise par la structure.",
       "location": "À bord de l'Odyssey IV",
-      "lastSign": "2079-12-04T03:22:00Z",
-      "lastSignSource": "Envoi de données scientifiques"
+      "lastSign": "2079-12-04T14:01:00Z",
+      "lastSignSource": "Message de l'équipage au complet (EVT-14)"
     },
     {
       "id": "laurent",
       "name": "A. Laurent",
       "title": "Lieutenant",
       "role": "Pilotage",
-      "status": "eva",
-      "activity": "Au poste d'observation, à 70 m de la structure.",
-      "location": "Surface · Secteur 7",
-      "lastSign": "2079-12-04T03:38:00Z",
-      "lastSignSource": "Contact radio de l'EVA"
+      "status": "service",
+      "activity": "Au module scientifique, avec le Dr Patel.",
+      "location": "À bord de l'Odyssey IV",
+      "lastSign": "2079-12-04T14:01:00Z",
+      "lastSignSource": "Message de l'équipage au complet (EVT-14)"
     },
     {
       "id": "wong",
       "name": "T. Wong",
       "title": "Spécialiste",
       "role": "Ingénierie",
-      "status": "eva",
-      "activity": "Au poste d'observation, avec le lieutenant Laurent.",
-      "location": "Surface · Secteur 7",
-      "lastSign": "2079-12-04T03:38:00Z",
-      "lastSignSource": "Contact radio de l'EVA"
+      "status": "service",
+      "activity": "Contrôle le matériel après la sortie dans le secteur 7.",
+      "location": "À bord de l'Odyssey IV",
+      "lastSign": "2079-12-04T14:01:00Z",
+      "lastSignSource": "Message de l'équipage au complet (EVT-14)"
     },
     {
       "id": "silva",
@@ -52,21 +52,21 @@
       "title": "Docteure",
       "role": "Médecine",
       "status": "service",
-      "activity": "Suit la sortie de Laurent et Wong depuis le bord.",
+      "activity": "Assure le suivi médical de routine de l'équipage.",
       "location": "À bord de l'Odyssey IV",
-      "lastSign": "2079-12-04T03:31:00Z",
-      "lastSignSource": "Message à l'équipe du CCA"
+      "lastSign": "2079-12-04T14:01:00Z",
+      "lastSignSource": "Message de l'équipage au complet (EVT-14)"
     },
     {
       "id": "davis",
       "name": "N. Davis",
       "title": "",
       "role": "Communications",
-      "status": "repos",
-      "activity": "En repos depuis 02:00. Reprise prévue à 06:00.",
+      "status": "service",
+      "activity": "Gère la liaison avec le CCA.",
       "location": "À bord de l'Odyssey IV",
-      "lastSign": "2079-12-04T01:58:00Z",
-      "lastSignSource": "Passage de relais des communications"
+      "lastSign": "2079-12-04T14:01:00Z",
+      "lastSignSource": "Message de l'équipage au complet (EVT-14)"
     }
   ]
 }
