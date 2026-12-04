@@ -2524,6 +2524,7 @@ html.lightbox-open { overflow: hidden; }
 /* Statut en direct (point orange = indicateur « en direct », règle 2) */
 .live-pill {
   display: inline-flex;
+  align-self: flex-start;
   align-items: center;
   gap: var(--sp-2);
   height: 28px;
@@ -2829,6 +2830,7 @@ html.lightbox-open { overflow: hidden; }
 }
 .feed-item blockquote cite { display: block; margin-top: var(--sp-2); font-style: normal; color: var(--ink-4); }
 .feed-tag { color: var(--ink-4); }
+.feed-item p.feed-tag { font-size: var(--fs-xs); }
 .feed-item .s7-link { margin-top: var(--sp-1); background: none; border: 0; padding: 0; font-family: var(--font-body); cursor: pointer; }
 .feed-pending {
   display: grid;
@@ -2863,7 +2865,7 @@ html.lightbox-open { overflow: hidden; }
 .data-list dd { margin: 0; font-size: var(--fs-sm); color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; }
 .data-list dd small { display: block; font-size: var(--fs-xs); color: var(--ink-4); }
 
-.eva-media { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); }
+.eva-media { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); }
 .eva-media figure { display: flex; flex-direction: column; gap: var(--sp-2); }
 .eva-media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-lg); }
 .eva-media figcaption { font-size: var(--fs-xs); color: var(--ink-3); line-height: var(--lh-snug); }
@@ -3417,3 +3419,4 @@ html.lightbox-open { overflow: hidden; }
   transition: box-shadow var(--ease);
 }
 .alert-links a:hover { box-shadow: inset 0 -1px 0 currentColor; }
+#fc-statement-text { display: flex; flex-direction: column; gap: var(--sp-2); }

@@ -32,7 +32,7 @@
     if (s < 2.6) { const k = s / 2.6; v = k * k * (3 - 2 * k) * peak; }
     else v = peak * Math.exp(-(s - 2.6) / 7.5);
     const base = 0.07;
-    const grain = 0.012 * Math.sin(t * 5.1) + 0.008 * Math.sin(t * 13.7 + 1.3);
+    const grain = 0.008 * Math.sin(t * 3.1) + 0.004 * Math.sin(t * 9.7 + 1.3);
     const ripple = v * 0.035 * Math.sin(t * 2 * Math.PI * 1.6);
     return Math.max(0, Math.min(1, base + v * (1 - base) + grain + ripple));
   }
