@@ -22,9 +22,9 @@
 
 window.SIGNAL_ALERT = {
   id: "SIG-0001",
-  visibility: "confidential",            // "confidential" | "public"
-  level: "Anomalie",                     // libellé du niveau d'alerte
-  detectedAt: "2079-12-03T17:12:00Z",
+  visibility: "public",                  // "confidential" | "public" — publique depuis le protocole NOVA (04.12, 00:01)
+  level: "Protocole NOVA",               // libellé du niveau d'alerte
+  detectedAt: "2079-12-03T18:31:00Z",
 
   // Affiché tant que l'alerte est confidentielle
   confidential: {
@@ -33,19 +33,21 @@ window.SIGNAL_ALERT = {
     source: "Classifiée"
   },
 
-  // Affiché quand l'alerte devient publique — À COMPLÉTER au moment de la publication
+  // Affiché quand l'alerte est publique (vocabulaire du protocole NOVA)
   public: {
-    title: "Signal anormal : déclaration officielle",
-    summary: "[Déclaration publique à rédiger par BIOSIS une fois l'information déclassifiée par le CCA.]",
-    source: "[À confirmer]"
+    title: "Le signal vient d'une structure d'origine inconnue",
+    summary: "Le signal capté le 3 décembre à 18:31 provient d'une structure cristalline translucide de 3,2 mètres, découverte dans le secteur 7 de la vallée d'Aurelia. Elle s'illumine toutes les 47 secondes. Le CCA a activé le protocole NOVA : les analyses se poursuivent, aucune conclusion n'est tirée à ce stade.",
+    source: "Secteur 7 · Vallée d'Aurelia"
   },
 
   updates: [
-    { at: "2079-12-03T17:12:00Z", visibility: "public",       text: "Signal inhabituel enregistré par les récepteurs longue portée de l'Odyssey IV." },
-    { at: "2079-12-03T17:30:00Z", visibility: "confidential", text: "Première analyse du signal par l'équipe scientifique." },
-    { at: "2079-12-03T18:05:00Z", visibility: "confidential", text: "Profil du signal comparé aux sources naturelles connues." }
+    { at: "2079-12-03T18:31:00Z", visibility: "public", text: "Signal électromagnétique enregistré depuis le secteur 7. Durée : 3 min 42 s. Fréquence non répertoriée." },
+    { at: "2079-12-03T19:46:00Z", visibility: "public", text: "Briefing de l'équipage. Le Dr. S. Patel demande une sortie d'investigation." },
+    { at: "2079-12-03T22:01:00Z", visibility: "public", text: "Laurent et Wong entrent dans le secteur 7." },
+    { at: "2079-12-03T22:23:00Z", visibility: "public", text: "Contact visuel avec une formation cristalline qui s'illumine à intervalle régulier." },
+    { at: "2079-12-04T00:01:00Z", visibility: "public", text: "La structure est confirmée comme source du signal. Protocole NOVA activé." }
   ],
 
   // Nombre d'emplacements vides affichés pour les prochaines mises à jour
-  pendingSlots: 2
+  pendingSlots: 1
 };

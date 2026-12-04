@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suivi de l'EVA, secteur 7 — Cellule BIOSIS · Centre de Contrôle Aurora</title>
+  <meta name="description"
+    content="Suivi en direct de la sortie de Laurent et Wong dans le secteur 7 de la vallée d'Aurelia : carte du parcours, fil horodaté, images et données transmises.">
+  <link rel="icon" type="image/png" href="assets/images/logo-biosis.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500&family=Geist+Mono:wght@400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body class="page-eva">
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Cellule BIOSIS, accueil">
+        <img class="brand-mark" src="assets/images/logo-biosis.png" alt="" width="28" height="30">
+        <span class="brand-name">BIOSIS</span>
+      </a>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">
+        <span class="sr-only">Ouvrir le menu</span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html#impact">À propos</a></li>
+          <li><a href="index.html#cell">Mission AURORA</a></li>
+          <li><a href="decouverte.html">Découverte</a></li>
+          <li class="nav-drop">
+            <button class="nav-drop-toggle" type="button" aria-expanded="false" aria-controls="nav-resources">
+              Ressources
+              <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+                <path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </button>
+            <ul class="nav-drop-menu" id="nav-resources">
+              <li><a href="journal.html"><strong>Journal de bord</strong><span>Journal technique et suivi des incidents</span></a></li>
+              <li><a href="press-release.html"><strong>Communiqués de presse</strong><span>Déclarations officielles et kit média</span></a></li>
+              <li><a href="decouverte.html"><strong>Découverte du secteur 7</strong><span>Chronologie, signal et questions du public</span></a></li>
+              <li><a href="eva.html" aria-current="page"><strong>Suivi de l'EVA</strong><span>Le parcours de Laurent et Wong, en direct</span></a></li>
+              <li><a href="vrai-ou-faux.html"><strong>Vrai ou faux</strong><span>Les rumeurs vérifiées, sources à l'appui</span></a></li>
+              <li><a href="#"><strong>Marque</strong><span>Logo, couleurs et règles d'usage</span></a></li>
+            </ul>
+          </li>
+          <li><a href="index.html#transmissions" class="nav-cta">Transmissions</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="s7-main">
+
+    <!-- ===== EN-TÊTE : statut de l'EVA (rempli par assets/js/eva.js) ===== -->
+    <section class="section" aria-labelledby="eva-title">
+      <div class="container">
+        <div class="s7-head">
+          <div class="s7-head-text">
+            <p class="mono s7-kicker">EVA-01 · Vallée d'Aurelia · Secteur 7</p>
+            <h1 id="eva-title">Sortie dans le secteur 7</h1>
+            <p class="lead">Le lieutenant Laurent et la spécialiste Wong sont allés voir d'où venait le signal. Nous suivons leur sortie ici, étape par étape, à partir de ce que l'équipage nous transmet.</p>
+            <p class="live-pill mono" data-eva="status" data-state="live"><i aria-hidden="true"></i><span>EVA en cours</span></p>
+          </div>
+
+          <dl class="eva-stats" aria-live="polite">
+            <div><dt class="mono">Équipiers</dt><dd data-eva="crew">--</dd></div>
+            <div><dt class="mono">Durée</dt><dd data-eva="duration">--</dd></div>
+            <div><dt class="mono">Dernier contact</dt><dd data-eva="last">--</dd></div>
+          </dl>
+        </div>
+
+        <!-- ===== CARTE DU SECTEUR 7 ===== -->
+        <div id="carte" class="map-layout">
+          <figure class="map-card">
+            <svg id="sector-map" class="map-svg" viewBox="0 0 1000 640" role="img"
+              aria-labelledby="map-title map-desc">
+              <title id="map-title">Carte du secteur 7, vallée d'Aurelia</title>
+              <desc id="map-desc">Parcours de l'EVA depuis l'entrée du secteur 7 jusqu'au poste d'observation, à 70 mètres de la structure. Chaque étape numérotée est cliquable.</desc>
+            </svg>
+            <figcaption class="map-legend mono">
+              <span><i class="lg-route" aria-hidden="true"></i>Parcours</span>
+              <span><i class="lg-poi" aria-hidden="true"></i>Étape</span>
+              <span><i class="lg-here" aria-hidden="true"></i>Position actuelle</span>
+              <span><i class="lg-zone" aria-hidden="true"></i>Périmètre de 30 m</span>
+            </figcaption>
+          </figure>
+
+          <aside class="map-panel" aria-label="Étapes de l'EVA">
+            <div class="map-detail" id="map-detail" aria-live="polite"></div>
+            <div class="map-steps" id="map-steps" role="group" aria-label="Choisir une étape"></div>
+          </aside>
+        </div>
+        <p class="map-caption mono">Carte dessinée par BIOSIS d'après les positions transmises · 1 carreau = 50 m · relief approximatif</p>
+        <noscript><p class="journal-empty">Activez JavaScript pour afficher la carte et le fil de l'EVA.</p></noscript>
+      </div>
+    </section>
+
+    <!-- ===== FIL HORODATÉ + IMAGES ET DONNÉES ===== -->
+    <section id="fil" class="section" aria-labelledby="feed-title">
+      <div class="container">
+        <div class="s7-section-head">
+          <div>
+            <p class="mono">Heure du vaisseau (UTC)</p>
+            <h2 id="feed-title">Fil de la sortie</h2>
+            <p>Les phrases entre guillemets sont celles de l'équipage, telles que reçues. Le reste est écrit par la cellule.</p>
+          </div>
+        </div>
+
+        <div class="eva-columns">
+          <ol class="eva-feed" id="eva-feed" aria-live="polite"></ol>
+
+          <aside id="donnees" class="eva-side" aria-label="Images et données">
+            <p class="mono">Données transmises</p>
+            <dl class="data-list" id="eva-data"></dl>
+            <p class="mono">Images</p>
+            <div class="eva-media" id="eva-media"></div>
+            <div class="s7-note">
+              <p class="mono">Note de la cellule</p>
+              <p>Les heures entre deux transmissions et le tracé exact du parcours sont reconstitués par nous à partir des messages de l'équipage. Nous les corrigerons si le CCA publie les relevés de position.</p>
+              <a class="s7-link" href="decouverte.html">Ce que l'on sait de la structure</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="brand"><img class="brand-mark" src="assets/images/logo-biosis.png" alt="" width="28" height="30"><span
+            class="brand-name">BIOSIS</span></p>
+        <p class="footer-note">Cellule de communication du Centre de Contrôle Aurora.<br>Mission AURORA · Odyssey IV · Kepler-452c</p>
+      </div>
+      <div>
+        <p class="footer-title mono">Crédits</p>
+        <ul class="credits">
+          <li>Macsven Donato Derouen</li>
+          <li>Alvin Bonaventure Sanchez</li>
+          <li>Djuste Kabamba Mulowayi</li>
+          <li>Noé Blanquart</li>
+          <li>Linda Elbs</li>
+          <li>Jeremi Raigne Nicolas</li>
+          <li>Allan Ayres Beaume</li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-title mono">Contexte</p>
+        <p class="footer-note">Réalisé pour le hackathon AURORA, BUT MMI, décembre 2026. Univers fictif.</p>
+      </div>
+    </div>
+  </footer>
+
+    <script src="assets/js/script.js"></script>
+  <script src="assets/js/eva-data.js"></script>
+  <script src="assets/js/eva.js"></script>
+</body>
+
+</html>
