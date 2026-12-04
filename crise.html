@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Centre de crise — Cellule BIOSIS · Centre de Contrôle Aurora</title>
+  <meta name="description"
+    content="Centre de crise de la mission AURORA : démenti officiel du CCA, informations vérifiées et horodatées, statut de l'équipage en temps réel, rumeurs démenties.">
+  <link rel="icon" type="image/png" href="assets/images/logo-biosis.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500&family=Geist+Mono:wght@400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body class="page-crisis">
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Cellule BIOSIS, accueil">
+        <img class="brand-mark" src="assets/images/logo-biosis.png" alt="" width="28" height="30">
+        <span class="brand-name">BIOSIS</span>
+      </a>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">
+        <span class="sr-only">Ouvrir le menu</span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html#impact">À propos</a></li>
+          <li><a href="index.html#cell">Mission AURORA</a></li>
+          <li><a href="decouverte.html">Découverte</a></li>
+          <li class="nav-drop">
+            <button class="nav-drop-toggle" type="button" aria-expanded="false" aria-controls="nav-resources">
+              Ressources
+              <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+                <path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </button>
+            <ul class="nav-drop-menu" id="nav-resources">
+              <li><a href="journal.html"><strong>Journal de bord</strong><span>Journal technique et suivi des incidents</span></a></li>
+              <li><a href="press-release.html"><strong>Communiqués de presse</strong><span>Déclarations officielles et kit média</span></a></li>
+              <li><a href="decouverte.html"><strong>Découverte du secteur 7</strong><span>Chronologie, signal et questions du public</span></a></li>
+              <li><a href="eva.html"><strong>Suivi de l'EVA</strong><span>Le parcours de Laurent et Wong, en direct</span></a></li>
+              <li><a href="vrai-ou-faux.html"><strong>Vrai ou faux</strong><span>Les rumeurs vérifiées, sources à l'appui</span></a></li>
+              <li><a href="crise.html" aria-current="page"><strong>Centre de crise</strong><span>Démenti, faits vérifiés, statut de l'équipage</span></a></li>
+              <li><a href="#"><strong>Marque</strong><span>Logo, couleurs et règles d'usage</span></a></li>
+            </ul>
+          </li>
+          <li><a href="index.html#transmissions" class="nav-cta">Transmissions</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="s7-main">
+
+    <!-- ===== CENTRE DE CRISE (assets/js/crisis-data.js + crisis.js) ===== -->
+    <section class="section crisis-head" aria-labelledby="crisis-title">
+      <div class="container">
+        <div class="s7-head">
+          <div class="s7-head-text">
+            <p class="mono crisis-kicker"><i aria-hidden="true"></i>Centre de crise · ouvert le 4 déc. à 03:45 UTC</p>
+            <h1 id="crisis-title">Les informations vérifiées, au même endroit</h1>
+            <p class="lead">Une vidéo truquée et plusieurs rumeurs circulent sur la mission. Cette page rassemble ce que le Centre de Contrôle Aurora a vérifié, avec l'heure de chaque information. Elle est mise à jour à chaque nouvel élément.</p>
+          </div>
+          <dl class="eva-stats">
+            <div><dt class="mono">Dernière information</dt><dd id="crisis-last">--</dd></div>
+            <div><dt class="mono">Équipage</dt><dd><a class="s7-link" href="#equipage">6 membres joignables</a></dd></div>
+          </dl>
+        </div>
+
+        <nav class="crisis-toc" aria-label="Sur cette page">
+          <a href="#dementi">Démenti officiel</a>
+          <a href="#faits">Faits vérifiés</a>
+          <a href="#equipage">Statut de l'équipage</a>
+          <a href="#dementis">Rumeurs démenties</a>
+          <a href="#video">Vidéo de l'équipage</a>
+          <a href="#faq">Questions fréquentes</a>
+        </nav>
+
+        <!-- Démenti officiel -->
+        <article id="dementi" class="crisis-statement" aria-labelledby="statement-title">
+          <header>
+            <p class="mono">Démenti officiel · <time id="crisis-statement-time">--</time></p>
+            <h2 id="statement-title">La vidéo qui circule est un faux</h2>
+          </header>
+          <div id="crisis-statement" class="crisis-statement-body"></div>
+          <footer>
+            <p>Centre de Contrôle Aurora</p>
+            <button type="button" class="press-share-btn" data-copy-crisis>Copier le démenti</button>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== FAITS VÉRIFIÉS ===== -->
+    <section id="faits" class="section" aria-labelledby="facts-title">
+      <div class="container">
+        <div class="s7-section-head">
+          <div>
+            <p class="mono">Preuves · heure du vaisseau (UTC)</p>
+            <h2 id="facts-title">Ce qui est vérifié</h2>
+            <p>Chaque ligne renvoie à la transmission ou à la page qui la publie. Si une information n'est pas ici, elle n'est pas confirmée.</p>
+          </div>
+        </div>
+        <ol class="crisis-facts" id="crisis-facts"></ol>
+      </div>
+    </section>
+
+    <!-- ===== STATUT DE L'ÉQUIPAGE (assets/data/equipage.json + crew-status.js) ===== -->
+    <section id="equipage" class="section" aria-labelledby="crew-title">
+      <div class="container">
+        <div class="s7-section-head">
+          <div>
+            <p class="mono">Statut en temps réel</p>
+            <h2 id="crew-title">Où est l'équipage, en ce moment</h2>
+            <p>Pour les familles et pour tous ceux qui s'inquiètent. Nous indiquons où se trouve chaque membre et ce qu'il fait, jamais son état de santé : cela reste entre l'équipage et ses proches.</p>
+          </div>
+          <p class="mono crew-updated" id="crew-updated" aria-live="polite"></p>
+        </div>
+        <ul class="crew-grid" id="crew-status" data-src="assets/data/equipage.json" aria-live="polite"></ul>
+        <p class="crew-legend mono">
+          <span><i data-status="service"></i>En service : à son poste, à bord</span>
+          <span><i data-status="eva"></i>En EVA : en sortie à la surface</span>
+          <span><i data-status="repos"></i>Au repos : période de sommeil prévue</span>
+        </p>
+        <noscript><p class="journal-empty">Activez JavaScript pour afficher le statut de l'équipage.</p></noscript>
+      </div>
+    </section>
+
+    <!-- ===== RUMEURS DÉMENTIES (liste de factcheck-data.js) ===== -->
+    <section id="dementis" class="section" aria-labelledby="debunk-title">
+      <div class="container">
+        <div class="s7-section-head">
+          <div>
+            <p class="mono">Démentis</p>
+            <h2 id="debunk-title">Les rumeurs, une par une</h2>
+            <p>Chaque ligne ouvre la vérification complète, avec sa source.</p>
+          </div>
+          <a class="s7-link" href="vrai-ou-faux.html">Toutes les vérifications</a>
+        </div>
+        <ol class="crisis-debunks" id="crisis-debunks"></ol>
+      </div>
+    </section>
+
+    <!-- ===== VIDÉO DE L'ÉQUIPAGE ===== -->
+    <section id="video" class="section" aria-labelledby="video-title">
+      <div class="container">
+        <div class="s7-section-head">
+          <div>
+            <p class="mono">Vidéo officielle</p>
+            <h2 id="video-title">Message de l'équipage au complet</h2>
+            <p>Les seules vidéos authentiques de l'équipage sont publiées ici et sur les comptes du CCA, toujours avec leur heure et leur numéro de transmission. Une vidéo sans ces deux informations ne vient pas de nous.</p>
+          </div>
+        </div>
+        <div id="crisis-video" class="crisis-video"></div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section id="faq" class="section" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="s7-section-head">
+          <div>
+            <p class="mono">Questions fréquentes</p>
+            <h2 id="faq-title">Avant d'appeler le standard</h2>
+            <p>Le standard du CCA reçoit vingt fois plus d'appels que d'habitude. Les réponses aux questions les plus posées sont ici.</p>
+          </div>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>La vidéo diffusée à la télévision est-elle vraie ?</summary>
+            <div>
+              <p>Non. Elle ne correspond à aucune transmission de l'Odyssey IV. Le CCA a publié un démenti à 03:45 UTC.</p>
+              <p><a class="s7-link" href="#dementi">Lire le démenti</a></p>
+            </div>
+          </details>
+          <details>
+            <summary>L'équipage va-t-il bien ?</summary>
+            <div>
+              <p>Les six membres de l'équipage sont joignables et en contact régulier avec le CCA. Leur statut et l'heure de leur dernier signe de vie sont affichés plus haut, mis à jour en continu.</p>
+              <p><a class="s7-link" href="#equipage">Voir le statut de l'équipage</a></p>
+            </div>
+          </details>
+          <details>
+            <summary>Qu'a-t-on vraiment trouvé sur Kepler-452c ?</summary>
+            <div>
+              <p>Une structure cristalline de 3,2 mètres, d'origine inconnue, qui s'illumine toutes les 47 secondes. Elle est étudiée à distance. Rien d'autre n'a été trouvé.</p>
+              <p><a class="s7-link" href="decouverte.html">Tout savoir sur la découverte</a></p>
+            </div>
+          </details>
+          <details>
+            <summary>Je suis journaliste : qui contacter ?</summary>
+            <div>
+              <p>Le service presse du CCA, et uniquement lui. Merci de ne pas solliciter les familles de l'équipage, ni à leur domicile ni par téléphone. Les communiqués officiels sont dans notre salle de presse.</p>
+              <p><a class="s7-link" href="press-release.html">Salle de presse</a></p>
+            </div>
+          </details>
+          <details>
+            <summary>Comment savoir si une information vient bien du CCA ?</summary>
+            <div>
+              <p>Une information officielle porte toujours une heure et une source : une transmission de l'Odyssey IV ou une annonce du CCA. Si vous ne trouvez pas l'une ou l'autre, considérez l'information comme non vérifiée.</p>
+            </div>
+          </details>
+          <details>
+            <summary>La mission est-elle en danger ?</summary>
+            <div>
+              <p>Non. La mission se poursuit comme prévu. Le seul incident technique depuis l'arrivée, un capteur thermique, a été réparé en 4 heures le 3 décembre.</p>
+              <p><a class="s7-link" href="journal.html">Journal de bord technique</a></p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="brand"><img class="brand-mark" src="assets/images/logo-biosis.png" alt="" width="28" height="30"><span
+            class="brand-name">BIOSIS</span></p>
+        <p class="footer-note">Cellule de communication du Centre de Contrôle Aurora.<br>Mission AURORA · Odyssey IV · Kepler-452c</p>
+      </div>
+      <div>
+        <p class="footer-title mono">Crédits</p>
+        <ul class="credits">
+          <li>Macsven Donato Derouen</li>
+          <li>Alvin Bonaventure Sanchez</li>
+          <li>Djuste Kabamba Mulowayi</li>
+          <li>Noé Blanquart</li>
+          <li>Linda Elbs</li>
+          <li>Jeremi Raigne Nicolas</li>
+          <li>Allan Ayres Beaume</li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-title mono">Contexte</p>
+        <p class="footer-note">Réalisé pour le hackathon AURORA, BUT MMI, décembre 2026. Univers fictif.</p>
+      </div>
+    </div>
+  </footer>
+
+    <script src="assets/js/script.js"></script>
+  <script src="assets/js/factcheck-data.js"></script>
+  <script src="assets/js/crisis-data.js"></script>
+  <script src="assets/js/crisis.js"></script>
+  <script src="assets/js/crew-status.js"></script>
+</body>
+
+</html>

@@ -3420,3 +3420,227 @@ html.lightbox-open { overflow: hidden; }
 }
 .alert-links a:hover { box-shadow: inset 0 -1px 0 currentColor; }
 #fc-statement-text { display: flex; flex-direction: column; gap: var(--sp-2); }
+
+
+/* =========================================================================
+   21. CENTRE DE CRISE — crise.html (crisis-data.js + crisis.js)
+   Volontairement sans effet : fond clair, cartes blanches, filets.
+   Une seule couleur forte : le point rouge « crise » (--error, état).
+   ========================================================================= */
+.crisis-kicker { display: inline-flex; align-items: center; gap: var(--sp-2); color: var(--ink-2); }
+.crisis-kicker i { width: 8px; height: 8px; border-radius: var(--r-pill); background: var(--error); }
+
+.crisis-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+  margin-bottom: var(--sp-6);
+  padding: var(--sp-1);
+  border-radius: var(--r-md);
+  background: var(--card);
+  box-shadow: var(--hairline);
+}
+.crisis-toc a {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 var(--sp-4);
+  border-radius: var(--r-sm);
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+  transition: background-color var(--ease), color var(--ease);
+}
+.crisis-toc a:hover { background: var(--bg); color: var(--ink); }
+
+/* Démenti : document officiel, filet gauche noir */
+.crisis-statement {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+  padding: var(--sp-7);
+  border-radius: var(--r-xl);
+  background: var(--card);
+  box-shadow: var(--shadow-card), inset 2px 0 0 var(--ink);
+  scroll-margin-top: calc(var(--header-h) + var(--sp-4));
+}
+.crisis-statement header { display: flex; flex-direction: column; gap: var(--sp-2); }
+.crisis-statement header .mono { color: var(--ink-4); }
+.crisis-statement-body { display: flex; flex-direction: column; gap: var(--sp-4); max-width: 46rem; }
+.crisis-statement-body p { font-size: var(--fs-lg); color: var(--ink-2); }
+.crisis-statement-body p:first-child { font-family: var(--font-display); font-size: var(--fs-xl); font-weight: 300; line-height: var(--lh-snug); color: var(--ink); }
+.crisis-statement footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding-top: var(--sp-4);
+  box-shadow: inset 0 0.5px 0 var(--line);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+}
+
+/* Faits vérifiés : tableau horodaté */
+.crisis-facts {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--r-xl);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+}
+.crisis-fact {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: var(--sp-4);
+  padding: var(--sp-4) var(--sp-5);
+}
+.crisis-fact + .crisis-fact { box-shadow: inset 0 0.5px 0 var(--line); }
+.crisis-fact time { padding-top: 3px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.crisis-fact > div { display: flex; flex-direction: column; gap: var(--sp-1); }
+.crisis-fact p { font-size: var(--fs-md); color: var(--ink); max-width: 46rem; }
+.crisis-fact .crisis-fact-src { font-size: var(--fs-xs); color: var(--ink-4); }
+.crisis-fact-src a { color: var(--btn); box-shadow: inset 0 -0.5px 0 currentColor; }
+
+/* Statut de l'équipage (assets/data/equipage.json + crew-status.js) */
+.crew-updated { color: var(--ink-3); }
+.crew-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-4);
+}
+.crew-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: var(--sp-5);
+  border-radius: var(--r-xl);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+}
+.crew-top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); margin-bottom: var(--sp-2); }
+.crew-mark {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-md);
+  background: var(--bg);
+  box-shadow: var(--hairline);
+  color: var(--ink-2);
+}
+.crew-badge,
+.crew-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.crew-badge {
+  height: 28px;
+  padding: 0 var(--sp-3);
+  border-radius: var(--r-sm);
+  background: var(--bg);
+  box-shadow: var(--hairline);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+}
+.crew-badge i,
+.crew-legend i { width: 8px; height: 8px; border-radius: var(--r-pill); background: var(--ink-4); }
+.crew-card[data-status="service"] .crew-badge i, .crew-legend i[data-status="service"] { background: var(--success); }
+.crew-card[data-status="eva"] .crew-badge i,     .crew-legend i[data-status="eva"]     { background: var(--accent); }
+.crew-card[data-status="repos"] .crew-badge i,   .crew-legend i[data-status="repos"]   { background: var(--ink-4); }
+.crew-card h3 { font-family: var(--font-display); font-size: var(--fs-xl); font-weight: 300; letter-spacing: -0.01em; }
+.crew-card h3 span { color: var(--ink-3); }
+.crew-role { color: var(--ink-3); }
+.crew-activity { font-size: var(--fs-md); color: var(--ink-2); }
+.crew-sign {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: auto;
+  padding-top: var(--sp-3);
+  box-shadow: inset 0 0.5px 0 var(--line);
+  font-size: var(--fs-sm);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.crew-sign .mono { color: var(--ink-4); }
+.crew-sign-src { color: var(--ink-3); }
+.crew-error { grid-column: 1 / -1; font-size: var(--fs-sm); color: var(--ink-3); }
+.crew-legend { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); margin-top: var(--sp-4); color: var(--ink-3); }
+
+/* Démentis : liste compacte, une ligne par rumeur */
+.crisis-debunks { display: flex; flex-direction: column; gap: var(--sp-2); }
+.crisis-debunk {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--sp-4);
+  padding: var(--sp-3) var(--sp-5);
+  border-radius: var(--r-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow var(--ease);
+}
+.crisis-debunk:hover { box-shadow: var(--shadow-card-hover); }
+.crisis-debunk .fc-verdict { align-self: center; }
+.crisis-debunk-claim { font-size: var(--fs-md); color: var(--ink); }
+.crisis-debunk .mono { color: var(--ink-4); white-space: nowrap; }
+
+/* Vidéo */
+.crisis-video { max-width: 52rem; }
+.crisis-video-frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--r-xl); background: var(--primary); }
+.crisis-video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.crisis-video-meta { margin-top: var(--sp-3); color: var(--ink-4); }
+.crisis-video-slot { aspect-ratio: 16 / 9; min-height: 0; padding: var(--sp-6); font-size: var(--fs-md); }
+.crisis-video-slot span:last-child { max-width: 34rem; }
+
+@media (max-width: 960px) {
+  .crew-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .crisis-debunk { grid-template-columns: 8.5rem minmax(0, 1fr); }
+  .crisis-debunk .mono { grid-column: 2; }
+}
+@media (max-width: 720px) {
+  .crisis-statement { padding: var(--sp-5); }
+  .crisis-fact { grid-template-columns: 1fr; gap: var(--sp-1); padding: var(--sp-4); }
+  .crew-grid { grid-template-columns: 1fr; }
+  .crisis-debunk { grid-template-columns: 1fr; gap: var(--sp-2); padding: var(--sp-4); }
+  .crisis-debunk .mono { grid-column: auto; }
+  .crisis-video-slot { aspect-ratio: auto; min-height: 12rem; padding: var(--sp-5); }
+}
+
+
+/* --- Bannière d'urgence (toutes les pages sauf crise.html) ---
+   Bandeau blanc fixé tout en haut ; le header descend de sa hauteur. */
+:root { --banner-h: 40px; }
+.crisis-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  height: var(--banner-h);
+  background: var(--white);
+  box-shadow: 0 0.5px 0 var(--line);
+}
+.crisis-banner a {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  height: 100%;
+  font-size: var(--fs-sm);
+  color: var(--ink);
+}
+.crisis-banner i { flex: none; width: 8px; height: 8px; border-radius: var(--r-pill); background: var(--error); }
+.crisis-banner .mono { flex: none; color: var(--ink-3); }
+.crisis-banner .crisis-banner-text { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.crisis-banner .crisis-banner-cta { flex: none; margin-left: auto; color: var(--btn); box-shadow: inset 0 -0.5px 0 currentColor; }
+.has-crisis .site-header { top: var(--banner-h); }
+html:has(body.has-crisis) { scroll-padding-top: calc(var(--banner-h) + var(--header-h) + var(--sp-4)); }
+.crisis-banner .container { height: 100%; }
+.has-crisis .s7-main,
+.has-crisis .journal-main { padding-top: calc(var(--banner-h) + var(--header-h)); }
+.has-crisis .press-page { padding-top: calc(var(--banner-h) + var(--header-h) + var(--sp-7)); }
+@media (max-width: 720px) {
+  .crisis-banner .crisis-banner-text { display: none; }
+}
+.has-crisis .hero-stage { padding-top: calc(var(--banner-h) + var(--header-h) + var(--sp-8)); }

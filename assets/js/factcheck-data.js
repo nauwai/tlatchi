@@ -18,7 +18,7 @@
    ========================================================================= */
 
 window.FACTCHECK = {
-  updatedAt: "2079-12-04T02:40:00Z",
+  updatedAt: "2079-12-04T03:45:00Z",
 
   // Déclaration courte du CCA, réutilisable partout (3 lignes)
   statement: [
@@ -28,6 +28,14 @@ window.FACTCHECK = {
   ],
 
   claims: [
+    {
+      id: "video-truquee",
+      verdict: "faux",
+      claim: "Une vidéo montre une présence inconnue filmée à l'intérieur de l'Odyssey IV.",
+      seen: "Vidéo reprise par 4 chaînes de télévision · 4 déc.",
+      facts: "Cette vidéo est un montage. Elle ne correspond à aucune transmission de l'Odyssey IV : chaque image venue du bord arrive au CCA avec son heure et son numéro de transmission, et aucune ne montre cela. La seule découverte confirmée se trouve à la surface, dans le secteur 7, et elle est observée à 70 mètres de distance.",
+      source: { label: "Démenti officiel du CCA", when: "4 déc. · 03:45 UTC", href: "crise.html#dementi" }
+    },
     {
       id: "le-cca-cache-quelque-chose",
       verdict: "faux",
